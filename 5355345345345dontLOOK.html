@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>bike.declan.fun</title>
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="no-referrer">
 <script>
 /* dark / colour theme: applied here, in <head>, so the very first paint is already themed (no white flash, no fade from light to dark) */
 (function(){
@@ -1188,6 +1190,58 @@ html.udark .hp-green{color:#3ddc84;}
 .gm-empty{font-size:10px;color:var(--s-muted,#555);letter-spacing:.5px;padding:2px 0;}
 .gm-tag{font-size:9px;letter-spacing:1px;color:var(--s-muted,#555);border:1.4px solid var(--s-line,#d2d2d0);border-radius:999px;padding:3px 8px;}
 @media (max-height:700px){#startScreen.gm-on{justify-content:flex-start;padding-top:128px;padding-bottom:64px;overflow-y:auto;} #startScreen.gm-on .title{margin-bottom:14px;} #gmMenu .modes{margin-bottom:14px;}}
+
+/* who is online */
+.gm-live{width:100%;max-width:330px;text-align:center;font-family:var(--mono);}
+.gm-live:empty,#startScreen.gm-net-peer .gm-live{display:none;}
+.gm-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.gm-chip{font-size:9.5px;letter-spacing:.6px;border:1.4px solid var(--s-line,#d2d2d0);border-radius:999px;padding:3px 9px;color:var(--s-muted,#555);}
+.gm-chip.starting{border-color:#e6b422;color:var(--s-fg,#111);} .gm-chip.racing{border-color:#e0533d;} .gm-chip.waiting{border-color:#2fc56b;}
+.gm-names{margin-top:6px;font-size:9.5px;letter-spacing:.5px;color:var(--s-muted,#555);overflow-wrap:anywhere;}
+/* big ready countdown in the lobby */
+.gm-big{font:800 84px/1 var(--mono);letter-spacing:-2px;min-height:0;color:var(--s-fg,#111);}
+.gm-big:empty{display:none;}
+.gm-big.pulse{animation:gmBigPulse .9s ease-out;}
+@keyframes gmBigPulse{0%{transform:scale(1.6);opacity:0}25%{opacity:1}100%{transform:scale(1)}}
+/* versus screen */
+#gmVs{position:absolute;inset:0;z-index:60;overflow:hidden;font-family:ui-sans-serif,-apple-system,'Segoe UI',system-ui,sans-serif;pointer-events:none;background:transparent;}
+#gmVs.hidden{display:none;}
+#gmVs *{box-sizing:border-box;}
+.vs-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.9,.25,1);animation-fill-mode:both;animation-delay:calc(0ms - var(--el,0ms));}
+.vs-half.left{left:0;animation-name:vsInL;} .vs-half.right{right:0;animation-name:vsInR;}
+@keyframes vsInL{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes vsInR{from{transform:translateX(100%)}to{transform:none}}
+.vs-pane{position:absolute;inset:0;animation-duration:.9s;animation-timing-function:cubic-bezier(.75,0,.95,.45);animation-fill-mode:both;animation-delay:calc(2600ms - var(--el,0ms));}
+.left .vs-pane{background:linear-gradient(160deg,#ff8175 0%,#fd6458 45%,#ea5046 100%);animation-name:vsOutL;}
+.right .vs-pane{background:linear-gradient(200deg,#c4dbff 0%,#aac8fd 50%,#91b6f8 100%);animation-name:vsOutR;}
+@keyframes vsOutL{from{transform:none}to{transform:translateX(-104%)}}
+@keyframes vsOutR{from{transform:none}to{transform:translateX(104%)}}
+.vs-fx{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.13) 0 34px,transparent 34px 88px),radial-gradient(120% 80% at 50% 110%,rgba(0,0,0,.18),transparent 60%);background-size:auto,auto;animation:vsStripe 2.4s linear infinite;}
+@keyframes vsStripe{to{background-position:176px 0,0 0}}
+.vs-label{position:absolute;top:10%;display:flex;flex-direction:column;gap:4px;color:#111;animation:vsLab .55s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(380ms - var(--el,0ms));}
+.left .vs-label{left:8%;align-items:flex-start;} .right .vs-label{right:8%;align-items:flex-end;text-align:right;}
+.vs-label b{font-size:clamp(18px,3.2vw,42px);font-weight:900;letter-spacing:2px;text-transform:uppercase;}
+.vs-label span{font-size:clamp(10px,1.2vw,15px);font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.65;}
+@keyframes vsLab{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.vs-fighters{position:absolute;left:0;right:0;top:30%;bottom:5%;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:2vh 2vw;padding:0 3vw;}
+.vs-f{display:flex;flex-direction:column;align-items:center;gap:6px;animation:vsPop .62s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--d,0ms) - var(--el,0ms));}
+@keyframes vsPop{from{opacity:0;transform:translateY(80px) scale(.45)}to{opacity:1;transform:none}}
+.vs-flip{width:100%;}
+.vs-flip canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 10px rgba(0,0,0,.28));animation:vsBob 1.8s ease-in-out infinite;}
+@keyframes vsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.vs-name{background:rgba(255,255,255,.62);color:#111;padding:4px 12px;border-radius:999px;font-weight:800;font-size:clamp(10px,1.2vw,15px);letter-spacing:.6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.vs-f.me .vs-name{background:#111;color:#fff;}
+.vs-seam{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;z-index:4;background:#fff;box-shadow:0 0 22px 6px rgba(255,255,255,.85);opacity:0;animation:vsFadeIn .3s ease-out forwards,vsFadeOut .25s ease-in forwards;animation-delay:calc(450ms - var(--el,0ms)),calc(2550ms - var(--el,0ms));}
+.vs-badge{position:absolute;left:50%;top:50%;z-index:5;opacity:0;animation:vsSlam .55s cubic-bezier(.2,1.6,.3,1) both,vsBadgeOut .45s ease-in forwards;animation-delay:calc(800ms - var(--el,0ms)),calc(2550ms - var(--el,0ms));}
+.vs-badge span{display:block;font-size:clamp(76px,17vw,240px);font-weight:900;font-style:italic;line-height:.9;letter-spacing:-.05em;color:#fff;-webkit-text-stroke:.035em #111;paint-order:stroke fill;text-shadow:0 .05em 0 #111,0 0 .3em rgba(255,255,255,.9),.05em .1em .1em rgba(0,0,0,.35);}
+@keyframes vsSlam{0%{opacity:0;transform:translate(-50%,-50%) scale(4.2) rotate(-14deg)}55%{opacity:1;transform:translate(-50%,-50%) scale(.88) rotate(-3deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}}
+@keyframes vsBadgeOut{from{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}to{opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(-4deg)}}
+.vs-mode{position:absolute;left:50%;top:calc(50% + clamp(54px,9.5vw,130px));z-index:5;transform:translateX(-50%);background:#111;color:#fff;font-weight:800;font-size:clamp(10px,1.3vw,16px);letter-spacing:4px;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap;opacity:0;animation:vsFadeIn .3s ease-out forwards,vsFadeOut .25s ease-in forwards;animation-delay:calc(1100ms - var(--el,0ms)),calc(2550ms - var(--el,0ms));}
+.vs-flash{position:absolute;inset:0;z-index:6;background:#fff;opacity:0;animation:vsFlash .5s ease-out forwards;animation-delay:calc(820ms - var(--el,0ms));}
+@keyframes vsFlash{from{opacity:.9}to{opacity:0}}
+@keyframes vsFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes vsFadeOut{from{opacity:1}to{opacity:0}}
+@media (max-width:620px){.vs-label{top:7%}.vs-fighters{top:28%}}
 #gmToast{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:60;background:var(--s-fg,#111);color:var(--s-inv,#fff);font:600 11.5px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.6px;padding:10px 18px;border-radius:999px;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.22);}
 #gmOv{position:absolute;inset:0;z-index:40;background:var(--s-bg,#f0f0ef);color:var(--s-fg,#111);font-family:'SF Mono','JetBrains Mono','DM Mono',ui-monospace,Menlo,Consolas,monospace;touch-action:manipulation;}
 .gm-view{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;}
@@ -1277,6 +1331,110 @@ html.udark .pr-live{color:#3ddc84;}
 .fr-empty{text-align:center;color:#888;font-size:13px;line-height:1.5;padding:30px 10px;}
 .fr-row{cursor:pointer;} .fr-row .pr-btn{margin-left:auto;flex:none;padding:7px 14px;font-size:11px;}
 @media (max-width:520px){ #startScreen.gm-on{padding-bottom:66px;} }
+
+/* ===== v.0.0.53 button polish: one shared shape, spacing, press feel, focus ring and stacking. no new colors or backgrounds, only sizing / shape / motion / layering ===== */
+:root{ --btn-ease:cubic-bezier(.2,.8,.2,1); --btn-spring:cubic-bezier(.34,1.56,.64,1); }
+button,.switch,.acc-btn,.pip,.cdot,.sp-swatch{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button{ font-family:inherit; user-select:none; -webkit-user-select:none; }
+button:not(:disabled){ cursor:pointer; }
+button:disabled{ cursor:not-allowed; }
+:is(button,.switch,[role=button]):focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.panel :is(button):focus-visible,#startScreen :is(button):focus-visible{ position:relative; z-index:1; }
+:is(.mode-btn,.action-btn,.tab-btn,.close-btn,.start-btn,.pr-btn,.gm-btn,.acct-btn,.choice-btn,.hub-tile,.qs-btn,.qs-tab,.rw-chip,.lab-apply,.pay-return,.pf-save,.dy-claim,.cfx-btn,.text-link,.arrow-btn,.step-btn,.veh-btn,.rw-carrow,.pay-x,.close-x,.acc-btn,.rw-iopen):not(:disabled):active{ transform:translateY(1px) scale(.96) !important; transition-duration:.08s; }
+:is(.mode-btn,.action-btn,.tab-btn,.close-btn,.start-btn,.pr-btn,.gm-btn,.acct-btn,.choice-btn,.hub-tile,.qs-btn,.qs-tab,.rw-chip,.lab-apply,.pay-return,.pf-save,.dy-claim,.cfx-btn,.arrow-btn,.step-btn,.rw-carrow,.pay-x,.close-x,.acc-btn){
+  transition:background .18s var(--btn-ease),color .18s var(--btn-ease),border-color .18s var(--btn-ease),transform .22s var(--btn-spring),box-shadow .22s var(--btn-ease),opacity .18s;
+  white-space:nowrap; line-height:1.1; }
+
+:is(.mode-btn,.action-btn,.tab-btn,.close-btn,.pr-btn,.gm-btn,.acct-btn,.qs-tab,.rw-chip){
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:999px; text-align:center; }
+.mode-btn{ min-width:76px; min-height:38px; }
+.action-btn{ min-height:38px; min-width:92px; }
+.tab-btn{ min-height:36px; min-width:84px; }
+.close-btn{ min-height:38px; min-width:110px; }
+.pr-btn{ min-height:38px; }
+.gm-btn{ min-height:36px; }
+.gm-btn.sm{ min-height:30px; }
+.qs-tab,.rw-chip{ min-height:32px; }
+:is(.mode-btn,.action-btn,.tab-btn,.pr-btn,.gm-btn,.acct-btn,.choice-btn,.qs-tab,.rw-chip):not(:disabled):not(.active):not(.on):hover{ transform:translateY(-2px); box-shadow:var(--shadow-sm); }
+.mode-btn.active,.tab-btn.active,.pr-btn.on,.gm-btn.on,.qs-tab.on{ box-shadow:var(--shadow-sm); }
+:is(.mode-btn,.action-btn,.tab-btn,.close-btn,.pr-btn,.gm-btn,.acct-btn,.qs-tab,.rw-chip):disabled{ opacity:.45; transform:none; box-shadow:none; }
+
+:is(.start-btn,.lab-apply,.dy-claim,.pf-save,.qs-btn,.rw-iopen,.cfx-btn){ border-radius:999px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+.lab-apply{ min-height:46px; padding:12px 18px; }
+.qs-btn,.rw-iopen{ min-height:34px; padding:7px 16px; }
+.start-btn{ min-width:160px; }
+#startScreen .start-btn{ min-height:44px; }
+:is(.lab-apply,.dy-claim,.start-btn,.cfx-btn):not(:disabled):hover{ transform:translateY(-2px); }
+.lab-apply:disabled,.dy-claim:disabled,.rw-iopen:disabled,.pf-save:disabled,.qs-btn:disabled{ box-shadow:none; transform:none; }
+
+:is(.arrow-btn,.rw-carrow,.veh-btn){ width:44px; height:44px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; font-size:22px; line-height:1; }
+.veh-btn{ top:50%; }
+.step-btn{ width:42px; height:32px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+.step-btn:disabled{ opacity:.3; transform:none; }
+.pay-x{ width:32px; height:32px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+.close-x{ display:flex; align-items:center; justify-content:center; padding:0; }
+.close-x:hover{ transform:rotate(90deg) scale(1.06); }
+.close-x:not(:disabled):active{ transform:rotate(90deg) scale(.92) !important; }
+
+.pay-return{ border-radius:999px; min-height:40px; padding:9px 20px; display:inline-flex; align-items:center; justify-content:center; }
+.pay-head .pay-return{ flex:none; }
+
+.settings-row{ justify-content:center; flex-wrap:wrap; gap:10px; row-gap:10px; }
+.settings-row .action-btn{ flex:0 0 auto; }
+#startScreen .settings-row{ max-width:min(560px,92vw); }
+#startScreen .modes{ max-width:min(560px,92vw); }
+#startScreen .mode-btn{ min-height:36px; }
+#startScreen .action-btn{ min-height:36px; }
+#soundBtn{ min-width:44px; padding-left:12px; padding-right:12px; }
+.text-link{ min-height:32px; padding:6px 10px; border-radius:8px; text-underline-offset:3px; transition:color .15s,text-underline-offset .2s var(--btn-ease); }
+.text-link:hover{ text-underline-offset:5px; }
+#acctOut,#acctEdit{ min-height:28px; padding:4px 8px; text-underline-offset:3px; }
+#acctOut:hover,#acctEdit:hover{ text-underline-offset:5px; }
+
+.gear-tabs{ justify-content:center; gap:8px; }
+.gear-tabs .tab-btn{ flex:0 1 auto; }
+.lab-pager{ gap:14px; }
+.lab-pager .arrow-btn{ width:42px; height:42px; }
+
+.choice-btn{ border-radius:14px; min-height:60px; display:flex; flex-direction:column; justify-content:center; }
+.hub-tile{ transition:transform .22s var(--btn-spring),background .18s,color .18s,border-color .18s,box-shadow .22s; }
+.hub-tile:not(:disabled):hover{ box-shadow:var(--shadow-md); }
+.gm-card{ transition:background .2s,color .2s,border-color .2s,transform .22s var(--btn-spring),box-shadow .22s; }
+#gmPick .gm-card:hover{ box-shadow:var(--shadow-md); }
+
+#rocketBtn,#throwBtn{ left:16px; min-height:36px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:8px 16px; font-family:inherit; font-weight:700; transition:transform .22s var(--btn-spring),background .15s,color .15s,box-shadow .22s; box-shadow:var(--shadow-sm); }
+#rocketBtn{ bottom:16px; z-index:5; }
+#throwBtn{ bottom:60px; z-index:5; }
+#rocketBtn:hover:not(:disabled),#throwBtn:hover:not(:disabled){ box-shadow:var(--shadow-md); }
+#rocketBtn:not(:disabled):active,#throwBtn:not(:disabled):active{ transform:scale(.95); }
+.tc{ transition:transform .14s var(--btn-spring),background .12s,color .12s,box-shadow .14s; }
+
+/* layering order: HUD 3 < ride buttons 5 < alerts 7 < crash 8 < screens/panels 10 < modals 20 < pop-ups 40 < multiplayer 45 < toast 60 < crate opening 99999 */
+#hud,#topTags{ z-index:3; }
+#copAlert,#questAlert,#levelUpBanner{ z-index:7; }
+#crash{ z-index:8; }
+.modal-back{ z-index:20; }
+#trainPick{ z-index:40; }
+#gmOv{ z-index:45; }
+#gmToast{ z-index:60; }
+.panel>.close-x{ z-index:4; }
+.shop-header{ z-index:3; }
+.st-conf{ z-index:50; }
+
+#startScreen #helpBtn.help-btn{ display:flex; align-items:center; justify-content:center; }
+@media (max-width:420px){
+  #startScreen #gmSwitch button{ padding:7px 12px; }
+  .mode-btn{ min-width:64px; }
+  .action-btn{ min-width:80px; }
+}
+@media (pointer:coarse){
+  :is(.mode-btn,.action-btn,.tab-btn,.close-btn,.pr-btn,.gm-btn,.qs-tab,.rw-chip,.qs-btn){ min-height:40px; }
+  .step-btn{ height:36px; }
+}
+@media (prefers-reduced-motion:reduce){
+  :is(button,.tc){ transition-duration:.01s !important; }
+  button:active{ transform:none !important; }
+}
 </style>
 </head>
 <body>
@@ -1362,6 +1520,7 @@ html.udark .pr-live{color:#3ddc84;}
     <div id="gmMenu">
       <div id="gmTop"><button class="gm-btn sm" id="gmChange" type="button">‹ back</button><b id="gmNetName">Global</b><i></i></div>
       <div id="gmStat" class="gm-stat off" role="button" tabindex="0" title="tap to reconnect"><i></i><span>connecting…</span></div>
+      <div id="gmLive" class="gm-live"></div>
       <div id="gmSub" role="tablist" aria-label="join a server or use rooms"><button type="button" class="on" data-sub="join">join server</button><button type="button" data-sub="rooms">rooms</button></div>
       <div class="modes" id="gmModes">
         <button class="mode-btn active" data-gtype="race" type="button">🏁 race</button>
@@ -1373,7 +1532,7 @@ html.udark .pr-live{color:#3ddc84;}
         <h4>public servers</h4>
         <button class="start-btn" id="gmJoin" type="button">join</button>
         <button class="gm-btn hidden" id="gmOpen" type="button">open a public server</button>
-        <small>starts by itself when 2 players are in · up to 10 players</small>
+        <small>starts by itself when 2 players are in · up to 10 players · nobody there? play with bots</small>
       </div>
       <div class="gm-sec" id="gmPriv">
         <h4>private room</h4>
@@ -1382,15 +1541,12 @@ html.udark .pr-live{color:#3ddc84;}
       </div>
       <div id="gmMsg"></div>
       <div id="gmNow"><h3>playing now</h3><div id="gmNowList"><div class="gm-empty">connecting…</div></div></div>
-      <details class="gm-adv"><summary>server</summary>
-        <div class="gm-row"><input id="gmSrv" type="text" placeholder="wss://your-tunnel-address" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="global server address"><button class="gm-btn" id="gmSrvGo" type="button">save</button></div>
-      </details>
     </div>
     <div id="friendDock"><div id="fdHead"><span>friends playing</span><button id="fdAll" type="button">all friends</button></div><div id="fdRow"></div></div>
     <div id="gmSwitch" role="tablist" aria-label="local or online"><button type="button" class="on" data-scope="local">local</button><button type="button" data-scope="online">online</button></div>
     <div class="settings-row"><button class="action-btn" id="dailyBtn" type="button">rewards</button><button class="action-btn" id="friendsBtn" type="button">friends</button><button class="action-btn" id="upgradesBtn" style="display:none">upgrades</button><button class="action-btn" id="stuntsBtn" style="display:none">stunts</button><button class="action-btn" id="gearBtn">shop</button><button class="action-btn" id="lbBtn">leaderboard</button><button class="action-btn" id="soundBtn" type="button" aria-label="sound on or off">🔊</button></div>
     <div class="status-row"><div class="level-pill" id="menuLevelTag">level 1</div><div class="wallet-pill" id="menuWalletTag">0c</div><div class="level-pill" id="menuHoursTag">0s played</div></div>
-    <div class="ver">v.0.0.52 (alpha)</div>
+    <div class="ver">v.0.0.55 (alpha)</div>
     <button class="help-btn" id="helpBtn" type="button" aria-label="how to play" title="how to play">?</button>
   </div>
 
@@ -1399,6 +1555,7 @@ html.udark .pr-live{color:#3ddc84;}
     <div id="gmLobby" class="gm-view hidden"></div>
     <div id="gmPlay" class="gm-view hidden"><canvas id="gmCv"></canvas><button class="gm-btn" id="gmQuit" type="button">leave</button></div>
     <div id="gmRes" class="gm-view hidden"></div>
+    <div id="gmVs" class="hidden"></div>
   </div>
 
   <div class="panel hidden" id="settingsPanel">
@@ -6219,7 +6376,9 @@ function lookPaint(cv,code){
   const look=L||{ve:0,sp:0,co:0,ac:[],g:{rim:0,tire:0,snow:0,shock:0,wx:0,dn:0,lt:0,body:0,face:0,hat:0,hatc:0,eyes:0,extra:0}};
   paintBikeIcon(cv.getContext('2d'),cv.width,cv.height,colorHex(look.co,bikeTiers[look.sp]),look.ve,look.ac,look.g,true);
 }
-window.__bikeLook={encode:lookEncode,paint:lookPaint};
+window.__bikeLook={encode:lookEncode,paint:lookPaint,
+  color:code=>{ try{ const L=lookDecode(code); return L?colorHex(L.co,bikeTiers[L.sp]):null; }catch(e){ return null; } },   // the bike's main colour (for name tags)
+  random:()=>{ const sz=lookSizes(); let c=0; sz.forEach(n=>{ c=c*n+Math.floor(Math.random()*n); }); return c; }};
 window.__bikeIsBusy=()=>running; // lets the cloud-sync code wait until you're not mid-run
 // global mode: lets the multiplayer code charge / refund the private room fee (never while a normal run is going)
 window.__bikeWallet={get:()=>wallet,spend:n=>{ n=Math.floor(n); if(!(n>0)||running||wallet<n) return false; wallet-=n; saveShop(); updateWalletTags(); return true; },add:n=>{ n=Math.floor(n)||0; if(n>0){ wallet+=n; saveShop(); updateWalletTags(); } }};
@@ -6236,134 +6395,20 @@ resize(); render(); loop();
 (function(){
 "use strict";
 const CHANGELOG=[
-  { v:'0.0.52', date:'Nov 23, 2026', items:[
-    'global mode now runs on its own server on your pc through a cloudflare tunnel: up to 10 players per room, 30 players on the whole server, and positions update 10 times a second',
-    'if the server already has 30 players, anyone trying to join is told it is full',
-    'cleaner global menu: server status, public servers, private rooms, a playing now list at the top, and a server address box',
-    'public servers start by themselves when 2 players are in. private rooms use a code and cost the host 5,000c each time they start one',
-    'the playing now list and the join button on profiles are back, and now use the global server instead of firestore for the games'
+  { v:'0.0.55', date:'Dec 2, 2026', items:[
+    'security: the server now hands out your player id, so nobody can pretend to be you or kick you out. wrong-site, flooding and room-code-guessing addresses get locked out for a while, names lose hidden characters, race positions are checked against the clock and the public health page shows nothing private',
+    'security: the game checks everything the server sends (sizes, numbers, names) and the page blocks plugins and base-tag tricks',
+    'faster link: “join” is now one trip to the server (find a lobby or open one at once), updates only send the players that moved, the menu gets live updates pushed instead of polling, and it reconnects by itself if the link drops',
+    'smarter placement: you are put in the fullest lobby of your mode that still has time left, so people meet instead of ending up alone in separate lobbies. teams mode now really makes a teams server (before it made a race one)',
+    'see who is online: the global menu shows the open public servers (mode, players, waiting / starting / racing), the names of people online and your ping',
+    'global race is now a real scrolling race like the main game: the camera follows you, with mountains and hills, clouds, distance posts every 50 m, a finish arch, a progress bar for everyone, your place, speed lines, dust and arrows for riders off screen',
+    'global timed and teams: other players now ride along as ghost bikes and flip when they score, with dust under your wheels. the classic black and white look stays'
   ]},
-  { v:'0.0.51', date:'Nov 23, 2026', items:[
-    'fixed: the global race/timed buttons were being picked up by the normal mode buttons, which could break the highlighted mode and the saved mode',
-    'fixed: older browsers without roundRect could break the global race and timed screens'
-  ]},
-  { v:'0.0.50', date:'Nov 7, 2026', items:[
-    'new shop button: personalization. it holds the accessories page and the rider page (moved out of upgrades, which now has the bike page and the payouts page) and a new start screen page',
-    'start screen page in personalization: pick a color (light or dark colors) for 1,000c and switch between light and dark mode for 500c. it changes every screen except the game, with a live preview before you pay',
-    'the bike.declan.fun title on the start screen is 20% bigger'
-  ]},
-  { v:'0.0.49', date:'Nov 7, 2026', items:[
-    'the harder special stunts now also have a smaller green zone on the balance bar, not just a bigger red zone. it shrinks slightly as the difficulty goes up, and the balance warning starts when you leave the green'
-  ]},
-  { v:'0.0.48', date:'Nov 6, 2026', items:[
-    'the daily reward now grows by 500 coins every day: 100, 600, 1,100, 1,600 and so on',
-    'the shop is now one button: it opens a page of three squares, upgrades, stunts and other (the old shop). closing any of them brings you back to that page',
-    'sound effects: jumps, landings, tricks, coins, crashes, level ups, button clicks, the wheel and the crate reel. there is no music and no engine sound. they are low and soft, mixed so nothing is too loud, and you can turn them off with the speaker button on the menu, the sounds switch in settings, or the M key',
-    'crates start on the coin crate, and every crate now only gives and shows its own kind of prize: a bike crate gives bikes (the reel shows the real in-game bikes), a pet crate pets, and so on. a crate is never empty and the nice pull text is gone',
-    'crate wagers now match the prize: a prize is worth 40-100% of your wager and only about 12% of crates are worth more (usually up to 1.5x, 3x and 6x are very rare). jackpots are rarer and never worth more than 30x the wager. each crate has a minimum wager (the cheapest thing it can give) and a maximum (about twice the priciest), shown on the buy button',
-    'the rocket bike and ignitor bike can now come out of bike crates, and the maxed jackpot bike can be any fast ride',
-    'crate reel: square corners on the boxes and the frame, the prize now lands exactly inside the middle frame, and there are far fewer fake-out boxes',
-    'fixed the lights flipping during stunts that keep the bike level (slow roll, twist, barrel roll, tailwhip, helicopter, whiplash): the headlamp and beam now follow the bike as it is drawn',
-    'superman and no-hander now really flip the bike, so you can see and count each flip',
-    'shops: removed the tag chips under the previews, the preview never changes size, and fixed the controls sliding up over the preview on short windows. the controls now scroll'
-  ]},
-  { v:'0.0.47', date:'Nov 5, 2026', items:['police mode is easier: slower cops, shorter siren bursts, longer head start, less backup','crate reel shows only bike pictures in equal square boxes and stops more smoothly','crate odds: 50% good, 30% bad, 20% other (empty crate or coins)'] },
-  { v:'0.0.46', date:'Nov 5, 2026', items:[
-    'the wheel now has a wager: pick how many coins you bet and every price on the wheel changes to match it. the wheel is even now (20 equal slices): 50% pay less than your wager, 40% pay more, 5% are nothing and 5% are a free respin. the speed boost slices are gone from the wheel (the daily reward still gives boosts)',
-    'crates open with a new animation: after the crate pops open, a reel of every possible prize spins fast across the screen, slows down and stops on your prize in the box in the middle. it can also land on a question mark box (flips open to your prize) or a respin box (spins again)',
-    'creating an account now asks you to agree to a privacy policy on the sign-in page. disagree and the account is not created'
-  ]},
-  { v:'0.0.45', date:'Oct 27, 2026', items:[
-    'fixed the upgrades, stunts and all the other shops looking mashed together on smaller windows: they now switch to one column on windows narrower than 900px, and get more compact on short windows',
-    'removed the daily streak and police chase leaderboards (your streak and police record still show on your profile)'
-  ]},
-  { v:'0.0.44', date:'Oct 27, 2026', items:[
-    'the game now works on phones and tablets: touch buttons (gas, brake, hop, stunt, skill, balance arrows and pause) show up while you ride. on a phone you get a note that the game is designed for pc, but you can still play',
-    'smaller screens: the game world zooms out to fit small windows and phones sideways, and the on-screen info gets more compact'
-  ]},
-  { v:'0.0.43', date:'Oct 27, 2026', items:[
-    'police mode is easier again: cops start further back with a longer head start, they are slower, their sirens burst less often and less hard, they speed up half as fast over time, and they catch up less when you fall behind',
-    'backup now only gets called when you are 3000m ahead (was 2000m), there are at most 8 cops (was 12), and throwing something at a cop costs 5,000 coins with a 7 second cooldown (was 10,000 and 10 seconds)'
-  ]},
-  { v:'0.0.42', date:'Oct 27, 2026', items:[
-    'crates now have a left and right arrow to pick the crate: bikes, pets, stunts, upgrades, random or coins. the prize is always in the price range of your wager, and sometimes the crate is empty',
-    'bike crates have a tiny chance of a FULLY MAXED e-bike, rocket bike or ignitor bike. the bigger your wager, the better the maxed bike (small wager: e-bike, medium: rocket bike, huge: ignitor bike)',
-    'fixed: your speed going crazy high after rebirths. rebirths are now capped at 10, and nothing can go faster than 700 mph',
-    'wheelies and special stunts pay more: the longer you hold one the more it pays (up to x3), and the faster you go the more it pays (up to x2)',
-    'the daily reward has no end, with streaks on the new daily streak board and on profiles. profiles show your average stunt skill instead of every skill level, and the skills leaderboard is gone'
-  ]},
-  { v:'0.0.41', date:'Oct 22, 2026', items:[
-    'opening a crate is now full screen: the background goes dark, the crate shakes and pops open, an envelope comes out, the flap opens and your prize slides out. keep is green, sell is red',
-    'selling a bike from a crate now has a 10% sell tax',
-    'crates only give bikes that are faster than 20 mph at their base speed, so the base bike and the push scooter never come out of a crate (better or worse than what you paid)'
-  ]},
-  { v:'0.0.40', date:'Oct 22, 2026', items:[
-    'crates are simpler: buy one and it opens by itself right away. coins go straight to your wallet, and a bike prize you can keep (it goes in your inventory) or sell. crates inside crates are gone, and any crates you had saved were turned into coins',
-    'anything is possible: any crate can hold any bike, and there is a small jackpot chance (bigger for bigger crates) of a fully maxed out bike, like a max speed and max stunt e-bike',
-    'no tax on rewards any more: the wheel spin costs a flat 300c (crates were already tax free). tax only applies when it says so',
-    'the wheel has way more high rewards: prizes now go from 200c up to 10,000c, and 1,000c, 2,500c and 5,000c prizes are much more common',
-    'new: quests in rewards. select up to 3 quests, and when you do them in the game a message pops up and the coins are yours. distance, flips, air time, pit hops, speed, special stunts, levels, police and more. you can pick a quest again after you finish it'
-  ]},
-  { v:'0.0.39', date:'Oct 22, 2026', items:[
-    'rewards is now a full screen with an X (and Escape) to close it, with your daily reward, the wheel and crates side by side',
-    'the spinning wheel looks like a real prize wheel now: a chrome rim with blinking bulbs, painted slices with metal pegs, a flapper that clicks over every peg, and a long slow-down',
-    'new: crates. pick any price (100c or more) and open one for a random item: a bike you do not own, another crate, or coins. 70% of the time it is worth less than you paid, 30% of the time it is worth more',
-    'crates you win go in your crate list, and opening them is free (they use their own value as the price)'
-  ]},
-  { v:'0.0.38', date:'Oct 22, 2026', items:[
-    'police mode is easier: it always starts with 1 cop, and the cops call for backup (a new cop joins, with a flashing alert) whenever you get more than 2000m ahead of the nearest one',
-    'the distance of every cop is always shown on the game field (a tag over each cop, and a list on the left edge for the ones off screen)',
-    'new: press T (or tap the throw button) to throw something at the nearest cop for 10,000 coins and take him out of the chase. 10 second cooldown, and the last cop can never be taken out',
-    'the cops now speed up much slower (+10% every 30 seconds) and their speed no longer depends on your level',
-    'police mode has no levels any more: it is one continuous chase',
-    'chaos mode is harder: a pit at every pit slot and twice as often as regular modes (wider and deeper), a rougher road, more and taller ramps packed closer together, and heavier gravity'
-  ]},
-  { v:'0.0.37', date:'Oct 22, 2026', items:[
-    'the Chopper is now a normal bike with a helicopter rotor on top, and it pays 5x coins for air time',
-    'the Hyper Bike has a new, more detailed design (gold fork, stripe, windscreen, tail light and wing)',
-    'the stunt multiplier has no maximum now: the first step costs 30,000c and every step after costs 30,000c more than the one before. if you had already bought some, you got your coins back'
-  ]},
-  { v:'0.0.36', date:'Oct 22, 2026', items:[
-    'sales tax is now 10% (the rocket bike is still 20%)',
-    'rewards and settings swapped places on the main menu',
-    'two new bikes: the Chopper (80-170 mph, 25,000c) and the Hyper Bike (140-260 mph, 150,000c)'
-  ]},
-  { v:'0.0.35', date:'Oct 21, 2026', items:[
-    'daily is now rewards: it still has your daily reward, and now you can also buy a spin on the wheel for coins or a speed boost',
-    'new inventory (top left of the upgrades shop): every new bike you buy goes in it, and you can equip any bike you own',
-    'every bike keeps its own speed level, stunt level, paint and accessories. a new bike starts at base speed and base stunt level, and accessories stay on the one bike they were put on',
-    'upgrades page 4: buy a stunt multiplier (flips and stunts) and an air time multiplier (hang time) for more coins'
-  ]},
-  { v:'0.0.34', date:'Oct 21, 2026', items:[
-    'save fix: an old tab (or an old cloud copy) can no longer overwrite your newer progress. a tab with older data now stops saving and asks you to reload',
-    'cloud save fix: it now remembers the last version it synced, only uploads if the cloud has not changed since, and asks you which save to keep if both changed. loading a cloud save keeps a backup of what it replaced',
-    'new: export save / import save buttons in settings, and the browser is asked to keep your save permanently',
-    'night is now real night: dark blue sky with stars and a moon, everything dim, and only your headlamp, the area around the bike and the moon stay lit (Beam lights make the lamp much stronger)',
-    'weather rebuilt: rain has 3 layers of slanted drops, splashes on the ground, a wet road and distant lightning. snow has swaying flakes in 3 depths and settles on the road. fog has drifting banks, a thick low layer and you only see well near the bike',
-    'profile pictures can no longer be uploaded photos. pick an emoji, gradient, color or letter instead',
-    'new sign-in page design'
-  ]},
-  { v:'0.0.33', date:'Oct 12, 2026', items:[
-    'the harder the special stunt, the bigger its red zone (the balance bar now scales with the stunt difficulty)',
-    'the special stunts menu shows 5 stunts at a time (5, 5, 5, 5) and flips to the next group on its own when you move past the edge'
-  ]},
-  { v:'0.0.32', date:'Oct 12, 2026', items:[
-    '3 new special stunts: standing wheelie (stand on the pedals with the front wheel up), front wheelie (the back tire is in the air, you ride on the front wheel) and upside-down pedaling (a handstand where your legs spin). all three are hard with a bigger red zone',
-    'the two wheelies need the ground, and falling off the front wheelie sends you over the bars'
-  ]},
-  { v:'0.0.31', date:'Oct 12, 2026', items:[
-    '10 stunt types were removed (Lazy Flip, Rocker, Pogo, Tuck Ball, Reverse Roll, Hurricane, Spiral, Phantom, Windmill and Mega Barrel). 18 are left. if you owned any removed ones you get the coins back',
-    'the special stunts menu now works like the stunts menu: a live preview of the rider doing the skill with the balance bar, left / right arrows, level and progress, a cost card with a pay page, and the same animations',
-    'the train button moved into the special stunts menu and the training buttons on each tile are gone. it opens a pop-up with the skills you own, lowest level first',
-    'bug fixes: the train button now really starts practice, the skill bar no longer shows on the death screen or the menus, the rocket flame stops when you die, and the layout no longer overlaps on small screens'
-  ]},
-  { v:'0.0.30', date:'Oct 12, 2026', items:[
-    'stunt types now get way more expensive as you go: the first few are cheap, then every stunt costs about 50% more than the one before it, all the way up to millions',
-    '9 new stunt animations: Lazy Flip floats up, Reverse Roll rolls the other way, Hurricane gets blown sideways, Whiplash whips the frame 1.5 times, Phantom leaves a long ghost trail, Meteor is a fireball, Windmill has its own rotor, Mega Barrel rolls three times and Galaxy spins in a cloud of stars',
-    'every one of the new animations also has its own effects in the preview (streaks, rings, fire and stars), and shows in the air while you ride',
-    'the changelog now lists everything from the last updates',
-    'bug sweep: the train button now really starts practice (the stunts shop used to stay open over the game), the skill bar and tags no longer show on the death screen or the menus, and the rocket flame stops when you die',
-    'layout fixes: menus and the crash screen now sit above the game HUD, the top and bottom tags no longer overlap on small screens, and the start menu scrolls on short screens'
+  { v:'0.0.54', date:'Dec 2, 2026', items:[
+    'play with bots: pressing join on global now always gets you into a server, even when nobody else is on. while you wait you can tap “play with bots” and race a few bots straight away',
+    'if a real player joins while you are in a bot game, the bot game stops by itself and everyone is switched over to the real game',
+    'new countdown: when the server is ready it counts down from 5, then a versus screen shows the two sides with their bikes, then the screen splits apart from the middle and a 3 · 2 · 1 starts the game',
+    'the global server address is now fixed. the server box was removed from the global menu so it can no longer be changed'
   ]},
 ];
 // keep only the newest 2 updates in this list (delete the oldest when you add a new one)
@@ -7027,6 +7072,7 @@ $('profileBtn').onclick=openMine; nameEl.onclick=openMine; avHolder.onclick=open
    runs on your own PC (bike_global_server.py) behind a cloudflare tunnel, over a WebSocket.
    no firestore is used for the games themselves (only the existing follows list to fill the "playing now" box). */
 const GM_MAX=10, GM_CAP=30, GM_FEE=5000, GM_LEN=600, GM_DUR=60, GM_PUSH_MS=100;   // 10 per room, 30 on the whole server, positions sent 10x a second
+const GM_COUNT=5000, GM_VS=3500, GM_GO=3000, GM_LEAD=GM_COUNT+GM_VS+GM_GO;   // 5 s ready count · 3.5 s versus screen · 3 s (3,2,1) = 11.5 s
 const GM_CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const G={scope:'local',net:null,sub:'join',peerIntent:null,type:'race',roomId:null,room:null,players:{},remote:{},unsubR:null,unsubP:null,hb:null,tick:null,raf:0,
   off:0,round:-1,stage:'none',run:null,busy:false,starting:false,lobbySig:'',prof:new Map(),sprites:new Map(),lastPush:0,
@@ -7189,7 +7235,7 @@ function psMakeServer(code){
       const code=psStr(m.code,6).toUpperCase().replace(/[^A-Z0-9]/g,''), r=S.room;
       if(c.inRoom) return c.send({t:'rej',why:'inroom'});
       if(!r||code!==S.code) return c.send({t:'rej',why:'badcode'});
-      if(r.status!=='lobby'||(r.startAt&&r.startAt-now<4500)) return c.send({t:'rej',why:'started'});
+      if(r.status!=='lobby'||(r.startAt&&r.startAt-now<7000)) return c.send({t:'rej',why:'started'});
       if(r.members.length>=PS.MAX) return c.send({t:'rej',why:'full'});
       addMember(c); c.send({t:'ok',room:view(r),me:c.uid}); return sendRoom();
     }
@@ -7200,7 +7246,7 @@ function psMakeServer(code){
       const again=!!r.startAt;
       if(!again&&r.members.length<2) return c.send({t:'rej',why:'few'});
       if(again&&now<r.startAt+8000) return c.send({t:'rej',why:'busy'});
-      r.startAt=now+5000; r.status='lobby';
+      r.startAt=now+GM_LEAD; r.status='lobby';
       if(again){ r.round++; for(const p of Object.values(r.players)) resetP(p,r); }
       r.dirty=true; sendRoom(); return c.send({t:'ok',started:true});
     }
@@ -7289,26 +7335,36 @@ function psSocket(){
 const GM_SERVER='wss://globalxyz5.declan.fun';   // e.g. 'wss://global.declan.fun'  (leave '' to use the box in the global menu)
 const gmTab=(()=>{ try{ let t=sessionStorage.getItem('gm_tab'); if(!t){ t=Math.random().toString(36).slice(2,6); sessionStorage.setItem('gm_tab',t); } return t; }catch(e){ return Math.random().toString(36).slice(2,6); } })();
 const gmMe={
-  get uid(){ return (typeof user!=='undefined'&&user?user.uid:'guest')+'~'+gmTab; },
+  get acct(){ return (typeof user!=='undefined'&&user?user.uid:'guest')+'~'+gmTab; },
+  get uid(){ return G.sid||gmMe.acct; },   // the server gives each connection its own id (it can not be claimed by someone else)
   get handle(){ return (typeof profile!=='undefined'&&profile&&profile.handle)||('guest'+gmTab); },
   get name(){ return (typeof profile!=='undefined'&&profile&&profile.name)||gmMe.handle; }
 };
 function gmServerUrl(){
-  let u=''; try{ u=localStorage.getItem('gm_server')||''; }catch(e){}
-  u=(u||GM_SERVER||'').trim().replace(/\/+$/,''); if(!u) return '';
+  let u=GM_SERVER;   // fixed: players can not change the global server
+  u=(u||'').trim().replace(/\/+$/,''); if(!u) return '';
   if(/^https:\/\//i.test(u)) u='wss://'+u.slice(8); else if(/^http:\/\//i.test(u)) u='ws://'+u.slice(7); else if(!/^wss?:\/\//i.test(u)) u='wss://'+u;
   return u;
+}
+function gmLiveUI(){
+  const e=$('gmLive'); if(!e) return; e.textContent='';
+  const C=G.conn, s=C&&C.stats; if(G.net!=='global'||!s) return;
+  const lob=Array.isArray(s.lobbies)?s.lobbies:[], icon={race:'🏁',timed:'⏱',teams:'👥'}, row=gmEl('div','gm-chips');
+  if(!lob.length) row.appendChild(gmEl('span','gm-chip','no public servers open · press join to open one'));
+  lob.slice(0,6).forEach(l=>{ const ty=gmStr(l&&l.type,8), st=['waiting','starting','racing'].includes(l&&l.st)?l.st:'waiting'; row.appendChild(gmEl('span','gm-chip '+st,(icon[ty]||'🏁')+' '+ty+' '+((l&&l.n)|0)+'/'+GM_MAX+' · '+st)); });
+  e.appendChild(row);
+  if(Array.isArray(s.names)&&s.names.length) e.appendChild(gmEl('div','gm-names','online: '+s.names.slice(0,8).map(n=>'@'+gmStr(n,14)).join('  ')));
 }
 function gmStatUI(){
   const e=$('gmStat'); if(!e) return;
   if(G.net==='peer'){ e.className='gm-stat on'; e.lastChild.textContent='peerjs · host a room, or join with a code'; return; }
   const C=G.conn, s=C&&C.stats; let cls='off', txt;
-  if(!gmServerUrl()){ txt='no server address yet · open "server" below'; }
+  if(!gmServerUrl()){ txt='the global server is not set up yet'; }
   else if(G.connP){ cls='wait'; txt='connecting…'; }
   else if(!C||!s){ txt=G.connErr||'server offline · tap to retry'; }
   else if(s.players>=s.cap){ cls='full'; txt='server full · '+s.players+'/'+s.cap+' players'; }
-  else{ cls='on'; txt='online · '+s.players+'/'+s.cap+' players · '+s.rooms+' open server'+(s.rooms===1?'':'s'); }
-  e.className='gm-stat '+cls; e.lastChild.textContent=txt;
+  else{ cls='on'; txt='online · '+s.players+'/'+s.cap+' players · '+s.rooms+' open server'+(s.rooms===1?'':'s')+(C.best?' · '+Math.round(C.best.rtt)+' ms':''); }
+  e.className='gm-stat '+cls; e.lastChild.textContent=txt; gmLiveUI();
 }
 function gmConnect(){
   if(G.conn&&G.conn.ready) return Promise.resolve(G.conn);
@@ -7317,17 +7373,19 @@ function gmConnect(){
   G.connErr=''; 
   G.connP=new Promise((res,rej)=>{
     let ws; try{ ws=G.net==='peer'?psSocket():new WebSocket(url); }catch(e){ rej({type:'bad'}); return; }
-    const C={ws,ready:false,stats:null,best:null};
+    const C={ws,ready:false,stats:null,best:null}; G.sid='';
     const to=setTimeout(()=>{ try{ ws.close(); }catch(e){} rej({type:'timeout'}); },G.net==='peer'?15000:9000);
-    ws.onopen=()=>{ let look=0; try{ look=window.__bikeLook.encode(); }catch(e){} ws.send(JSON.stringify({t:'hello',uid:gmMe.uid,handle:gmMe.handle,name:gmMe.name,look})); };
+    ws.onopen=()=>{ let look=0; try{ look=window.__bikeLook.encode(); }catch(e){} ws.send(JSON.stringify({t:'hello',uid:gmMe.acct,handle:gmMe.handle,name:gmMe.name,look})); };
     ws.onmessage=ev=>{
+      if(typeof ev.data==='string'&&ev.data.length>20000) return;
       let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
-      if(m.t==='hi'){ clearTimeout(to); C.ready=true; C.stats={players:m.players,cap:m.cap,rooms:m.rooms,roomMax:m.roomMax}; G.conn=C; G.off=Number(m.now)-Date.now(); res(C); return; }
+      if(!m||typeof m!=='object') return;
+      if(m.t==='hi'){ clearTimeout(to); C.ready=true; G.retryMs=1000; G.sid=typeof m.sid==='string'?m.sid.slice(0,40):''; C.stats={players:m.players,cap:m.cap,rooms:m.rooms,roomMax:m.roomMax,lobbies:m.lobbies,names:m.names}; G.conn=C; G.off=Number(m.now)-Date.now(); res(C); return; }
       gmClientMsg(m);
     };
     ws.onclose=ev=>{
       clearTimeout(to);
-      if(G.conn===C){ G.conn=null; G.pending&&G.pending(null); if(G.roomId) gmGone(ev.code===4000?'you joined from another tab':'lost connection to the server'); }
+      if(G.conn===C){ G.conn=null; G.sid=''; G.pending&&G.pending(null); if(!G.roomId&&gmIsGlobal()){ G.retryMs=Math.min(15000,(G.retryMs||1000)*2); clearTimeout(G.retryT); G.retryT=setTimeout(()=>{ if(!G.conn&&!G.roomId&&gmIsGlobal()) gmConnect().then(()=>gmStatPoll()).catch(()=>{}); },G.retryMs); } if(G.roomId) gmGone(ev.code===4000?'you joined from another tab':'lost connection to the server'); }
       rej({type:(ev&&ev.ptype)||'closed',code:ev&&ev.code}); gmStatUI();
     };
     ws.onerror=()=>{};
@@ -7351,7 +7409,16 @@ function gmAsk(msg){
     if(!gmWsSend(msg)){ clearTimeout(to); G.pending=null; resolve({t:'rej',why:'timeout'}); }
   });
 }
+const gmStr=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'').slice(0,n):'';
+function gmCleanRoom(r){
+  if(!r||typeof r!=='object') return {members:[],profiles:{},type:'race',status:'lobby',round:0,startAt:null};
+  const mem=(Array.isArray(r.members)?r.members:[]).filter(x=>typeof x==='string').slice(0,GM_MAX).map(x=>gmStr(x,64)), pr={};
+  if(r.profiles&&typeof r.profiles==='object') mem.forEach(u=>{ const q=r.profiles[u]; if(q&&typeof q==='object') pr[u]={handle:gmStr(q.handle,24),name:gmStr(q.name,40),look:Number.isFinite(+q.look)?+q.look:0}; });
+  return Object.assign({},r,{id:gmStr(r.id,12),type:['race','timed','teams'].includes(r.type)?r.type:'race',hostUid:gmStr(r.hostUid,64),members:mem,profiles:pr,status:r.status==='playing'?'playing':'lobby',round:Math.max(0,Math.min(1e6,r.round|0)),startAt:r.startAt?(Number(r.startAt)||null):null});
+}
 function gmApplyRoom(room){
+  room=gmCleanRoom(room); G.srvRoom=room;
+  if(G.bot){ if((room.members||[]).length>=2||room.startAt||room.status!=='lobby') gmBotStop(true); else room=gmBotRoom(room); }
   G.room=room; const np={}, pr=room.profiles||{};
   (room.members||[]).forEach(uid=>{ np[uid]=Object.assign({round:room.round||0,x:0,v:0,score:0,fin:false,finMs:0,done:false},G.players[uid]||{},pr[uid]||{}); });
   G.players=np;
@@ -7363,11 +7430,11 @@ function gmClientMsg(m){
     case 'ok': case 'rej': if(G.pending){ G.pending(m); } if(m.t==='rej'&&m.online!=null&&C&&C.stats){ C.stats.players=m.online; gmStatUI(); } break;
     case 'room': if(G.roomId){ gmApplyRoom(m.room); gmRoomChanged(); gmPlayersChanged(); } break;
     case 'p': if(G.roomId&&G.room&&m.r===(G.room.round||0)){
-        for(const [uid,a] of Object.entries(m.d||{})){ const p=G.players[uid]; if(p&&Array.isArray(a)) Object.assign(p,{round:m.r,x:a[0],v:a[1],score:a[2],fin:!!a[3],finMs:a[4],done:!!a[5]}); }
+        for(const [uid,a] of Object.entries(m.d||{})){ const p=G.players[uid]; if(p&&Array.isArray(a)) { const n=(v,lo,hi)=>Math.max(lo,Math.min(hi,Number(v)||0)); Object.assign(p,{round:m.r,x:n(a[0],0,GM_LEN),v:n(a[1],0,60),score:n(a[2],0,9999)|0,fin:!!a[3],finMs:n(a[4],0,1e7),done:!!a[5]}); } }
         gmPlayersChanged(); } break;
     case 'closed': if(G.roomId) gmGone(m.why||'the room was closed'); break;
     case 'pong': if(C){ const t1=Date.now(), rtt=t1-Number(m.c); if(rtt>=0&&(!C.best||rtt<C.best.rtt)){ C.best={rtt,off:Number(m.h)-(Number(m.c)+t1)/2}; G.off=Math.max(-3600000,Math.min(3600000,C.best.off)); } } break;
-    case 'status': if(C){ C.stats={players:m.players,cap:m.cap,rooms:m.rooms,roomMax:m.roomMax}; gmStatUI(); if(Array.isArray(m.who)&&G.whoCb){ const cb=G.whoCb; G.whoCb=null; cb(m.who); } else if(Array.isArray(m.who)) gmNowShow(m.who); } break;
+    case 'status': if(C){ C.stats={players:m.players,cap:m.cap,rooms:m.rooms,roomMax:m.roomMax,lobbies:m.lobbies,names:m.names}; gmStatUI(); if(Array.isArray(m.who)&&G.whoCb){ const cb=G.whoCb; G.whoCb=null; cb(m.who); } else if(Array.isArray(m.who)) gmNowShow(m.who); } break;
   }
 }
 const GM_WHY={
@@ -7391,16 +7458,17 @@ async function gmDo(msg,failCb){
   gmBusy(true); gmMsg('connecting…'); $('gmOpen').classList.add('hidden');
   try{
     try{ await gmConnect(); }
-    catch(e){ if(G.net==='peer'){ gmMsg(psErr(e)); return false; } gmMsg(e&&e.type==='nourl'?'the global server address is not set yet. open "server" below and paste your tunnel address.':"can't reach the global server. it may be offline."); return false; }
+    catch(e){ if(G.net==='peer'){ gmMsg(psErr(e)); return false; } gmMsg("can't reach the global server. it may be offline."); return false; }
     gmMsg('');
     const r=await gmAsk(msg);
     if(r.t==='ok'){ gmMsg(''); await gmEnter(r.room.id,r.room); return true; }
+    if(r.why==='nofind'&&(msg.t==='find'||msg.t==='quick')&&G.net==='global'){ G.pendingOpen=true; gmMsg('opening a server…'); return false; }
     const txt=GM_WHY[r.why]||('could not join ('+r.why+')'); gmMsg(txt); if(r.why!=='nofind') gmToast(txt);
     if(r.why==='nofind') $('gmOpen').classList.remove('hidden');
     return false;
   }finally{ gmBusy(false); }
 }
-const gmFind=()=>gmDo({t:'find',type:G.type});
+const gmFind=async()=>{ G.pendingOpen=false; const ok=await gmDo({t:'quick',type:G.type}); if(!ok&&G.pendingOpen){ G.pendingOpen=false; return gmOpenServer(false); } return ok; };
 const gmOpenServer=priv=>gmDo({t:'open',type:G.type,private:!!priv});
 function gmJoinRoom(id){ id=String(id||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(id.length!==6){ gmMsg('room codes are 6 characters'); return Promise.resolve(false); } return gmDo({t:'join',code:id}); }
 
@@ -7410,9 +7478,10 @@ async function gmEnter(id,data){
   startScreenEl.classList.add('hidden'); $('gmOv').classList.remove('hidden'); gmBuildLobby(); gmShow('lobby');
   gmPing(6); clearInterval(G.pingT); G.pingT=setInterval(()=>gmPing(3),30000);
   gmRoomChanged();
-  G.tick=setInterval(gmStep,200);
+  G.tick=setInterval(gmStep,100);
 }
 function gmStopAll(){
+  G.bot=null; clearInterval(G.botT); G.botT=null; gmVsHide();
   clearInterval(G.tick); G.tick=null; cancelAnimationFrame(G.raf); G.raf=0; clearInterval(G.pingT); G.pingT=null;
   G.roomId=null; G.room=null; G.players={}; G.remote={}; G.run=null; G.stage='none'; G.round=-1;
   $('gmOv').classList.add('hidden'); startScreenEl.classList.remove('hidden');
@@ -7429,7 +7498,7 @@ addEventListener('pagehide',()=>{ try{ if(G.conn) G.conn.ws.close(1000); }catch(
 function gmPhase(){
   const r=G.room; if(!r) return 'none'; if(!r.startAt) return 'lobby';
   const t=gmClock()-Number(r.startAt);
-  if(t<-3000) return 'count'; if(t<0) return 'ready'; return 'match';
+  if(t<-(GM_VS+GM_GO)) return 'count'; if(t<-GM_GO) return 'versus'; if(t<0) return 'ready'; return 'match';
 }
 const gmMatchMs=r=>gmFlip(r)?GM_DUR*1000:120000;
 function gmRoomChanged(){
@@ -7465,6 +7534,83 @@ async function gmHostStart(){
   G.busy=false; G.lobbySig=''; G.rcache=null; gmStep();
 }
 
+
+/* ---------- play with bots (local, switches to the real game when a person joins) ---------- */
+const GM_BOT_NAMES=['nova','turbo','pixel','blaze','drift','rocket','comet','zap','echo','viper','ember','ghost'];
+function gmBotRoom(room){ const b=G.bot; return Object.assign({},room,{members:(room.members||[]).concat(b.bots.map(x=>x.uid)),startAt:b.startAt,profiles:Object.assign({},room.profiles||{},b.prof)}); }
+function gmBotStop(sw){
+  G.bot=null; clearInterval(G.botT); G.botT=null;
+  if(sw){ gmToast('a player joined · switching to the real game'); G.stage='none'; G.run=null; G.remote={}; G.rcache=null; G.round=-1; G.lobbySig=''; gmVsHide(); }
+}
+function gmBotStart(){
+  const base=G.srvRoom; if(!G.roomId||!base||base.private||(base.members||[]).length>=2||base.startAt) return;
+  const n=base.type==='teams'?3:4, names=GM_BOT_NAMES.slice().sort(()=>Math.random()-.5), bots=[], prof={};
+  for(let i=0;i<n;i++){
+    const uid='bot~'+i+Math.random().toString(36).slice(2,6);
+    prof[uid]={handle:'bot_'+names[i],name:'Bot '+names[i],look:(()=>{ try{ return window.__bikeLook.random(); }catch(e){ return 0; } })()};
+    bots.push({uid,rate:4.2+Math.random()*3.4,v:0,x:0,acc:Math.random()*.6,per:1.5+Math.random()*1.8,score:0});
+  }
+  G.bot={startAt:gmClock()+GM_LEAD,bots,prof}; G.botLast=0;
+  clearInterval(G.botT); G.botT=setInterval(gmBotTick,100);
+  G.stage='none'; G.run=null; G.remote={}; G.rcache=null; G.round=-1; G.lobbySig='';
+  gmApplyRoom(base); gmRoomChanged();
+}
+function gmBotTick(){
+  const b=G.bot, r=G.room; if(!b||!r||!G.roomId) return;
+  const nowP=performance.now(), dt=Math.min(.3,Math.max(.02,(nowP-(G.botLast||nowP-100))/1000)); G.botLast=nowP;
+  const t=(gmClock()-b.startAt)/1000, flip=gmFlip(r); let ch=false;
+  b.bots.forEach(o=>{
+    const p=G.players[o.uid]; if(!p) return; p.round=r.round||0; ch=true;
+    if(t<=0) return;
+    if(!flip){
+      if(!p.fin){ o.v=Math.min(46,o.v+1.9*o.rate*dt*(.6+Math.random()*.8)); o.v*=Math.exp(-.4*dt); o.x+=o.v*dt;
+        if(o.x>=GM_LEN){ o.x=GM_LEN; p.fin=true; p.finMs=Math.max(1,Math.round(t*1000)); } }
+      else o.v*=Math.exp(-1.2*dt);
+      p.x=Math.round(o.x*10)/10; p.v=Math.round(o.v*10)/10;
+    }else{
+      if(t<GM_DUR){ o.acc+=dt/o.per; while(o.acc>=1){ o.acc-=1; o.score++; o.per=1.5+Math.random()*1.8; } } else p.done=true;
+      p.score=o.score;
+    }
+  });
+  if(ch) gmPlayersChanged();
+}
+
+/* ---------- versus screen ---------- */
+function gmVsHide(){ const v=$('gmVs'); if(v&&!v.classList.contains('hidden')){ v.classList.add('hidden'); v.textContent=''; } G.vsKey=''; }
+function gmVsShow(){
+  const r=G.room, v=$('gmVs'); if(!r||!v) return;
+  const key=(r.round||0)+'/'+r.startAt; if(G.vsKey===key&&!v.classList.contains('hidden')) return;
+  G.vsKey=key; v.textContent='';
+  v.style.setProperty('--el',Math.max(0,Math.round(gmClock()-Number(r.startAt)+GM_VS+GM_GO))+'ms');
+  const teams=r.type==='teams', L=[], R=[];
+  (r.members||[]).forEach(uid=>{
+    const d=G.players[uid]||{}, me=uid===gmMe.uid, o={uid,me,handle:me?gmMe.handle:(d.handle||'player'),look:me?gmMine():d.look};
+    if(teams) (gmTeamOf(uid)===0?L:R).push(o); else (me?L:R).push(o);
+  });
+  const cnt=a=>a.length+(a.length===1?' player':' players');
+  const mk=(side,list,title,sub)=>{
+    const half=gmEl('div','vs-half '+side), pn=gmEl('div','vs-pane'); half.appendChild(pn);
+    pn.appendChild(gmEl('div','vs-fx'));
+    const lb=gmEl('div','vs-label'); lb.appendChild(gmEl('b','',title)); lb.appendChild(gmEl('span','',sub)); pn.appendChild(lb);
+    const fi=gmEl('div','vs-fighters'), n=Math.max(1,list.length), w=n<=1?300:n<=2?230:n<=4?170:n<=6?135:110;
+    list.forEach((o,i)=>{
+      const f=gmEl('div','vs-f'+(o.me?' me':'')); f.style.setProperty('--d',(520+i*110)+'ms'); f.style.width='min('+w+'px,'+Math.floor(46/Math.min(n,3))+'vw)';
+      const fl=gmEl('div','vs-flip'); if(side==='right') fl.style.transform='scaleX(-1)';
+      const cv=document.createElement('canvas'); cv.width=w*2; cv.height=Math.round(w*1.1);
+      try{ gmBike(cv.getContext('2d'),o.look,cv.width/2,cv.height-12,cv.width-10,cv.height-26,0,1); }catch(e){}
+      fl.appendChild(cv); f.appendChild(fl); const nm=gmEl('div','vs-name','@'+String(o.handle).slice(0,14)+(o.me?' · you':'')), tc=gmTag(o.look); if(tc){ nm.style.background=tc.bg; nm.style.color=tc.fg; nm.style.boxShadow='0 0 0 2px #111'; } f.appendChild(nm); fi.appendChild(f);
+    });
+    pn.appendChild(fi); return half;
+  };
+  v.appendChild(mk('left',L,teams?'red team':'you',cnt(L)));
+  v.appendChild(mk('right',R,teams?'blue team':(R.length>1?'rivals':'rival'),cnt(R)));
+  v.appendChild(gmEl('div','vs-seam'));
+  const bd=gmEl('div','vs-badge'); bd.appendChild(gmEl('span','','VS')); v.appendChild(bd);
+  v.appendChild(gmEl('div','vs-mode',teams?'teams · 60 s':gmFlip(r)?'timed · 60 s':'race · '+GM_LEN+' m'));
+  v.appendChild(gmEl('div','vs-flash'));
+  v.classList.remove('hidden');
+}
+
 /* ---------- overlay views ---------- */
 function gmShow(v){
   if(G.view===v) return; G.view=v;
@@ -7486,6 +7632,7 @@ function gmBuildLobby(keep){
     c.appendChild(cp); box.appendChild(c);
   }
   const cnt=gmEl('div','gm-count'); cnt.id='gmLobCount'; box.appendChild(cnt);
+  const big=gmEl('div','gm-big'); big.id='gmLobBig'; box.appendChild(big);
   const list=gmEl('div','gm-plist'); list.id='gmLobList'; box.appendChild(list);
   const st=gmEl('div','gm-status'); st.id='gmLobStatus'; box.appendChild(st);
   const row=gmEl('div','gm-row'); row.id='gmLobBtns'; box.appendChild(row);
@@ -7494,17 +7641,18 @@ function gmBuildLobby(keep){
 function gmRenderLobby(){
   const r=G.room; if(!r||!$('gmLobList')) return;
   const m=r.members||[], t=gmClock(), isHost=r.hostUid===gmMe.uid, ph=gmPhase();
-  const sig=m.join(',')+'|'+Object.keys(G.players).join(',')+'|'+(r.startAt?1:0)+'|'+isHost+'|'+G.busy;
+  const sig=m.join(',')+'|'+Object.keys(G.players).join(',')+'|'+(r.startAt?1:0)+'|'+isHost+'|'+G.busy+'|'+(G.bot?1:0);
   $('gmLobCount').textContent=m.length+' / '+GM_MAX+' players';
-  let s;
-  if(r.startAt){ s='starting in '+Math.max(0,Math.ceil((Number(r.startAt)-t)/1000))+'s'; }
+  let s, bigTxt='';
+  if(r.startAt){ const n=Math.max(1,Math.min(5,Math.ceil((Number(r.startAt)-GM_VS-GM_GO-t)/1000))); s=G.bot?'bot game · get ready':'server ready · starting in '+n+'s'; bigTxt=String(n); }
   else if(r.private) s=isHost?(m.length<2?'waiting for players · share the room code':'everyone is in? press start'):'waiting for the host to start';
-  else s=m.length<2?'waiting for another player to join… (starts when 2 are in)':'starting soon…';
+  else s=m.length<2?'waiting for another player… or play with bots while you wait':'starting soon…';
   $('gmLobStatus').textContent=s;
+  const bg=$('gmLobBig'); if(bg&&bg.textContent!==bigTxt){ bg.textContent=bigTxt; bg.classList.remove('pulse'); void bg.offsetWidth; if(bigTxt) bg.classList.add('pulse'); }
   if(sig===G.lobbySig) return; G.lobbySig=sig;
   const list=$('gmLobList'); list.textContent='';
   (r.type==='teams'?m.slice().sort((x,y)=>gmTeamOf(x)-gmTeamOf(y)):m).forEach(uid=>{
-    const d=G.players[uid], row=gmEl('div','gm-p'+(uid===gmMe.uid?' me':''));
+    const d=G.players[uid], row=gmEl('div','gm-p'+(uid===gmMe.uid?' me':'')); { const tc=gmTag(d&&d.look); if(tc) row.style.borderLeft='6px solid '+tc.bg; }
     const h=d?d.handle:(uid===gmMe.uid?gmMe.handle:'…'), n=d?d.name:'';
     row.appendChild(gmAvatar(uid,h,n||h,30));
     const w=gmEl('span','gm-who'); w.appendChild(gmEl('b','','@'+String(h).slice(0,16))); w.appendChild(gmEl('span','',(uid===r.hostUid?(r.private?'host':'')+(uid===gmMe.uid?(r.private?' · you':'you'):''):(uid===gmMe.uid?'you':''))||String(n||'').slice(0,20)));
@@ -7514,6 +7662,7 @@ function gmRenderLobby(){
   if(r.private&&isHost&&!r.startAt){
     const b=gmEl('button','gm-btn on','start · '+GM_FEE.toLocaleString('en-US')+'c'); b.type='button'; b.disabled=m.length<2||G.busy; b.onclick=gmHostStart; btns.appendChild(b);
   }
+  if(!r.private&&!r.startAt&&!G.bot&&m.length<2&&gmIsGlobal()){ const bb=gmEl('button','gm-btn on','🤖 play with bots'); bb.type='button'; bb.onclick=gmBotStart; btns.appendChild(bb); }
   const lv=gmEl('button','gm-btn',r.private&&isHost?'close room':'leave'); lv.type='button'; lv.onclick=()=>gmLeave(); btns.appendChild(lv);
 }
 
@@ -7521,11 +7670,12 @@ function gmRenderLobby(){
 function gmStep(){
   if(!G.roomId||!G.room) return;
   const r=G.room, ph=gmPhase();
-  if(G.stage==='results'){ gmShow('res'); gmRenderRes(); return; }
-  if(ph==='lobby'||ph==='count'){ G.stage='none'; gmShow('lobby'); gmRenderLobby(); return; }
+  if(G.stage==='results'){ gmVsHide(); gmShow('res'); gmRenderRes(); return; }
+  if(ph==='lobby'||ph==='count'){ G.stage='none'; G.run=null; gmVsHide(); gmShow('lobby'); gmRenderLobby(); return; }
   // ready / match
   if(!G.run){ gmStartRun(); }
   if(G.stage==='play') gmShow('play');
+  if(ph==='versus') gmVsShow(); else gmVsHide();
   gmCheckEnd();
 }
 function gmCheckEnd(){
@@ -7559,7 +7709,7 @@ function gmStartRun(){
   const th=document.documentElement.classList.contains('uthemed');
   G.real=th?{sky:G.col.bg,fill:G.col.cloud,line:G.col.fg,cloud:G.col.cloud,grid:'rgba(128,128,128,.10)',dash:G.col.line,pill:G.col.bg,pillLine:G.col.line,fg:G.col.fg,muted:G.col.muted}
            :{sky:'#ffffff',fill:'#eeeeee',line:'#111111',cloud:'#f2f2f2',grid:'rgba(0,0,0,.035)',dash:'rgba(0,0,0,.18)',pill:'rgba(255,255,255,.78)',pillLine:'#cccccc',fg:'#111111',muted:'#777777'};
-  G.stage='play'; G.lastPush=0;
+  G.stage='play'; G.lastPush=0; G.ghost={};
 }
 function gmAct(){
   const run=G.run, r=G.room; if(!run||G.stage!=='play') return;
@@ -7617,6 +7767,13 @@ function gmSprite(code){
   }catch(e){}
   G.sprites.set(key,s); return s;
 }
+const gmTagCache=new Map();
+function gmTag(code){   // name-tag colours from a player's bike colour: {bg, fg}
+  const k='k'+code; if(gmTagCache.has(k)) return gmTagCache.get(k);
+  let hex=null; try{ hex=window.__bikeLook.color(code); }catch(e){}
+  let r=null; if(typeof hex==='string'&&/^#[0-9a-f]{6}$/i.test(hex)){ const n=parseInt(hex.slice(1),16), lum=(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255; r={bg:hex,fg:lum>.62?'#111':'#fff'}; }
+  gmTagCache.set(k,r); return r;
+}
 function gmBike(ctx,code,cx,bottom,bw,bh,ang,alpha){   // draws the bike with its wheels' bottom at (cx,bottom)
   const s=gmSprite(code), k=Math.min(bw/s.sw,bh/s.sh), dw=s.sw*k, dh=s.sh*k;
   ctx.save(); ctx.translate(cx,bottom-dh*.42); ctx.rotate(ang||0); if(alpha!=null) ctx.globalAlpha=alpha;
@@ -7651,11 +7808,33 @@ function gmPush(force){
   gmSendMe(o,true);
 }
 function gmCountdown(ctx,t){   // big 3 · 2 · 1 · GO
-  if(t>=1.1) return; let s; if(t<0) s=String(Math.ceil(-t)); else s='GO!';
+  if(t>=1.1||t<-3) return; let s; if(t<0) s=String(Math.ceil(-t)); else s='GO!';
   const a=t<0?1:Math.max(0,1-t/1.1); ctx.save(); ctx.globalAlpha=a; gmText(ctx,s,G.vw/2,G.vh/2-20,t<0?120:96,(G.real&&G.real.fg)||G.col.fg,'center',800); ctx.restore();
 }
 
 /* ----- race ----- */
+
+/* ----- shared scenery (classic black-and-white look, just with depth) ----- */
+function gmScenery(ctx,R,cam,v,tt,laneY){
+  const g=ctx.createLinearGradient(0,0,0,laneY); g.addColorStop(0,R.sky); g.addColorStop(1,R.cloud); ctx.fillStyle=g; ctx.fillRect(0,0,GW,laneY+2);
+  ctx.fillStyle=R.sky; ctx.strokeStyle=R.dash; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(800,100,34,0,7); ctx.fill(); ctx.stroke();
+  for(let i=0;i<5;i++){ const x=(((i*290-cam*.05-tt*7)%1450)+1450)%1450-190, y=62+(i%3)*34; ctx.beginPath(); ctx.ellipse(x,y,56,20,0,0,7); ctx.ellipse(x+34,y-8,31,19,0,0,7); ctx.ellipse(x-34,y-6,28,17,0,0,7); ctx.fillStyle=R.sky; ctx.fill(); }
+  const mtn=(par,base,amp,al)=>{ ctx.beginPath(); ctx.moveTo(-10,laneY+2); for(let x=-10;x<=GW+16;x+=16){ const w=x+cam*par; ctx.lineTo(x,base-Math.abs(Math.sin(w*.0042+1))*amp-Math.sin(w*.011)*amp*.25); } ctx.lineTo(GW+16,laneY+2); ctx.closePath(); ctx.globalAlpha=al; ctx.fillStyle=R.line; ctx.fill(); ctx.globalAlpha=Math.min(1,al*5); ctx.strokeStyle=R.dash; ctx.lineWidth=1.2; ctx.stroke(); ctx.globalAlpha=1; };
+  mtn(.1,laneY-40,120,.06); mtn(.28,laneY-8,64,.1);
+  if(v>20){ ctx.strokeStyle=R.line; ctx.lineWidth=1.4; ctx.globalAlpha=Math.min(.22,(v-20)/120); for(let i=0;i<9;i++){ const y=110+((i*53)%200), len=60+(i*37)%90, x=(GW+200)-((tt*(900+i*70)+i*190)%(GW+400)); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+len,y); ctx.stroke(); } ctx.globalAlpha=1; }
+}
+function gmDust(ctx,R,x,gy,v,tt){
+  if(v<6) return; ctx.save(); ctx.fillStyle=R.line;
+  for(let k=0;k<7;k++){ const f=(tt*2.4+k/7)%1; ctx.globalAlpha=(1-f)*Math.min(.3,v/120); ctx.beginPath(); ctx.arc(x-34-f*70,gy-2-f*(10+v*.3),2.5+f*7,0,7); ctx.fill(); }
+  ctx.restore();
+}
+function gmFinish(ctx,R,x,laneY){
+  if(x<-140||x>GW+160) return; const top=laneY-150;
+  for(let k=0;k<5;k++) for(let j=0;j<2;j++){ ctx.fillStyle=(k+j)%2?R.fg:R.sky; ctx.fillRect(x+j*10,laneY+4+k*8,10,8); }
+  ctx.fillStyle=R.fg; ctx.fillRect(x-4,top,8,152); ctx.fillRect(x+92,top,8,152);
+  for(let i=0;i<10;i++) for(let j=0;j<2;j++){ ctx.fillStyle=(i+j)%2?R.fg:R.sky; ctx.fillRect(x+4+i*9.6,top+j*12,9.6,12); }
+  ctx.strokeStyle=R.fg; ctx.lineWidth=1.4; ctx.strokeRect(x+4,top,96,24); gmText(ctx,'FINISH',x+48,top+40,13,R.fg,'center',800);
+}
 function gmRace(ctx,dt){
   const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000;
   if(t>=0&&!run.fin){
@@ -7666,30 +7845,39 @@ function gmRace(ctx,dt){
   const all=gmLive(), others=all.filter(p=>p.uid!==gmMe.uid);
   const me={uid:gmMe.uid,handle:gmMe.handle,name:gmMe.name,look:gmMine(),x:run.x,fin:run.fin,finMs:run.finMs};
   const lanes=[me].concat(others).slice(0,GM_MAX);
-  // everyone rides in ONE lane, stacked on top of each other, with their @handle floating above their bike
-  const X0=150, X1=868, trackW=X1-X0, laneY=330;
-  const R=G.real, gy0=laneY+2;
-  ctx.fillStyle=R.cloud; for(let i=0;i<4;i++){ const cx=120+i*250, cy=70+(i%2)*40; ctx.beginPath(); ctx.ellipse(cx,cy,56,22,0,0,7); ctx.ellipse(cx+34,cy-8,31,20,0,0,7); ctx.ellipse(cx-34,cy-6,28,18,0,0,7); ctx.fill(); }
-  ctx.fillStyle=R.fill; ctx.fillRect(0,gy0,GW,GH-gy0); ctx.strokeStyle=R.line; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(0,gy0); ctx.lineTo(GW,gy0); ctx.stroke();
+  // a real scrolling race: the camera follows you, everyone rides on one long road
+  const laneY=330, PX=15, CX=300, R=G.real, tt=performance.now()/1000, sxm=m=>CX+(m-run.x)*PX;
+  gmScenery(ctx,R,run.x*PX,run.v,tt,laneY);
+  ctx.fillStyle=R.fill; ctx.fillRect(0,laneY+2,GW,GH-laneY-2); ctx.strokeStyle=R.line; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(0,laneY+2); ctx.lineTo(GW,laneY+2); ctx.stroke();
   gmPill(ctx,'first to '+GM_LEN+' m',GW/2-70,30,15); gmPill(ctx,Math.round(run.v*2.237)+' mph',GW/2+80,30,15);
   const pos=lanes.map(p=>{
     const isMe=p.uid===gmMe.uid; let dx;
     if(isMe) dx=run.x;
     else{ const o=G.remote[p.uid]; if(o){ const age=Math.min(1.2,(performance.now()-o.at)/1000); const target=Math.min(GM_LEN,o.tx+o.v*age*.8); o.x+=(target-o.x)*Math.min(1,dt*9); dx=p.fin?GM_LEN:o.x; } else dx=p.x; }
-    return {p,isMe,dx,px:X0+(dx/GM_LEN)*trackW};
+    return {p,isMe,dx,px:sxm(dx)};
   });
-  // ground + finish line
+  ctx.fillStyle=R.dash; for(let m=Math.floor((run.x-CX/PX)/5)*5;m<=run.x+(GW-CX)/PX+5;m+=5){ if(m<0||m>GM_LEN) continue; ctx.fillRect(sxm(m)-14,laneY+26,28,3); }
   ctx.strokeStyle=R.dash; ctx.lineWidth=1.2; ctx.setLineDash([6,10]); ctx.beginPath(); ctx.moveTo(0,laneY+12); ctx.lineTo(GW,laneY+12); ctx.stroke(); ctx.setLineDash([]);
-  const fTop=laneY-110, fH=120; for(let k=0;k<Math.ceil(fH/12);k++){ ctx.fillStyle=k%2?G.col.fg:G.col.bg; ctx.fillRect(X1+30,fTop+k*12,10,12); ctx.fillStyle=k%2?G.col.bg:G.col.fg; ctx.fillRect(X1+40,fTop+k*12,10,12); }
-  ctx.strokeStyle=G.col.fg; ctx.lineWidth=1; ctx.strokeRect(X1+30,fTop,20,Math.ceil(fH/12)*12);
-  gmText(ctx,'0',X0,laneY+16,10,G.col.muted,'center'); gmText(ctx,GM_LEN+' m',X1+40,laneY+16,10,G.col.muted,'center');
+  for(let m=0;m<=GM_LEN;m+=50){ const x=sxm(m); if(x<-60||x>GW+60) continue; ctx.strokeStyle=R.line; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(x,laneY+2); ctx.lineTo(x,laneY-(m%100?16:30)); ctx.stroke();
+    if(m>0&&m<GM_LEN&&m%100===0){ ctx.fillStyle=R.pill; ctx.beginPath(); ctx.roundRect(x-26,laneY-56,52,22,11); ctx.fill(); ctx.strokeStyle=R.pillLine; ctx.lineWidth=1.2; ctx.stroke(); gmText(ctx,m+' m',x,laneY-45,12,R.fg,'center',700); } }
+  { const x=sxm(0); if(x>-30&&x<GW+30){ ctx.fillStyle=R.fg; ctx.fillRect(x-2,laneY-60,4,62); gmText(ctx,'START',x,laneY-70,11,R.muted,'center',700); } }
+  gmFinish(ctx,R,sxm(GM_LEN),laneY);
+  // minimap: everyone's progress
+  { const x0=150, x1=810, my=66; ctx.strokeStyle=R.pillLine; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x0,my); ctx.lineTo(x1,my); ctx.stroke(); ctx.lineCap='butt'; ctx.fillStyle=R.fg; ctx.fillRect(x1-1,my-8,3,16);
+    pos.slice().sort((a,b)=>a.isMe-b.isMe).forEach(q=>{ const x=x0+(Math.min(GM_LEN,q.dx)/GM_LEN)*(x1-x0); ctx.beginPath(); ctx.arc(x,my,q.isMe?6:4.5,0,7); const tc=gmTag(q.isMe?me.look:q.p.look); ctx.fillStyle=tc?tc.bg:(q.isMe?R.fg:R.pill); ctx.fill(); ctx.strokeStyle=R.fg; ctx.lineWidth=q.isMe?2.2:1.4; ctx.stroke(); }); }
   // bikes: others back to front (furthest back first), me always on top
   const order=pos.slice().sort((u,v)=>(u.isMe-v.isMe)||(u.dx-v.dx));
-  for(const q of order) gmBike(ctx,q.isMe?me.look:q.p.look,q.px,laneY,86,86,0,q.isMe?1:.88);
+  for(const q of order){
+    if(q.px<-90||q.px>GW+90) continue;
+    const v=q.isMe?run.v:(Number(q.p.v)||0), bob=v>2?Math.sin(tt*v*.55+q.dx)*1.6:0, ang=-(Math.min(.12,v/46*.14)+(q.isMe?(run.pulse||0)*.1:0));
+    ctx.save(); ctx.globalAlpha=.16; ctx.fillStyle=R.line; ctx.beginPath(); ctx.ellipse(q.px,laneY+8,42,5,0,0,7); ctx.fill(); ctx.restore();
+    gmBike(ctx,q.isMe?me.look:q.p.look,q.px,laneY+bob,96,96,ang,q.isMe?1:.9);
+  }
+  gmDust(ctx,R,sxm(run.x),laneY,run.v,tt);
   // handles above the bikes; labels that would overlap get pushed up a level
   ctx.font=gmFont(13,700);
   const placed=[], LH=19;
-  for(const q of pos.slice().sort((u,v)=>(v.isMe-u.isMe)||(v.dx-u.dx))){      // me first, then the leaders
+  for(const q of pos.filter(q=>q.px>-30&&q.px<GW+30).sort((u,v)=>(v.isMe-u.isMe)||(v.dx-u.dx))){      // me first, then the leaders
     const txt=((G.friends||[]).includes(q.p.uid)&&!q.isMe?'★ ':'')+'@'+String(q.p.handle||'').slice(0,16); q.txt=txt; q.w=ctx.measureText(txt).width+14;
     let lvl=0; while(placed.some(o=>o.lvl===lvl&&Math.abs(o.px-q.px)<(o.w+q.w)/2+3)) lvl++;
     q.lvl=lvl; placed.push(q);
@@ -7698,15 +7886,19 @@ function gmRace(ctx,dt){
   for(const q of placed){ if(q.lvl>0){ ctx.strokeStyle=G.col.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(q.px,q.y+9); ctx.lineTo(q.px,laneY-86); ctx.stroke(); } }   // leader lines first, so they sit behind the tags
   for(const q of placed.slice().reverse()){   // tags: me is drawn last, on top
     const y=q.y;
-    ctx.fillStyle=q.isMe?G.col.fg:G.col.bg; ctx.globalAlpha=q.isMe?1:.94; ctx.beginPath(); ctx.roundRect(q.px-q.w/2,y-9,q.w,18,9); ctx.fill(); ctx.globalAlpha=1;
-    if(!q.isMe){ ctx.strokeStyle=G.col.line; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(q.px-q.w/2,y-9,q.w,18,9); ctx.stroke(); }
-    gmText(ctx,q.txt,q.px,y,13,q.isMe?G.col.bg:G.col.fg,'center',q.isMe?800:600);
+    const tc=gmTag(q.isMe?me.look:q.p.look);
+    ctx.fillStyle=tc?tc.bg:(q.isMe?G.col.fg:G.col.bg); ctx.globalAlpha=q.isMe?1:.94; ctx.beginPath(); ctx.roundRect(q.px-q.w/2,y-9,q.w,18,9); ctx.fill(); ctx.globalAlpha=1;
+    if(!q.isMe||tc){ ctx.strokeStyle=tc?G.col.fg:G.col.line; ctx.lineWidth=tc?(q.isMe?2.2:1.4):1; ctx.beginPath(); ctx.roundRect(q.px-q.w/2,y-9,q.w,18,9); ctx.stroke(); }
+    gmText(ctx,q.txt,q.px,y,13,tc?tc.fg:(q.isMe?G.col.bg:G.col.fg),'center',q.isMe?800:600);
   }
   // standings under the lane (two columns)
   const st=pos.slice().sort((u,v)=>(v.p.fin-u.p.fin)||(u.p.fin?u.p.finMs-v.p.finMs:v.dx-u.dx));
-  st.forEach((q,i)=>{ const col=i<5?0:1, row=i%5, x=40+col*440, y=laneY+52+row*20;
+  st.forEach((q,i)=>{ const col=i<5?0:1, row=i%5, x=40+col*440, y=laneY+52+row*20; { const tc=gmTag(q.isMe?me.look:q.p.look); if(tc){ ctx.beginPath(); ctx.arc(x-10,y,5,0,7); ctx.fillStyle=tc.bg; ctx.fill(); ctx.strokeStyle=G.col.fg; ctx.lineWidth=1.2; ctx.stroke(); } }
     gmText(ctx,(i+1)+'. @'+String(q.p.handle||'').slice(0,14),x,y,12,G.col.fg,'left',q.isMe?800:500);
     gmText(ctx,q.p.fin?((q.p.finMs/1000).toFixed(2)+'s'):(Math.floor(q.dx)+' m'),x+380,y,12,G.col.muted,'right',500); });
+  { ctx.font=gmFont(11,700); let ia=0, ib=0;
+    pos.filter(q=>!q.isMe&&(q.px<=-30||q.px>=GW+30)).sort((a,b)=>b.dx-a.dx).forEach(q=>{ const ahead=q.px>0, d=Math.round(Math.abs(q.dx-run.x)), h=String(q.p.handle||'').slice(0,12), txt=ahead?'@'+h+' +'+d+' m ▶':'◀ @'+h+' −'+d+' m', w=ctx.measureText(txt).width+18, cx=ahead?GW-8-w/2:8+w/2, cy=laneY-130-(ahead?ia++:ib++)*26, tc=gmTag(q.p.look); gmPill(ctx,txt,cx,cy,11,tc?{bg:tc.bg,fg:tc.fg,line:R.fg}:null); }); }
+  { const i=st.findIndex(q=>q.isMe)+1, n=st.length, sfx=['th','st','nd','rd'][(i%100>10&&i%100<14)?0:(i%10<4?i%10:0)]; gmPill(ctx,i+sfx+' / '+n,86,30,15); }
   gmCountdown(ctx,t);
   if(t>=0&&t<2.5&&!run.fin&&run.x<2) gmText(ctx,'click / tap / space to pedal',GW/2,GH-24,14,G.col.muted,'center',600);
   if(G.portrait) gmText(ctx,'turn your phone sideways for a bigger view',GW/2,GH-52,13,G.col.muted,'center',600);
@@ -7759,11 +7951,16 @@ function gmTimed(ctx,dt){
   path(0); ctx.lineTo(W+16,H+300); ctx.lineTo(-16,H+300); ctx.closePath(); ctx.fillStyle=R.fill; ctx.fill();
   path(0); ctx.strokeStyle=R.line; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.stroke();
   ctx.setLineDash([6,10]); path(10); ctx.strokeStyle=R.dash; ctx.lineWidth=1.2; ctx.stroke(); ctx.setLineDash([]);
+  // other riders: ghost bikes that hop and flip when they score
+  { G.ghost=G.ghost||{}; const gt=performance.now()/1000;
+    gmLive().filter(p=>p.uid!==gmMe.uid).slice(0,6).forEach((p,i)=>{ const o=G.ghost[p.uid]||(G.ghost[p.uid]={s:p.score,j:-9}); if(p.score>o.s){ o.j=gt; o.s=p.score; }
+      const f=(gt-o.j)/.9, on=f>=0&&f<1, off=70+i*58, gy=GY-tmGround(run.x-off); const gz=gy-(on?Math.sin(f*Math.PI)*120:0), tc=gmTag(p.look); gmBike(ctx,p.look,bx-off,gz+2,92,92,on?-f*Math.PI*2:0,.5); gmPill(ctx,'@'+String(p.handle||'').slice(0,10),bx-off,gz-96,10,tc?{bg:tc.bg,fg:tc.fg,line:W>0?R.fg:null}:null); }); }
   // my bike (the one equipped in your inventory)
   const by=GY-run.z; let ang=run.ang;
   if(run.spinT>0) ang+=run.dir*(1-run.spinT/TM_T)*Math.PI*2;
   if(run.wob>0) ang+=Math.sin(run.wob*40)*.12*run.wob*2;
   gmBike(ctx,gmMine(),bx,by+2,130,130,ang,1);
+  if(!run.air&&t>=0&&!run.done) gmDust(ctx,R,bx,by,28,performance.now()/1000);
   if(teams){ const tc=TEAM_COL[gmTeamOf(gmMe.uid)], hy=Math.max(150,by-168); gmPill(ctx,'@'+String(gmMe.handle||'you').slice(0,12),bx,hy,12,{bg:tc,line:tc,fg:'#fff'}); }
   run.pops.forEach(p=>{ ctx.save(); ctx.globalAlpha=Math.max(0,1-p.t/.9); gmText(ctx,p.s,p.x-camX,GY-p.y-110-p.t*50,p.bad?15:24,p.bad?R.muted:R.fg,'center',800); ctx.restore(); });
   // hud: pills like the real game's top tags
@@ -7792,7 +7989,7 @@ function gmRank(){
 }
 function gmRenderRes(){
   const r=G.room, box=$('gmRes'); if(!r) return;
-  const a=gmRank(), teams=r.type==='teams', flip=gmFlip(r), sig=a.map(p=>p.uid+p.rank+(p.fin?1:0)+p.score).join('|')+'|'+(r.private&&r.hostUid===gmMe.uid)+'|'+G.busy;
+  const a=gmRank(), teams=r.type==='teams', flip=gmFlip(r), sig=a.map(p=>p.uid+p.rank+(p.fin?1:0)+p.score).join('|')+'|'+(r.private&&r.hostUid===gmMe.uid)+'|'+G.busy+'|'+(G.bot?1:0);
   if(sig===G.rcache) return; G.rcache=sig; box.textContent='';
   const c=gmEl('div','gm-card');
   if(teams){
@@ -7807,7 +8004,7 @@ function gmRenderRes(){
   }
   const list=gmEl('div','gm-plist');
   a.forEach(p=>{
-    const row=gmEl('div','gm-p'+(p.uid===gmMe.uid?' me':'')+(teams?' tm':'')); if(teams) row.style.setProperty('--tc',TEAM_COL[p.team]);
+    const row=gmEl('div','gm-p'+(p.uid===gmMe.uid?' me':'')+(teams?' tm':'')); { const tc=gmTag(p.look); if(tc&&!teams) row.style.borderLeft='6px solid '+tc.bg; } if(teams) row.style.setProperty('--tc',TEAM_COL[p.team]);
     row.appendChild(gmEl('span','gm-rank',String(p.rank)));
     row.appendChild(gmAvatar(p.uid,p.handle,p.name||p.handle,30));
     const wh=gmEl('span','gm-who'); wh.appendChild(gmEl('b','','@'+String(p.handle).slice(0,16))); wh.appendChild(gmEl('span','',teams?TEAM_NAME[p.team].toLowerCase()+' team':String(p.name||'').slice(0,20))); row.appendChild(wh);
@@ -7820,6 +8017,7 @@ function gmRenderRes(){
     if(r.hostUid===gmMe.uid){ const b=gmEl('button','gm-btn on','play again · '+GM_FEE.toLocaleString('en-US')+'c'); b.type='button'; b.disabled=G.busy; b.onclick=gmHostStart; row.appendChild(b); }
     else c.appendChild(gmEl('div','gm-status','waiting for the host to start another round'));
   }
+  if(G.bot){ const pb=gmEl('button','gm-btn on','🤖 play again with bots'); pb.type='button'; pb.onclick=gmBotStart; row.appendChild(pb); }
   const bk=gmEl('button','gm-btn','back to menu'); bk.type='button'; bk.onclick=()=>gmLeave(); row.appendChild(bk); c.appendChild(row);
   box.appendChild(c);
 }
@@ -7932,17 +8130,9 @@ $('gmOpen').onclick=()=>gmOpenServer(false);
 $('gmHost').onclick=()=>gmOpenServer(true);
 $('gmStat').onclick=()=>{ if(G.net==='peer') return; if(!G.connP&&!(G.conn&&G.conn.ready)) gmConnect().then(()=>gmStatPoll()).catch(()=>{}); };
 $('gmCodeGo').onclick=()=>{ gmJoinRoom($('gmCode').value); };
-['keydown','keyup'].forEach(t=>[$('gmCode'),$('gmSrv')].forEach(el=>el.addEventListener(t,ev=>{ if(ev.key!=='Escape') ev.stopPropagation(); })));
+['keydown','keyup'].forEach(t=>[$('gmCode')].forEach(el=>el.addEventListener(t,ev=>{ if(ev.key!=='Escape') ev.stopPropagation(); })));
 $('gmCode').addEventListener('input',e=>{ e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); });
 $('gmCode').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('gmCodeGo').click(); } });
-try{ $('gmSrv').value=localStorage.getItem('gm_server')||GM_SERVER||''; }catch(e){}
-$('gmSrv').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('gmSrvGo').click(); } });
-$('gmSrvGo').onclick=async()=>{
-  const v=$('gmSrv').value.trim(); try{ if(v) localStorage.setItem('gm_server',v); else localStorage.removeItem('gm_server'); }catch(e){}
-  if(!gmServerUrl()){ gmMsg('type your tunnel address first'); gmStatUI(); return; }
-  $('gmSrv').value=gmServerUrl(); gmDisconnect(); gmMsg('testing '+gmServerUrl()+' …');
-  try{ await gmConnect(); gmMsg('connected ✓'); gmStatPoll(); }catch(e){ gmMsg("couldn't connect. is bike_global_server.py running, and is the tunnel up?"); }
-};
 try{ const s=localStorage.getItem('gm_scope'); if(s==='online'||s==='global'||s==='peer') gmScope('online'); }catch(e){}
 gmRefresh();
 
