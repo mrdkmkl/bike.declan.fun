@@ -46,7 +46,7 @@ try{ var t=JSON.parse(localStorage.getItem('bike_startTheme')||'{}'); if(t&&Numb
 *{box-sizing:border-box;}
 html,body{height:100%;margin:0;color:var(--fg);
   background:radial-gradient(circle at 20% 0%,#ffffff 0%,#f4f5f7 55%,#eceef2 100%);
-  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;overflow:hidden;user-select:none;}
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;}
 #app{position:relative;width:100%;height:100%;}
 canvas{display:block;width:100%;height:100%;background:transparent;}
 
@@ -117,7 +117,7 @@ canvas{display:block;width:100%;height:100%;background:transparent;}
 
 #shopPanel,#upgradesPanel,#gearPanel{align-items:stretch;justify-content:flex-start;padding:0;gap:0;}
 .shop-header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:14px;
-  padding:26px 60px 18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:26px 60px 18px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(0,0,0,.06);}
 .shop-header h2{margin:0;}
 .wallet-pill{background:linear-gradient(135deg,#1a1a1a,#000);color:#ffd24d;font-weight:800;font-size:13px;
@@ -168,13 +168,12 @@ canvas{display:block;width:100%;height:100%;background:transparent;}
   font-size:11px;color:#bbb;letter-spacing:.5px;pointer-events:none;}
 
 #crash{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(4px);text-align:center;animation:fadeIn .25s ease;}
+  background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-align:center;animation:fadeIn .25s ease;}
 #crash h1{font-size:28px;margin:0 0 4px 0;animation:panelIn .3s ease;}
 #crash p{font-size:13px;color:#888;margin:0 0 26px 0;}
 #crash .start-btn{margin-bottom:12px;}
 
 .controls-note{font-size:11px;color:#aaa;margin-top:6px;letter-spacing:.5px;}
-
 
 /* ===== start screen restyle (inspired by jump.declan.fun), 20% smaller; version + disclaimer unchanged ===== */
 #startScreen{--mono:'SF Mono','JetBrains Mono','DM Mono',ui-monospace,Menlo,Consolas,monospace;
@@ -437,7 +436,6 @@ html.udark .lb-row.r1::after{background:linear-gradient(100deg,transparent,rgba(
 #shopList.static .bike-card:not(.equipped),#upgradesList.static .bike-card{animation:none;}
 #shopList.static .bike-card.equipped{animation:skinShine 2.8s linear infinite;}
 
-
 /* ===== upgrades lab ===== */
 #bikeLab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%;max-width:920px;margin:0 auto;overflow-y:auto;flex:1;padding:14px 20px 20px;align-content:start;align-items:start;}
 .lab-card{position:relative;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:22px;box-shadow:var(--shadow-sm);padding:10px 12px;text-align:left;min-width:0;}
@@ -571,10 +569,10 @@ html.udark .lb-row.r1::after{background:linear-gradient(100deg,transparent,rgba(
 
 /* ===== modals (changelog + save choice) ===== */
 .modal-back{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;
-  background:rgba(17,17,17,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fadeIn .2s ease;}
+  background:rgba(17,17,17,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fadeIn .2s ease;}
 .modal-card{position:relative;width:100%;max-width:440px;max-height:min(80vh,560px);overflow-y:auto;background:#fff;border-radius:18px;
   padding:26px 26px 22px;box-shadow:var(--shadow-lg);text-align:left;animation:panelIn .25s cubic-bezier(.2,.8,.2,1);
-  font-family:'SF Mono','JetBrains Mono','DM Mono',ui-monospace,Menlo,Consolas,monospace;user-select:text;}
+  font-family:'SF Mono','JetBrains Mono','DM Mono',ui-monospace,Menlo,Consolas,monospace;-webkit-user-select:text;user-select:text;}
 .modal-card .close-x{top:12px;right:12px;width:34px;height:34px;font-size:15px;box-shadow:none;background:var(--lightgrey);}
 .modal-card h2{font-size:17px;font-weight:700;letter-spacing:-.3px;margin:0 36px 4px 0;}
 .modal-card p{font-size:11.5px;line-height:1.6;color:#666;margin:8px 0;}
@@ -635,7 +633,7 @@ html.udark .lb-row.r1::after{background:linear-gradient(100deg,transparent,rgba(
 .lb-val{font-weight:800;flex:none;}
 .lb-empty{padding:30px 10px;color:#888;font-size:13px;text-align:center;}
 #lbFoot{width:100%;max-width:560px;margin:0 auto;padding:6px 20px 22px;text-align:center;font-size:11px;color:#888;line-height:1.6;}
-#lbFoot input{padding:7px 12px;border:1px solid #ccc;border-radius:14px;font-size:12px;width:140px;user-select:text;}
+#lbFoot input{padding:7px 12px;border:1px solid #ccc;border-radius:14px;font-size:12px;width:140px;-webkit-user-select:text;user-select:text;}
 #lbFoot button{margin-left:6px;}
 /* menu mode tint: red grows with the mode (easy none -> chaos strongest), police gets flashing red/blue lights along the top */
 #startScreen #menuTint{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
@@ -648,7 +646,7 @@ html.udark .lb-row.r1::after{background:linear-gradient(100deg,transparent,rgba(
 /* profiles */
 #profilePanel{align-items:stretch;justify-content:flex-start;padding:0;gap:0;}
 #profSearch{width:100%;max-width:560px;margin:0 auto;padding:12px 20px 0;}
-#profSearchIn{width:100%;padding:11px 14px;border:1.6px solid #d2d2d0;border-radius:12px;font-size:13px;font-family:inherit;outline:none;background:#fff;color:#111;user-select:text;}
+#profSearchIn{width:100%;padding:11px 14px;border:1.6px solid #d2d2d0;border-radius:12px;font-size:13px;font-family:inherit;outline:none;background:#fff;color:#111;-webkit-user-select:text;user-select:text;}
 #profSearchIn:focus{border-color:#111;}
 #profResults{margin-top:8px;max-height:260px;overflow-y:auto;} #profResults:empty{display:none;}
 #profResults .lb-row{margin-bottom:6px;} #profResults .lb-empty{padding:12px 10px;}
@@ -656,7 +654,7 @@ html.udark .lb-row.r1::after{background:linear-gradient(100deg,transparent,rgba(
 #profBody{width:100%;max-width:560px;margin:0 auto;overflow-y:auto;flex:1;padding:18px 20px 28px;text-align:center;}
 .pr-head{display:flex;flex-direction:column;align-items:center;gap:4px;}
 .pr-handle{font-size:21px;font-weight:800;margin-top:6px;} .pr-name{font-size:13px;color:#888;}
-.pr-bio{font-size:13px;line-height:1.55;color:#444;max-width:420px;margin:12px auto 4px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;}
+.pr-bio{font-size:13px;line-height:1.55;color:#444;max-width:420px;margin:12px auto 4px;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;}
 .pr-bio.empty{color:#aaa;font-style:italic;}
 .pr-counts{display:flex;gap:26px;justify-content:center;margin:14px 0 4px;font-size:11px;color:#888;letter-spacing:.5px;}
 .pr-counts b{display:block;font-size:19px;color:#111;letter-spacing:0;}
@@ -667,7 +665,7 @@ html.udark .lb-row.r1::after{background:linear-gradient(100deg,transparent,rgba(
 .pr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left;margin-top:8px;}
 .pr-stat{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-sm);}
 .pr-stat span{display:block;font-size:11px;color:#888;letter-spacing:.4px;margin-bottom:2px;} .pr-stat b{font-size:20px;}
-#prBioEdit{display:block;width:100%;max-width:420px;min-height:84px;margin:12px auto 4px;padding:10px 12px;border:1.6px solid #d2d2d0;border-radius:12px;font:13px/1.5 inherit;font-family:inherit;resize:vertical;outline:none;user-select:text;}
+#prBioEdit{display:block;width:100%;max-width:420px;min-height:84px;margin:12px auto 4px;padding:10px 12px;border:1.6px solid #d2d2d0;border-radius:12px;font:13px/1.5 inherit;font-family:inherit;resize:vertical;outline:none;-webkit-user-select:text;user-select:text;}
 #prBioEdit:focus{border-color:#111;}
 .lb-row[data-h]{cursor:pointer;} .lb-row[data-h]:hover{transform:translateY(-1px);}
 #acctName,#acctAvatar{cursor:pointer;}
@@ -685,7 +683,7 @@ html.udark .lb-row.r1::after{background:linear-gradient(100deg,transparent,rgba(
 
 /* ---- stunts + train panels (the stunts menu uses the same look as the upgrades shop) ---- */
 #trainTopBtn{padding:7px 16px;font-weight:800;border-radius:18px;background:#111;color:#fff;border-color:#111;} #trainTopBtn:hover{background:#2f6fed;border-color:#2f6fed;}
-#trainPick{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(15,18,28,.45);backdrop-filter:blur(3px);animation:panelIn .2s ease;}
+#trainPick{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(15,18,28,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:panelIn .2s ease;}
 #trainPick .tp-box{background:#fff;color:#111;border-radius:22px;padding:18px 18px 16px;width:min(430px,92vw);max-height:82vh;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 70px rgba(0,0,0,.35);}
 #trainPick .tp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;} #trainPick h3{margin:0;font-size:19px;letter-spacing:-.3px;}
 #trainPick .tp-x{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:15px;line-height:1;}
@@ -980,7 +978,7 @@ html.touch #touchCtl{display:block;position:absolute;inset:0;pointer-events:none
 html.touch #touchCtl.on{opacity:1;}
 html.touch #touchCtl .tc{pointer-events:none;}
 html.touch #touchCtl.on .tc{pointer-events:auto;}
-.tc{position:absolute;border:2px solid rgba(17,17,17,.55);background:rgba(255,255,255,.72);color:#111;font:800 12px/1 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.8px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);user-select:none;-webkit-user-select:none;touch-action:none;padding:0;}
+.tc{position:absolute;border:2px solid rgba(17,17,17,.55);background:rgba(255,255,255,.72);color:#111;font:800 12px/1 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.8px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);-webkit-user-select:none;user-select:none;touch-action:none;padding:0;}
 .tc.down{background:#111;color:#fff;transform:scale(.94);}
 .tc-big{width:92px;height:92px;font-size:15px;} .tc-mid{width:62px;height:62px;} .tc-sm{width:44px;height:44px;font-size:13px;}
 #tcGas{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:rgba(47,111,237,.78);color:#fff;border-color:#1d3fa8;}
@@ -1142,7 +1140,6 @@ html.udark .hp-green{color:#3ddc84;}
 #gmTop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;}
 #gmTop #gmChange{justify-self:start;}
 #gmNetName{font:700 12px/1 var(--mono);letter-spacing:1.6px;color:var(--s-fg,#111);}
-#gmMenu .modes{margin:0;}
 #gmMenu .gm-stat{margin:0;}
 #gmMenu #gmHint{margin:0;min-height:0;}
 #gmMenu .gm-sec{border-top:0;padding:0;gap:10px;}
@@ -1153,10 +1150,9 @@ html.udark .hp-green{color:#3ddc84;}
 #startScreen #gmMenu #gmNow{position:static;transform:none;width:100%;max-width:330px;box-sizing:border-box;display:none;}
 #startScreen.gm-net-global #gmMenu #gmNow{display:block;}
 #startScreen.gm-on #modes,#startScreen.gm-on #startBtn,#startScreen.gm-on .settings-row{display:none;}
-#gmMenu .modes{margin:2px 0 8px;}
 #gmMenu .start-btn{margin:0 0 6px;}
 #gmMenu .start-btn:disabled,#gmMenu .gm-btn:disabled{opacity:.45;cursor:default;transform:none;}
-.gm-stat{display:flex;align-items:center;gap:8px;font:600 10px/1 var(--mono);letter-spacing:.9px;color:var(--s-muted,#555);margin:0 0 12px;padding:7px 12px;border:1.6px solid var(--s-line,#d2d2d0);border-radius:999px;cursor:pointer;user-select:none;}
+.gm-stat{display:flex;align-items:center;gap:8px;font:600 10px/1 var(--mono);letter-spacing:.9px;color:var(--s-muted,#555);margin:0 0 12px;padding:7px 12px;border:1.6px solid var(--s-line,#d2d2d0);border-radius:999px;cursor:pointer;-webkit-user-select:none;user-select:none;}
 .gm-stat i{width:8px;height:8px;border-radius:50%;background:#b8b8b4;flex:none;}
 .gm-stat.on i{background:#2fc56b;box-shadow:0 0 0 3px rgba(47,197,107,.2);} .gm-stat.wait i{background:#e6b422;} .gm-stat.full i{background:#e0533d;}
 #gmHint{font-size:10px;letter-spacing:.6px;color:var(--s-muted,#555);margin:0 0 12px;min-height:12px;text-align:center;}
@@ -1170,7 +1166,7 @@ html.udark .hp-green{color:#3ddc84;}
 .gm-adv summary{font:600 9.5px/1 var(--mono);letter-spacing:1.6px;color:var(--s-muted,#555);cursor:pointer;margin-bottom:8px;list-style:none;} .gm-adv summary::-webkit-details-marker{display:none;}
 #gmSrv{width:210px;max-width:60vw;padding:8px 12px;border:1.6px solid var(--s-line,#d2d2d0);border-radius:999px;background:transparent;color:var(--s-fg,#111);font:500 11px var(--mono);outline:none;}
 #gmSrv:focus{border-color:var(--s-fg,#111);}
-#startScreen #gmNow{display:none;position:absolute;top:56px;left:50%;transform:translateX(-50%);width:min(330px,calc(100% - 28px));z-index:2;font-family:var(--mono);text-align:left;border:1.6px solid var(--s-line,#d2d2d0);border-radius:16px;padding:8px 10px;background:color-mix(in srgb,var(--s-bg,#f0f0ef) 82%,transparent);backdrop-filter:blur(6px);}
+#startScreen #gmNow{display:none;position:absolute;top:56px;left:50%;transform:translateX(-50%);width:min(330px,calc(100% - 28px));z-index:2;font-family:var(--mono);text-align:left;border:1.6px solid var(--s-line,#d2d2d0);border-radius:16px;padding:8px 10px;background:color-mix(in srgb,var(--s-bg,#f0f0ef) 82%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
 #startScreen.gm-net-global #gmNow{display:block;}
 #gmNow h3{margin:0 0 6px;font-size:9.5px;letter-spacing:1.6px;font-weight:700;color:var(--s-muted,#555);text-transform:lowercase;display:flex;align-items:center;gap:6px;}
 #gmNow h3::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fc56b;display:inline-block;}
@@ -1183,21 +1179,18 @@ html.udark .hp-green{color:#3ddc84;}
 .gm-btn:hover:not(:disabled){background:var(--s-fg,#111);border-color:var(--s-fg,#111);color:var(--s-inv,#fff);transform:translateY(-1px);}
 .gm-btn.on{background:var(--s-fg,#111);border-color:var(--s-fg,#111);color:var(--s-inv,#fff);}
 .gm-btn.sm{padding:6px 12px;font-size:10px;}
-.gm-now-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--s-fg,#111);}
+
 .gm-who{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;}
 .gm-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;}
 .gm-who span{font-size:9.5px;color:var(--s-muted,#555);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .gm-empty{font-size:10px;color:var(--s-muted,#555);letter-spacing:.5px;padding:2px 0;}
 .gm-tag{font-size:9px;letter-spacing:1px;color:var(--s-muted,#555);border:1.4px solid var(--s-line,#d2d2d0);border-radius:999px;padding:3px 8px;}
-@media (max-height:700px){#startScreen.gm-on{justify-content:flex-start;padding-top:128px;padding-bottom:64px;overflow-y:auto;} #startScreen.gm-on .title{margin-bottom:14px;} #gmMenu .modes{margin-bottom:14px;}}
+@media (max-height:700px){#startScreen.gm-on{justify-content:flex-start;padding-top:128px;padding-bottom:64px;overflow-y:auto;} #startScreen.gm-on .title{margin-bottom:14px;}}
 
 /* who is online */
 .gm-live{width:100%;max-width:330px;text-align:center;font-family:var(--mono);}
 .gm-live:empty,#startScreen.gm-net-peer .gm-live{display:none;}
-.gm-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
-.gm-chip{font-size:9.5px;letter-spacing:.6px;border:1.4px solid var(--s-line,#d2d2d0);border-radius:999px;padding:3px 9px;color:var(--s-muted,#555);}
-.gm-chip.starting{border-color:#e6b422;color:var(--s-fg,#111);} .gm-chip.racing{border-color:#e0533d;} .gm-chip.waiting{border-color:#2fc56b;}
-.gm-names{margin-top:6px;font-size:9.5px;letter-spacing:.5px;color:var(--s-muted,#555);overflow-wrap:anywhere;}
+ .gm-names{margin-top:6px;font-size:9.5px;letter-spacing:.5px;color:var(--s-muted,#555);overflow-wrap:anywhere;}
 /* big ready countdown in the lobby */
 .gm-big{font:800 84px/1 var(--mono);letter-spacing:-2px;min-height:0;color:var(--s-fg,#111);}
 .gm-big:empty{display:none;}
@@ -1245,7 +1238,7 @@ html.udark .hp-green{color:#3ddc84;}
 #gmToast{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:60;background:var(--s-fg,#111);color:var(--s-inv,#fff);font:600 11.5px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.6px;padding:10px 18px;border-radius:999px;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.22);}
 #gmOv{position:absolute;inset:0;z-index:40;background:var(--s-bg,#f0f0ef);color:var(--s-fg,#111);font-family:'SF Mono','JetBrains Mono','DM Mono',ui-monospace,Menlo,Consolas,monospace;touch-action:manipulation;}
 .gm-view{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;}
-#gmPlay{padding:0;display:block;user-select:none;-webkit-user-select:none;touch-action:none;}
+#gmPlay{padding:0;display:block;-webkit-user-select:none;user-select:none;touch-action:none;}
 #gmCv{width:100%;height:100%;display:block;}
 #gmQuit{position:absolute;left:14px;bottom:14px;background:var(--s-bg,#f0f0ef);color:var(--s-fg,#111);border-color:var(--s-fg,#111);}
 .gm-card{width:min(380px,100%);margin:auto;text-align:center;display:flex;flex-direction:column;gap:10px;}
@@ -1261,7 +1254,6 @@ html.udark .hp-green{color:#3ddc84;}
 .gm-rank{width:18px;text-align:center;font-weight:800;color:var(--s-muted,#555);}
 .gm-val{font-weight:700;font-size:12px;white-space:nowrap;}
 .gm-status{font-size:12px;letter-spacing:.8px;min-height:18px;font-weight:600;}
-#gmOv .gm-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
 /* profile: live row */
 .pr-live{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px;font-size:12px;color:#12a150;font-weight:700;flex-wrap:wrap;}
 .pr-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#2fc56b;box-shadow:0 0 0 4px rgba(47,197,107,.2);}
@@ -1282,8 +1274,46 @@ html.udark .pr-live{color:#3ddc84;}
 .gm-tbox b{font-size:34px;line-height:1.1;font-weight:800;}
 .gm-tbox small{font-size:10px;letter-spacing:1.2px;opacity:.85;}
 .gm-tbox.win{background:var(--tc);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.18);}
-#gmMenu .modes{gap:6px;}
-#gmMenu .mode-btn{padding:8px 12px;}
+.gm-row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;}   /* restored: lobby buttons, teams row and gate need it outside .gm-sec too */
+#gmTeamRow{margin:0 0 8px;}
+/* account gate (guests tapping online) */
+#startScreen>#gmGate{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:20px;background:color-mix(in srgb,var(--s-bg,#f0f0ef) 86%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.gm-gate-box{display:flex;flex-direction:column;gap:12px;width:min(320px,100%);padding:22px 20px;border:1.6px solid var(--s-line,#d2d2d0);border-radius:18px;background:var(--s-bg,#f0f0ef);color:var(--s-fg,#111);font-family:var(--mono);text-align:center;}
+.gm-gate-box h2{margin:0;font-size:18px;font-weight:800;}
+/* host lobby (kahoot style): code on top, players fill the space below, start at the bottom */
+#gmLobby.host{align-items:stretch;}
+.gm-host{width:min(900px,100%) !important;height:100%;margin:0 auto !important;gap:14px;}
+.gm-host .gm-code{flex-direction:column;gap:6px;border:0;padding:6px 0 0;}
+.gm-host .gm-code span{font-size:11px;letter-spacing:2px;}
+.gm-host .gm-code b{font-size:clamp(44px,14vw,92px);line-height:1;letter-spacing:.12em;padding-left:.12em;}
+.gm-host .gm-plist{flex:1;min-height:120px;max-height:none;flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:10px;padding:14px;border:1.6px dashed var(--s-line,#d2d2d0);border-radius:20px;}
+.gm-host .gm-p{padding:7px 14px 7px 8px;border-radius:999px;font-size:13px;}
+.gm-host .gm-p{border-left:1.6px solid var(--s-line,#d2d2d0) !important;}
+.gm-host .gm-p.new{animation:popIn .3s cubic-bezier(.34,1.56,.64,1);}
+.gm-host .gm-who span{display:none;}
+.gm-host .gm-big{font-size:56px;}
+/* game squares: one line, a sliding border moves to the picked game */
+.gm-squares{--g:8px;--i:0;--n:4;position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:var(--g);width:100%;margin:2px 0 10px;}
+.gm-sq{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:0 2px;border:1.6px solid var(--s-line,#d2d2d0);border-radius:16px;background:transparent;color:var(--s-muted,#555);font:600 9px/1.1 var(--mono);letter-spacing:.5px;text-transform:lowercase;cursor:pointer;transition:color .2s,transform .15s;}
+.gm-sq .ic{font-size:24px;line-height:1;}
+.gm-sq .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gm-sq.on,.gm-sq:hover{color:var(--s-fg,#111);}
+.gm-sq:active{transform:scale(.95);}
+.gm-slide{position:absolute;left:0;top:0;z-index:1;box-sizing:border-box;height:calc((100% - (var(--r,1) - 1)*var(--g))/var(--r,1));width:calc((100% - (var(--n) - 1)*var(--g))/var(--n));border:2.6px solid var(--s-fg,#111);border-radius:16px;pointer-events:none;transform:translate(calc(var(--i)*(100% + var(--g))),calc(var(--y,0)*(100% + var(--g))));transition:transform .28s cubic-bezier(.3,1.2,.4,1);}
+.gm-squares.dense{--g:5px;}
+.gm-squares.dense .gm-sq{gap:5px;border-radius:12px;font-size:8px;letter-spacing:.2px;}
+.gm-squares.dense .gm-sq .ic{font-size:19px;}
+.gm-squares.dense .gm-slide{border-radius:12px;border-width:2.2px;}
+/* open servers list */
+#gmLive{display:flex;flex-direction:column;gap:6px;margin:4px 0 0;}
+.gm-srv{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border:1.6px solid var(--s-line,#d2d2d0);border-radius:14px;background:transparent;color:var(--s-fg,#111);font:600 10.5px/1 var(--mono);letter-spacing:.6px;text-align:left;cursor:pointer;transition:background .2s,color .2s;}
+.gm-srv .ic{font-size:16px;}
+.gm-srv .nm{flex:1;text-transform:lowercase;}
+.gm-srv .n{opacity:.7;}
+.gm-srv .st{font-size:9px;padding:3px 8px;border-radius:999px;border:1.4px solid var(--s-line,#d2d2d0);}
+.gm-srv.waiting .st{border-color:#2fc56b;} .gm-srv.starting .st{border-color:#e6b422;} .gm-srv.racing .st{border-color:#e0533d;}
+.gm-srv:not(:disabled):hover{background:var(--s-fg,#111);color:var(--s-inv,#fff);}
+.gm-srv:disabled{opacity:.55;cursor:default;}
 @media (max-width:520px){
   #startScreen{padding:76px 14px 78px;overflow-y:auto;justify-content:flex-start;}
   #startScreen .title{margin:auto 0 18px;padding-top:6vh;}
@@ -1305,6 +1335,7 @@ html.udark .pr-live{color:#3ddc84;}
 #friendDock{display:none;position:relative;width:100%;margin-top:auto;flex:none;flex-direction:column;align-items:center;gap:6px;padding:18px 0 0;font-family:var(--mono);}
 #startScreen.gm-on .title{margin-top:auto;}
 #startScreen.gm-on #friendDock{display:flex;}
+#startScreen.gm-on .gm-sq{aspect-ratio:1.3;gap:4px;}
 #startScreen.gm-on{justify-content:flex-start;padding-top:70px;padding-bottom:70px;overflow-y:auto;}
 #fdHead{display:flex;align-items:center;gap:10px;font:700 9.5px/1 var(--mono);letter-spacing:1.6px;color:var(--s-muted,#555);text-transform:lowercase;}
 #fdHead span{display:flex;align-items:center;gap:6px;} #fdHead span::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fc56b;}
@@ -1335,7 +1366,7 @@ html.udark .pr-live{color:#3ddc84;}
 /* ===== v.0.0.53 button polish: one shared shape, spacing, press feel, focus ring and stacking. no new colors or backgrounds, only sizing / shape / motion / layering ===== */
 :root{ --btn-ease:cubic-bezier(.2,.8,.2,1); --btn-spring:cubic-bezier(.34,1.56,.64,1); }
 button,.switch,.acc-btn,.pip,.cdot,.sp-swatch{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
-button{ font-family:inherit; user-select:none; -webkit-user-select:none; }
+button{ font-family:inherit; -webkit-user-select:none;user-select:none; }
 button:not(:disabled){ cursor:pointer; }
 button:disabled{ cursor:not-allowed; }
 :is(button,.switch,[role=button]):focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
@@ -1435,6 +1466,18 @@ button:disabled{ cursor:not-allowed; }
   :is(button,.tc){ transition-duration:.01s !important; }
   button:active{ transform:none !important; }
 }
+/* ===== even buttons ===== */
+#startScreen #settingsBtn,#startScreen .acct-btn{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+#startScreen .settings-row .action-btn{min-width:104px;height:36px;display:inline-flex;align-items:center;justify-content:center;gap:5px;}
+#startScreen.gm-on{justify-content:safe center;overflow-y:auto;padding-bottom:76px;}
+#startScreen.gm-on #friendDock{position:static !important;transform:none !important;margin:10px auto 0;flex-shrink:0;}
+#startScreen.gm-on .gm-sq{aspect-ratio:1.3;gap:4px;}
+@media (max-width:480px){
+  #startScreen:not(.gm-on) #modes{display:grid;grid-template-columns:repeat(6,1fr);width:100%;max-width:340px;}
+  #startScreen:not(.gm-on) #modes .mode-btn{grid-column:span 2;}
+  #startScreen:not(.gm-on) #modes .mode-btn:nth-child(n+4){grid-column:span 3;}
+}
+#guestAsk{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;--mono:'SF Mono','JetBrains Mono','DM Mono',ui-monospace,Menlo,Consolas,monospace;font-family:var(--mono);text-align:center;background:color-mix(in srgb,var(--s-bg,#f0f0ef) 86%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
 </style>
 </head>
 <body>
@@ -1520,17 +1563,15 @@ button:disabled{ cursor:not-allowed; }
     <div id="gmMenu">
       <div id="gmTop"><button class="gm-btn sm" id="gmChange" type="button">‹ back</button><b id="gmNetName">Global</b><i></i></div>
       <div id="gmStat" class="gm-stat off" role="button" tabindex="0" title="tap to reconnect"><i></i><span>connecting…</span></div>
-      <div id="gmLive" class="gm-live"></div>
       <div id="gmSub" role="tablist" aria-label="join a server or use rooms"><button type="button" class="on" data-sub="join">join server</button><button type="button" data-sub="rooms">rooms</button></div>
-      <div class="modes" id="gmModes">
-        <button class="mode-btn active" data-gtype="race" type="button">🏁 race</button>
-        <button class="mode-btn" data-gtype="timed" type="button">⏱ timed</button>
-        <button class="mode-btn" data-gtype="teams" type="button">👥 teams</button>
-      </div>
+      <div class="gm-squares" id="gmModes"></div>
+      <div class="gm-row" id="gmTeamRow"><button class="gm-btn" id="gmTeams" type="button">👥 teams · off</button></div>
       <div id="gmHint"></div>
       <div class="gm-sec" id="gmPub">
         <h4>public servers</h4>
         <button class="start-btn" id="gmJoin" type="button">join</button>
+        <div class="gm-row"><button class="gm-btn" id="gmSrvBtn" type="button">🌍 servers · 0</button><button class="gm-btn" id="gmAuto" type="button">⚡ auto join · off</button></div>
+        <div id="gmLive" class="gm-live hidden"></div>
         <button class="gm-btn hidden" id="gmOpen" type="button">open a public server</button>
         <small>starts by itself when 2 players are in · up to 10 players · nobody there? play with bots</small>
       </div>
@@ -1542,11 +1583,12 @@ button:disabled{ cursor:not-allowed; }
       <div id="gmMsg"></div>
       <div id="gmNow"><h3>playing now</h3><div id="gmNowList"><div class="gm-empty">connecting…</div></div></div>
     </div>
+    <div id="gmGate" class="hidden"><div class="gm-gate-box"><h2>account needed</h2><div class="gm-sub">you need an account to play online. guests can still play local.</div><div class="gm-row"><button class="gm-btn on" id="gmGateIn" type="button">sign in</button><button class="gm-btn" id="gmGateX" type="button">back</button></div></div></div>
     <div id="friendDock"><div id="fdHead"><span>friends playing</span><button id="fdAll" type="button">all friends</button></div><div id="fdRow"></div></div>
     <div id="gmSwitch" role="tablist" aria-label="local or online"><button type="button" class="on" data-scope="local">local</button><button type="button" data-scope="online">online</button></div>
     <div class="settings-row"><button class="action-btn" id="dailyBtn" type="button">rewards</button><button class="action-btn" id="friendsBtn" type="button">friends</button><button class="action-btn" id="upgradesBtn" style="display:none">upgrades</button><button class="action-btn" id="stuntsBtn" style="display:none">stunts</button><button class="action-btn" id="gearBtn">shop</button><button class="action-btn" id="lbBtn">leaderboard</button><button class="action-btn" id="soundBtn" type="button" aria-label="sound on or off">🔊</button></div>
     <div class="status-row"><div class="level-pill" id="menuLevelTag">level 1</div><div class="wallet-pill" id="menuWalletTag">0c</div><div class="level-pill" id="menuHoursTag">0s played</div></div>
-    <div class="ver">v.0.0.55 (alpha)</div>
+    <div class="ver">v.0.0.57 (alpha)</div>
     <button class="help-btn" id="helpBtn" type="button" aria-label="how to play" title="how to play">?</button>
   </div>
 
@@ -1645,7 +1687,6 @@ button:disabled{ cursor:not-allowed; }
     <div id="profBody"></div>
   </div>
 
-
   <div class="panel hidden" id="helpPanel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <button class="close-x" id="closeHelp" aria-label="close">✕</button>
     <div class="shop-header"><h2 id="helpTitle">how to play</h2></div>
@@ -1698,7 +1739,7 @@ button:disabled{ cursor:not-allowed; }
       </div>
       <div class="hp-card">
         <h3>🎁 free coins</h3>
-        <p>Open <b>rewards</b> every day for a daily reward, a spin of the prize wheel, crates to open and quests to finish. Sign in to save your progress and show up on the leaderboard.</p>
+        <p>Open <b>rewards</b> every day for a daily reward, a spin of the prize wheel and crates to open. Sign in to save your progress and show up on the leaderboard.</p>
       </div>
       <div class="hp-card">
         <h3>💡 tips</h3>
@@ -1732,7 +1773,6 @@ button:disabled{ cursor:not-allowed; }
       <div class="rw-card" id="dailyBody"></div>
       <div class="rw-card" id="wheelBody"></div>
       <div class="rw-card" id="crateBody"></div>
-      <div class="rw-card" id="questBody"></div>
     </div>
   </div>
 
@@ -2859,7 +2899,6 @@ document.getElementById('invBtn').onclick=()=>{ lab.inv=!lab.inv; lab.pay=false;
 document.getElementById('upgradesBtn').onclick=()=>{ labReset(); lab.mode='up'; lab.page=0; renderUpgrades(true); openPanel('upgradesPanel'); };
 window.__openPers=()=>{ labReset(); lab.mode='pers'; lab.page=1; spPending=null; renderUpgrades(true); openPanel('upgradesPanel'); };   // shop -> personalization
 document.getElementById('closeUpgrades').onclick=()=>closePanel('upgradesPanel');
-
 
 // ---- shop: stunt styles, pets (passive coin bonus), rockets (consumable speed boost) ----
 const STYLE_TIERS=[   // 18 stunts, one page. every stunt has its own spin, preview animation, effects and colour
@@ -4443,6 +4482,7 @@ let quests={active:[],prog:{},done:{}}, qDirty=false, qMsg='', qLastDist=0;
 try{ const o=lsGetJSON('bike_quests',{}); if(o&&typeof o==='object'){
   if(Array.isArray(o.active)) quests.active=[...new Set(o.active.filter(id=>QUEST_BY_ID[id]))].slice(0,QUEST_MAX);
   for(const id of Object.keys(QUEST_BY_ID)){ const pg=Number(o.prog&&o.prog[id]); if(isFinite(pg)&&pg>0) quests.prog[id]=pg; const dn=Math.floor(Number(o.done&&o.done[id])); if(isFinite(dn)&&dn>0) quests.done[id]=Math.min(dn,99999); } } }catch(e){}
+quests.active=[];   // quests are removed: nothing tracks or pays out
 function saveQuests(force){ if(!qDirty&&!force) return; qDirty=false; lsSet('bike_quests',JSON.stringify(quests)); }
 let qToastQ=[], qToastBusy=false;
 function questToast(title,sub){ qToastQ.push([title,sub]); if(!qToastBusy) qToastNext(); }
@@ -6395,6 +6435,18 @@ resize(); render(); loop();
 (function(){
 "use strict";
 const CHANGELOG=[
+  { v:'0.0.57', date:'Dec 10, 2026', items:[
+    'two more global games: boost (tap when the marker is in the dark zone, perfect timing gives a big boost) and aim (tap the targets before they vanish, same targets for everybody)',
+    'game picker is now a row of squares with a border that slides to your pick',
+    'servers button lists every open server and auto join keeps looking until one opens',
+    'hosting a private room now shows the room code big at the top with the players below, like kahoot',
+    'online play needs an account: guests who tap online are asked to sign in'
+  ]},
+  { v:'0.0.56', date:'Dec 10, 2026', items:[
+    'two new global games: rhythm (alternate A / D to pedal, the same side twice makes you stall) and coin rush (tap to jump, grab coins, dodge rocks)',
+    'teams is now its own switch in the global menu, so it works with every game and not only timed',
+    'cleaner global code: one game list that the menu, lobby, bots and results all read from'
+  ]},
   { v:'0.0.55', date:'Dec 2, 2026', items:[
     'security: the server now hands out your player id, so nobody can pretend to be you or kick you out. wrong-site, flooding and room-code-guessing addresses get locked out for a while, names lose hidden characters, race positions are checked against the clock and the public health page shows nothing private',
     'security: the game checks everything the server sends (sizes, numbers, names) and the page blocks plugins and base-tag tricks',
@@ -6603,7 +6655,11 @@ function hasProgress(s){
     Object.values(objOf(s,'bike_skillOwn')).some(Boolean) || Object.values(objOf(s,'bike_skills')).some(n=>Number(n)>0) || !!objOf(s,'bike_abilities').autoJump;
 }
 function objOf(s,k){ try{ const o=JSON.parse(s[k]||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
-function summary(s){ return 'level '+(parseInt(s.bike_level||'1',10)||1)+' · '+(parseInt(s.bike_wallet||'0',10)||0)+' coins'; }
+function summary(s){ return 'level '+(Math.floor(Number(s.bike_level))||1)+' · '+(Math.floor(Number(s.bike_wallet))||0)+' coins'; }
+/* a device save far above the account's save is not believable (edited, or left over from before a reset) */
+const SYNC_COIN_SLACK=1000000, SYNC_LEVEL_SLACK=25;
+function tooHigh(dev,cloud){ const n=(s,k)=>Number(s[k])||0;
+  return n(dev,'bike_wallet')>n(cloud,'bike_wallet')*10+SYNC_COIN_SLACK||n(dev,'bike_level')>Math.max(1,n(cloud,'bike_level'))+SYNC_LEVEL_SLACK; }
 
 const hashStr=s=>{ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return h+':'+s.length; };
 /* load a cloud save (or an imported file) into this device, then reload so the game starts from it.
@@ -6636,7 +6692,11 @@ async function pushNow(force){
   let conflict=false;
   try{
     const ref=fb.doc(db,'saves',u.uid);
-    if(force!==true){ const s=await fb.getDoc(ref); if(s.exists()&&(Number(s.data().updatedAt)||0)!==(Number(ls('bike_syncedAt'))||0)) conflict=true; }
+    if(force!==true){
+      const s=await fb.getDoc(ref), last=Number(ls('bike_syncedAt'))||0;
+      if(!s.exists()) conflict=last>0;   // it was there before and is gone: the account was reset
+      else{ let c={}; try{ c=JSON.parse(s.data().json)||{}; }catch(e){} conflict=(Number(s.data().updatedAt)||0)!==last||tooHigh(snapshot(),c); }
+    }
     if(!conflict){
       const snap=snapshot(), ts=Date.now();
       await fb.setDoc(ref,{json:JSON.stringify(snap),updatedAt:ts});
@@ -6667,10 +6727,12 @@ async function waitIdle(u){
   while(window.__bikeIsBusy&&window.__bikeIsBusy()){ await sleep(1000); if(!user||user.uid!==u.uid) return false; }
   return true;
 }
-function askWhich(cloudSnap,deviceSnap){
+function askWhich(cloudSnap,deviceSnap,blocked){
   return new Promise(resolve=>{
     const m=$('syncChoice');
     $('cloudSummary').textContent=summary(cloudSnap); $('deviceSummary').textContent=summary(deviceSnap);
+    $('useDevice').disabled=!!blocked; $('useDevice').style.opacity=blocked?'.45':''; $('useDevice').style.cursor=blocked?'not-allowed':'';
+    if(blocked) $('deviceSummary').textContent+=' · can’t be used: reset or far above your account';
     m.classList.remove('hidden');
     const done=v=>{ m.classList.add('hidden'); resolve(v); };
     $('useCloud').onclick=()=>done('cloud');
@@ -6692,6 +6754,8 @@ async function runSync(u){
   if(!user||user.uid!==u.uid) return;
 
   let cloudSnap=null; try{ cloudSnap=cloud&&JSON.parse(cloud.json); }catch(e){}
+  if(!cloud&&ls('bike_cloudUid')===u.uid&&Number(ls('bike_syncedAt'))>0){   // account data was deleted: start fresh, never re-upload the old save
+    if(!adopt({},0,u.uid)) setStatus('browser storage is blocked'); return; }
   if(!cloud||!cloudSnap||typeof cloudSnap!=='object'){ synced=true; await pushNow(true); return; } // nothing usable in the cloud yet -> upload this device
 
   const cts=Number(cloud.updatedAt)||0, linked=ls('bike_cloudUid')===u.uid;
@@ -6702,19 +6766,21 @@ async function runSync(u){
     lsw('bike_cloudUid',u.uid); lsw('bike_syncedAt',String(cts)); lsw('bike_syncedSig',devSig);
     synced=true; setStatus('synced to your account'); return;
   }
+  const wiped=linked&&cts!==syncedAt&&!hasProgress(cloudSnap)&&hasProgress(deviceSnap);
+  const blocked=wiped||tooHigh(deviceSnap,cloudSnap);
   if(linked&&lastSig){   // this device has synced with this account before
     const dirty=devSig!==lastSig;                       // changed on this device since the last sync?
-    if(cts===syncedAt){ synced=true; if(dirty) pushNow(); else setStatus('synced to your account'); return; }   // cloud untouched: ours is simply newer
+    if(cts===syncedAt&&!blocked){ synced=true; if(dirty) pushNow(); else setStatus('synced to your account'); return; }   // cloud untouched: ours is simply newer
     if(!dirty){ if(!adopt(cloudSnap,cts,u.uid)) setStatus('browser storage is blocked'); return; }             // cloud changed elsewhere, this device did not: take the cloud
     // both changed: fall through and ask
   } else if(!hasProgress(deviceSnap)){                  // fresh device -> just take the cloud save
     if(!adopt(cloudSnap,cts,u.uid)) setStatus('browser storage is blocked');
     return;
   }
-  const pick=await askWhich(cloudSnap,deviceSnap);       // both have progress -> let the player choose
+  const pick=await askWhich(cloudSnap,deviceSnap,blocked);       // both have progress -> let the player choose
   if(!user||user.uid!==u.uid) return;
   if(pick==='cloud'){ if(!adopt(cloudSnap,cts,u.uid)) setStatus('browser storage is blocked'); }
-  else if(pick==='device'){ synced=true; pushNow(true); }
+  else if(pick==='device'&&!blocked){ synced=true; pushNow(true); }
   else signOut();
 }
 
@@ -6732,6 +6798,22 @@ async function signOut(){
   try{ await fb.signOut(auth); }catch(e){ console.warn(e); }
 }
 btnIn.onclick=openAuth; outBtn.onclick=signOut;
+
+/* ---- guests: after 3 minutes of play, offer an account (between runs only, "not now" lasts for this visit) ---- */
+const GUEST_ASK_SECS=180;
+const guestBox=document.createElement('div'); guestBox.id='guestAsk'; guestBox.className='hidden';
+guestBox.innerHTML='<div class="gm-gate-box" role="dialog" aria-modal="true" aria-label="save your progress"><h2>save your progress?</h2><div class="gm-sub">you’re playing as a guest, so your coins and bikes only live in this browser. sign up so you don’t lose them.</div><div class="gm-row"><button class="gm-btn on" type="button">sign up</button><button class="gm-btn" type="button">not now</button></div></div>';
+document.body.appendChild(guestBox);
+const [guestYes,guestNo]=guestBox.querySelectorAll('button');
+const guestClose=()=>{ guestBox.classList.add('hidden'); try{ sessionStorage.setItem('bike_guestAsked','1'); }catch(e){} };
+guestYes.onclick=()=>{ guestClose(); openAuth(); }; guestNo.onclick=guestClose;
+addEventListener('keydown',e=>{ if(guestBox.classList.contains('hidden')) return; e.stopImmediatePropagation(); if(e.code==='Escape') guestClose(); },true);   // keys must not restart a run behind it
+setInterval(()=>{
+  if(!CONFIGURED||!window.__authKnown||user){ guestBox.classList.add('hidden'); return; }
+  let asked=false; try{ asked=!!sessionStorage.getItem('bike_guestAsked'); }catch(e){}
+  if(!asked&&playSecsNow()>=GUEST_ASK_SECS&&!window.__bikeIsBusy()&&!G.roomId) guestBox.classList.remove('hidden');
+},2000);
+const playSecsNow=()=>Number(ls('bike_playSecs'))||0;
 
 /* ---- profile setup / edit (handle + name + picture) ---- */
 let pfResolve=null, pfPhoto=null, pfOld=null, pfCheck=0, pfTimer=null;
@@ -7022,7 +7104,7 @@ function renderProfile(){
     rc.appendChild(mk('div','pr-ridecap',mine?'you and your bike':'@'+String(d.handle).slice(0,16)+' and their bike')); b.appendChild(rc);
     try{ window.__bikeLook.paint(cvr,mine?window.__bikeLook.encode():(d.skills&&typeof d.skills==='object'?d.skills.ride_look:null)); }catch(e){ console.warn(e); } }
   b.scrollTop=keepY;
-  
+
 }
 /* ---- search players by handle (prefix match, e.g. "mrd" finds @mrdkmkl) ---- */
 let srTok=0, srTimer=null;
@@ -7068,38 +7150,55 @@ function openMine(){
 }
 $('profileBtn').onclick=openMine; nameEl.onclick=openMine; avHolder.onclick=openMine;
 
-/* ===== GLOBAL MODE (race + timed) =====
+/* ===== GLOBAL MODE (race · rhythm · timed · coin rush, each with or without teams) =====
+   map:  1 config + state · 2 game list · 3 helpers · 4 menu · 5 peerjs host · 6 server connection · 7 rooms + lobby
+         8 bots · 9 match flow · 10 canvas (shared helpers, race, timed, coin rush) · 11 results · 12 friends + buttons
    runs on your own PC (bike_global_server.py) behind a cloudflare tunnel, over a WebSocket.
    no firestore is used for the games themselves (only the existing follows list to fill the "playing now" box). */
 const GM_MAX=10, GM_CAP=30, GM_FEE=5000, GM_LEN=600, GM_DUR=60, GM_PUSH_MS=100;   // 10 per room, 30 on the whole server, positions sent 10x a second
 const GM_COUNT=5000, GM_VS=3500, GM_GO=3000, GM_LEAD=GM_COUNT+GM_VS+GM_GO;   // 5 s ready count · 3.5 s versus screen · 3 s (3,2,1) = 11.5 s
 const GM_CODE_CHARS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const G={scope:'local',net:null,sub:'join',peerIntent:null,type:'race',roomId:null,room:null,players:{},remote:{},unsubR:null,unsubP:null,hb:null,tick:null,raf:0,
+const G={scope:'local',net:null,sub:'join',peerIntent:null,type:'race',teams:false,roomId:null,room:null,players:{},remote:{},unsubR:null,unsubP:null,hb:null,tick:null,raf:0,
   off:0,round:-1,stage:'none',run:null,busy:false,starting:false,lobbySig:'',prof:new Map(),sprites:new Map(),lastPush:0,
   col:{},view:'',rcache:null,conn:null,connP:null,connErr:'',pending:null,whoCb:null,statT:null,pingT:null,follows:null,followsAt:0,nowSig:'',lastPoll:0};
-const gmReady=()=>true;   // no sign-in needed (guests get a guest name)
 const gmClock=()=>Date.now()+G.off;
 const gmEl=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
 const startScreenEl=$('startScreen');
 
-/* ---------- small helpers ---------- */
+/* ---------- 3. helpers ---------- */
 let gmToastTimer=null, gmLastTs=0;
 function gmToast(t){ const e=$('gmToast'); e.textContent=t; e.classList.remove('hidden'); clearTimeout(gmToastTimer); gmToastTimer=setTimeout(()=>e.classList.add('hidden'),4200); }
 function gmMsg(t){ $('gmMsg').textContent=t||''; }
 const gmCode=()=>{ let s=''; for(let i=0;i<6;i++) s+=GM_CODE_CHARS[Math.floor(Math.random()*GM_CODE_CHARS.length)]; return s; };
-const gmTypeName=t=>t==='timed'?'timed':t==='teams'?'teams':'race';
-const gmFlip=r=>!!r&&(r.type==='timed'||r.type==='teams');
+
+/* ---------- 2. game list: one entry per game. kind 'race' sends x / v / fin, kind 'score' sends score / done (all the server ever sees) ----------
+   wire name: 'race' · 'rhythm' · 'timed' · 'coins'. teams on: 'teams' (= timed + teams, the word the server already knows) or '<game>+teams' */
+const GM_GAMES={
+  race:  {icon:'🏁',name:'race',     kind:'race', unit:'',      label:'race · '+GM_LEN+' m',  hint:'click to build up speed · first across the line ('+GM_LEN+' m) wins'},
+  rhythm:{icon:'🎵',name:'rhythm',   kind:'race', unit:'',      label:'rhythm · '+GM_LEN+' m',hint:'alternate A / D (or tap left / right) · the same side twice makes you stall · first across the line ('+GM_LEN+' m) wins'},
+  boost: {icon:'🚀',name:'boost',    kind:'race', unit:'',      label:'boost · '+GM_LEN+' m', hint:'tap when the marker is in the dark zone · good timing boosts you, a miss slows you · first across the line ('+GM_LEN+' m) wins'},
+  timed: {icon:'⏱',name:'timed',    kind:'score',unit:'stunt', label:'timed · '+GM_DUR+' s', hint:'do as many stunts as you can in '+GM_DUR+' seconds · most stunts wins'},
+  coins: {icon:'🪙',name:'coin rush',kind:'score',unit:'coin',  label:'coin rush · '+GM_DUR+' s',hint:'tap to jump · grab coins, dodge rocks · most coins in '+GM_DUR+' seconds wins'},
+  aim:   {icon:'🎯',name:'aim',      kind:'score',unit:'hit',   label:'aim · '+GM_DUR+' s',   hint:'tap the targets before they vanish · most hits in '+GM_DUR+' seconds wins'},
+  lights:{icon:'🚦',name:'lights',   kind:'race', unit:'',      label:'lights · '+GM_LEN+' m',hint:'tap to pedal on go · tapping on stop slows you · first across the line ('+GM_LEN+' m) wins'},
+  arrows:{icon:'↔️',name:'arrows',   kind:'score',unit:'point', label:'arrows · '+GM_DUR+' s',hint:'tap the side the arrow points to (or A / D) · a wrong side freezes you · most points in '+GM_DUR+' seconds wins'}
+};
+const GM_ORDER=['race','rhythm','boost','timed','coins','aim','lights','arrows'];
+function gmParse(w){ w=String(w||''); const teams=w==='teams'||/\+teams$/.test(w), g=w==='teams'?'timed':w.replace(/\+teams$/,''); return GM_GAMES[g]?{game:g,teams}:{game:'race',teams:false}; }
+const gmWire=(g,teams)=>teams?(g==='timed'?'teams':g+'+teams'):g;
+const gmNormType=w=>{ const q=gmParse(w); return gmWire(q.game,q.teams); };
+const gmId=r=>gmParse(r&&r.type).game, gmTeams=r=>!!r&&gmParse(r.type).teams, gmKind=r=>GM_GAMES[gmId(r)].kind, gmScored=r=>!!r&&gmKind(r)==='score';
+const gmTypeName=w=>{ const q=gmParse(w); return GM_GAMES[q.game].name+(q.teams?' teams':''); };
+const gmUnit=(r,n)=>(gmTeams(r)&&gmId(r)==='timed'?'flip':GM_GAMES[gmId(r)].unit)+(n===1?'':'s');
 const TEAM_NAME=['Red','Blue'], TEAM_COL=['#e5484d','#2f6fed'];
-const gmTeamOf=uid=>{ const m=(G.room&&G.room.members)||[]; const i=m.indexOf(uid); return i<0?0:i%2; };
-async function gmProf(uid){ return G.prof.get(uid)||null; }
+const gmTeamOf=uid=>{ if(G.run&&G.teamMap&&uid in G.teamMap) return G.teamMap[uid]; const m=(G.room&&G.room.members)||[]; const i=m.indexOf(uid); return i<0?0:i%2; };
 function gmAvatar(uid,h,n,size){
   const c=G.prof.get(uid), el=avatar({handle:h,name:n,photo:c&&c.photo},size);
-  if(!G.prof.has(uid)) gmProf(uid).then(d=>{ if(d&&d.photo&&el.isConnected) el.replaceWith(avatar({handle:h,name:n,photo:d.photo},size)); });
   if(uid&&uid!==gmMe.uid&&(G.friends||[]).includes(uid)){ const w=document.createElement('span'); w.className='fr-wrap'; w.appendChild(el); const s=document.createElement('i'); s.className='fr-star'; s.textContent='★'; w.appendChild(s); return w; }
   return el;
 }
 
-/* ---------- menu: local / global switcher ---------- */
+/* ---------- 4. menu: local / global switcher, game + teams pickers ---------- */
 const gmIsGlobal=()=>G.scope==='online'&&G.net==='global';
 function gmApplyUI(){
   const on=G.scope==='online', picked=on&&!!G.net, cl=startScreenEl.classList;
@@ -7128,22 +7227,41 @@ function gmSetNet(n){ if(G.roomId) return; G.net=n; G.sub=n==='peer'?'rooms':'jo
 document.querySelectorAll('#gmPick .gm-card').forEach(b=>b.onclick=()=>gmSetNet(b.dataset.net));
 $('gmChange').onclick=()=>{ if(G.roomId) return; G.net=null; gmApplyUI(); gmMsg(''); gmNetStart(); };
 document.querySelectorAll('#gmSub button').forEach(b=>b.onclick=()=>{ G.sub=b.dataset.sub; gmApplyUI(); gmMsg(''); });
-document.querySelectorAll('#gmSwitch button').forEach(b=>b.onclick=()=>{ if(b.dataset.scope==='online'&&G.scope!=='online'&&!G.roomId) G.net=null; gmScope(b.dataset.scope); });
-const GM_HINT={race:'click to build up speed · first across the line ('+GM_LEN+' m) wins',timed:'do as many stunts as you can in '+GM_DUR+' seconds · most stunts wins',teams:'two teams · most combined flips in '+GM_DUR+' seconds wins'};
-document.querySelectorAll('#gmModes .mode-btn').forEach(b=>b.onclick=()=>{
-  G.type=b.dataset.gtype; document.querySelectorAll('#gmModes .mode-btn').forEach(x=>x.classList.toggle('active',x===b)); gmMsg(''); $('gmOpen').classList.add('hidden'); gmRefresh();
+const gmNeedAcct=()=>CONFIGURED&&!user;   // online play needs an account (guests keep local play)
+const gmGate=on=>$('gmGate').classList.toggle('hidden',!on);
+document.querySelectorAll('#gmSwitch button').forEach(b=>b.onclick=()=>{
+  const sc=b.dataset.scope; if(sc==='online'&&gmNeedAcct()){ gmGate(true); return; }
+  if(sc==='online'&&G.scope!=='online'&&!G.roomId) G.net=null; gmScope(sc);
 });
+$('gmGateIn').onclick=()=>{ gmGate(false); openAuth(); }; $('gmGateX').onclick=()=>gmGate(false);
+function gmPickChanged(){ gmMsg(''); $('gmOpen').classList.add('hidden'); gmRefresh(); }
+function gmSetGame(id){
+  G.type=id; const box=$('gmModes'), n=GM_ORDER.indexOf(id); box.style.setProperty('--i',n%4); box.style.setProperty('--y',Math.floor(n/4));
+  box.querySelectorAll('.gm-sq').forEach(b=>{ const on=b.dataset.gtype===id; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  gmPickChanged();
+}
+function gmBuildModes(){
+  const box=$('gmModes'); box.textContent=''; box.style.setProperty('--r',Math.ceil(GM_ORDER.length/4)); box.appendChild(gmEl('i','gm-slide'));
+  GM_ORDER.forEach(id=>{
+    const b=gmEl('button','gm-sq'); b.type='button'; b.dataset.gtype=id; b.onclick=()=>gmSetGame(id);
+    b.appendChild(gmEl('span','ic',GM_GAMES[id].icon)); b.appendChild(gmEl('span','nm',GM_GAMES[id].name)); box.appendChild(b);
+  });
+  $('gmTeams').onclick=()=>{ G.teams=!G.teams; gmPickChanged(); };
+  gmSetGame(G.type);
+}
 function gmRefresh(){   // called whenever sign-in state or the busy flag changes
   ['gmJoin','gmOpen','gmHost','gmCodeGo'].forEach(id=>{ const e=$(id); if(e) e.disabled=G.busy; });
-  $('gmHint').textContent=GM_HINT[G.type]||''; gmStatUI(); gmNowRefresh();
+  const ab=$('gmAuto'); ab.classList.toggle('on',!!G.auto); ab.textContent='⚡ auto join · '+(G.auto?'on':'off');
+  const tb=$('gmTeams'); tb.classList.toggle('on',G.teams); tb.textContent='👥 teams · '+(G.teams?'on':'off');
+  $('gmHint').textContent=GM_GAMES[G.type].hint+(G.teams?' · 2 teams, results are combined':''); gmStatUI(); gmNowRefresh();
 }
 function gmBusy(b){ G.busy=b; gmRefresh(); }
-function gmOnAuth(u){ G.follows=null; G.friends=[]; G.followers=[]; G.nowSig=''; if(!u&&G.roomId) gmLeave(true); gmRefresh(); gmNowShow([]); if(u) gmFollows(true).then(()=>{ G.nowSig=''; gmNowShow(G.lastWho||[]); gmDockPoll(); }); gmStatPoll(); }
+function gmOnAuth(u){ if(u) gmGate(false); else if(CONFIGURED&&G.scope==='online'&&!G.roomId) gmScope('local'); G.follows=null; G.friends=[]; G.followers=[]; G.nowSig=''; if(!u&&G.roomId) gmLeave(true); gmRefresh(); gmNowShow([]); if(u) gmFollows(true).then(()=>{ G.nowSig=''; gmNowShow(G.lastWho||[]); gmDockPoll(); }); gmStatPoll(); }
 
 /* ---------- connection to the global server (a WebSocket, through your cloudflare tunnel) ----------
    The server (bike_global_server.py, running on your PC) owns the rooms and relays positions 10x a second.
    The address is GM_SERVER below, or whatever is typed into the "server" box in the global menu. */
-/* ===== PEERJS MODE (same network, faster) =====
+/* ---------- 5. PEERJS MODE (same network, faster) ----------
    no server needed: the host's browser runs the room (same messages as bike_global_server.py) and everyone else
    connects straight to it with PeerJS (WebRTC). room codes work like private rooms. */
 const PS={peer:null,srv:null,loading:null,MAX:10};
@@ -7174,7 +7292,7 @@ function psTeardown(){
 /* the room server that runs in the host's browser (a port of bike_global_server.py, one private room) */
 function psMakeServer(code){
   const S={code,room:null,clients:new Map(),timer:null};
-  const view=r=>({id:r.code,type:r.type,private:true,hostUid:r.hostUid,members:r.members,status:r.status,round:r.round,startAt:r.startAt,
+  const view=r=>({id:r.code,type:r.type,private:true,hostUid:r.hostUid,members:r.members,status:r.status,round:r.round,startAt:r.startAt,seed:r.seed,
     profiles:Object.fromEntries(Object.entries(r.players).map(([u,p])=>[u,{handle:p.handle,name:p.name,look:p.look}]))});
   const bcast=obj=>{ if(!S.room) return; const t=JSON.stringify(obj); for(const u of S.room.members){ const c=S.clients.get(u); if(c) c.raw(t); } };
   const sendRoom=()=>bcast({t:'room',room:view(S.room)});
@@ -7185,7 +7303,7 @@ function psMakeServer(code){
   function closeRoom(why){ const r=S.room; if(!r) return; bcast({t:'closed',why}); for(const u of r.members){ const c=S.clients.get(u); if(c) c.inRoom=false; } S.room=null; }
   function afterLeave(){ const r=S.room; if(!r) return; if(!r.members.length){ S.room=null; return; }
     if(!r.members.includes(r.hostUid)){ closeRoom('the host closed the room'); return; }
-    if(r.startAt&&r.status==='lobby'&&r.members.length<2&&false) r.startAt=null; sendRoom(); }
+    sendRoom(); }
   S.drop=c=>{ if(c.uid&&S.clients.get(c.uid)===c) S.clients.delete(c.uid); if(c.inRoom){ removeMember(c); afterLeave(); } };
   S.addLocal=ws=>({uid:'',inRoom:false,lastMe:0,raw(t){ setTimeout(()=>{ if(ws.onmessage) ws.onmessage({data:t}); },0); },send(o){ this.raw(JSON.stringify(o)); },close(){}});
   function applyUpdate(r,c,p,d,merge){
@@ -7201,7 +7319,7 @@ function psMakeServer(code){
       r.profilesDirty=true; return;
     }
     const running=el!==null&&el>=-200;
-    if(r.type==='race'){
+    if(gmKind(r)==='race'){
       if('x' in d&&running&&!p.fin){ const nx=psClamp(d.x,0,GM_LEN); p.x=Math.max(p.x,Math.min(nx,p.x+70*dt+3)); }
       if('v' in d) p.v=psClamp(d.v,0,60);
       if(d.fin&&running&&!p.fin&&p.x>=GM_LEN-5){ p.fin=true; p.x=GM_LEN; p.finMs=Math.round(psClamp(d.finMs!==undefined?d.finMs:el,Math.max(1,el-1500),el+1500,el)); }
@@ -7228,7 +7346,7 @@ function psMakeServer(code){
     if(t==='open'){
       if(c.inRoom) return c.send({t:'rej',why:'inroom'});
       if(S.room) return c.send({t:'rej',why:'rooms'});
-      S.room={code:S.code,type:m.type==='timed'?'timed':m.type==='teams'?'teams':'race',hostUid:c.uid,members:[],status:'lobby',round:0,startAt:null,players:{},dirty:false,profilesDirty:false};
+      S.room={code:S.code,type:gmNormType(m.type),hostUid:c.uid,members:[],status:'lobby',round:0,startAt:null,seed:1+Math.floor(Math.random()*2e9),players:{},dirty:false,profilesDirty:false};
       addMember(c); return c.send({t:'ok',room:view(S.room),me:c.uid});
     }
     if(t==='join'){
@@ -7247,7 +7365,7 @@ function psMakeServer(code){
       if(!again&&r.members.length<2) return c.send({t:'rej',why:'few'});
       if(again&&now<r.startAt+8000) return c.send({t:'rej',why:'busy'});
       r.startAt=now+GM_LEAD; r.status='lobby';
-      if(again){ r.round++; for(const p of Object.values(r.players)) resetP(p,r); }
+      if(again){ r.round++; r.seed=1+Math.floor(Math.random()*2e9); for(const p of Object.values(r.players)) resetP(p,r); }
       r.dirty=true; sendRoom(); return c.send({t:'ok',started:true});
     }
     if(t==='me'){
@@ -7332,6 +7450,7 @@ function psSocket(){
   return ws;
 }
 
+/* ---------- 6. server connection ---------- */
 const GM_SERVER='wss://globalxyz5.declan.fun';   // e.g. 'wss://global.declan.fun'  (leave '' to use the box in the global menu)
 const gmTab=(()=>{ try{ let t=sessionStorage.getItem('gm_tab'); if(!t){ t=Math.random().toString(36).slice(2,6); sessionStorage.setItem('gm_tab',t); } return t; }catch(e){ return Math.random().toString(36).slice(2,6); } })();
 const gmMe={
@@ -7346,14 +7465,21 @@ function gmServerUrl(){
   if(/^https:\/\//i.test(u)) u='wss://'+u.slice(8); else if(/^http:\/\//i.test(u)) u='ws://'+u.slice(7); else if(!/^wss?:\/\//i.test(u)) u='wss://'+u;
   return u;
 }
-function gmLiveUI(){
-  const e=$('gmLive'); if(!e) return; e.textContent='';
-  const C=G.conn, s=C&&C.stats; if(G.net!=='global'||!s) return;
-  const lob=Array.isArray(s.lobbies)?s.lobbies:[], icon={race:'🏁',timed:'⏱',teams:'👥'}, row=gmEl('div','gm-chips');
-  if(!lob.length) row.appendChild(gmEl('span','gm-chip','no public servers open · press join to open one'));
-  lob.slice(0,6).forEach(l=>{ const ty=gmStr(l&&l.type,8), st=['waiting','starting','racing'].includes(l&&l.st)?l.st:'waiting'; row.appendChild(gmEl('span','gm-chip '+st,(icon[ty]||'🏁')+' '+ty+' '+((l&&l.n)|0)+'/'+GM_MAX+' · '+st)); });
-  e.appendChild(row);
-  if(Array.isArray(s.names)&&s.names.length) e.appendChild(gmEl('div','gm-names','online: '+s.names.slice(0,8).map(n=>'@'+gmStr(n,14)).join('  ')));
+function gmLiveUI(){   // the "servers" button + the list of every open public server
+  const e=$('gmLive'), sb=$('gmSrvBtn'); if(!e||!sb) return; e.textContent='';
+  const st=G.conn&&G.conn.stats, lob=(G.net==='global'&&st&&Array.isArray(st.lobbies))?st.lobbies.slice(0,12):[];
+  sb.textContent='🌍 servers · '+lob.length; sb.classList.toggle('on',!!G.showSrv); e.classList.toggle('hidden',!G.showSrv);
+  if(!G.showSrv||G.net!=='global') return;
+  if(!lob.length) e.appendChild(gmEl('div','gm-empty','no open servers right now · press join to open one'));
+  lob.forEach(l=>{
+    const ty=gmStr(l&&l.type,20), id=gmStr(l&&l.id,12), n=(l&&l.n)|0, state=['waiting','starting','racing'].includes(l&&l.st)?l.st:'waiting';
+    const b=gmEl('button','gm-srv '+state); b.type='button'; b.disabled=G.busy||state!=='waiting'||n>=GM_MAX;
+    b.appendChild(gmEl('span','ic',GM_GAMES[gmParse(ty).game].icon)); b.appendChild(gmEl('span','nm',gmTypeName(ty)));
+    b.appendChild(gmEl('span','n',n+'/'+GM_MAX)); b.appendChild(gmEl('span','st',state));
+    b.onclick=()=>{ if(id.length===6) gmJoinRoom(id); else{ const q=gmParse(ty); G.teams=q.teams; gmSetGame(q.game); gmFind(); } };
+    e.appendChild(b);
+  });
+  if(st&&Array.isArray(st.names)&&st.names.length) e.appendChild(gmEl('div','gm-names','online: '+st.names.slice(0,8).map(n=>'@'+gmStr(n,14)).join('  ')));
 }
 function gmStatUI(){
   const e=$('gmStat'); if(!e) return;
@@ -7370,7 +7496,7 @@ function gmConnect(){
   if(G.conn&&G.conn.ready) return Promise.resolve(G.conn);
   if(G.connP) return G.connP;
   const url=G.net==='peer'?'peerjs':gmServerUrl(); if(!url){ G.connErr=''; gmStatUI(); return Promise.reject({type:'nourl'}); }
-  G.connErr=''; 
+  G.connErr='';
   G.connP=new Promise((res,rej)=>{
     let ws; try{ ws=G.net==='peer'?psSocket():new WebSocket(url); }catch(e){ rej({type:'bad'}); return; }
     const C={ws,ready:false,stats:null,best:null}; G.sid='';
@@ -7414,7 +7540,7 @@ function gmCleanRoom(r){
   if(!r||typeof r!=='object') return {members:[],profiles:{},type:'race',status:'lobby',round:0,startAt:null};
   const mem=(Array.isArray(r.members)?r.members:[]).filter(x=>typeof x==='string').slice(0,GM_MAX).map(x=>gmStr(x,64)), pr={};
   if(r.profiles&&typeof r.profiles==='object') mem.forEach(u=>{ const q=r.profiles[u]; if(q&&typeof q==='object') pr[u]={handle:gmStr(q.handle,24),name:gmStr(q.name,40),look:Number.isFinite(+q.look)?+q.look:0}; });
-  return Object.assign({},r,{id:gmStr(r.id,12),type:['race','timed','teams'].includes(r.type)?r.type:'race',hostUid:gmStr(r.hostUid,64),members:mem,profiles:pr,status:r.status==='playing'?'playing':'lobby',round:Math.max(0,Math.min(1e6,r.round|0)),startAt:r.startAt?(Number(r.startAt)||null):null});
+  return Object.assign({},r,{id:gmStr(r.id,12),type:gmNormType(r.type),hostUid:gmStr(r.hostUid,64),members:mem,profiles:pr,status:r.status==='playing'?'playing':'lobby',round:Math.max(0,Math.min(1e6,r.round|0)),startAt:r.startAt?(Number(r.startAt)||null):null});
 }
 function gmApplyRoom(room){
   room=gmCleanRoom(room); G.srvRoom=room;
@@ -7438,7 +7564,7 @@ function gmClientMsg(m){
   }
 }
 const GM_WHY={
-  serverfull:'global is full right now (30/30 players). try again in a bit.',
+  serverfull:'global is full right now. try again in a bit.',
   full:'that server is full (10/10 players).',
   started:'that match already started.',
   badcode:"that room code doesn't exist (any more).",
@@ -7447,10 +7573,12 @@ const GM_WHY={
   few:'you need at least 2 players to start.',
   busy:'a round is already starting.',
   timeout:"the server didn't answer. try again.",
+  slow:'too many tries. wait a few seconds.',
   nofind:"couldn't find an available server. you can open one."
 };
 async function gmDo(msg,failCb){
   if(G.busy||G.roomId) return false;
+  if(gmNeedAcct()){ gmGate(true); return false; }
   if(G.net==='peer'){
     if(msg.t==='open') G.peerIntent={role:'host'}; else if(msg.t==='join') G.peerIntent={role:'join',code:msg.code};
     else{ gmMsg('peerjs: host a room, or join with a code'); return false; }
@@ -7468,13 +7596,13 @@ async function gmDo(msg,failCb){
     return false;
   }finally{ gmBusy(false); }
 }
-const gmFind=async()=>{ G.pendingOpen=false; const ok=await gmDo({t:'quick',type:G.type}); if(!ok&&G.pendingOpen){ G.pendingOpen=false; return gmOpenServer(false); } return ok; };
-const gmOpenServer=priv=>gmDo({t:'open',type:G.type,private:!!priv});
+const gmFind=async()=>{ G.pendingOpen=false; const ok=await gmDo({t:'quick',type:gmWire(G.type,G.teams)}); if(!ok&&G.pendingOpen){ G.pendingOpen=false; return gmOpenServer(false); } return ok; };
+const gmOpenServer=priv=>gmDo({t:'open',type:gmWire(G.type,G.teams),private:!!priv});
 function gmJoinRoom(id){ id=String(id||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(id.length!==6){ gmMsg('room codes are 6 characters'); return Promise.resolve(false); } return gmDo({t:'join',code:id}); }
 
-/* ---------- being in a room ---------- */
+/* ---------- 7. rooms + lobby ---------- */
 async function gmEnter(id,data){
-  G.roomId=id; G.players={}; gmApplyRoom(data); G.remote={}; G.round=-1; G.stage='none'; G.run=null; G.lobbySig=''; G.view='';
+  gmAutoStop(); G.roomId=id; G.players={}; gmApplyRoom(data); G.remote={}; G.round=-1; G.stage='none'; G.run=null; G.lobbySig=''; G.view='';
   startScreenEl.classList.add('hidden'); $('gmOv').classList.remove('hidden'); gmBuildLobby(); gmShow('lobby');
   gmPing(6); clearInterval(G.pingT); G.pingT=setInterval(()=>gmPing(3),30000);
   gmRoomChanged();
@@ -7494,13 +7622,12 @@ async function gmLeave(silent){
 function gmGone(t){ if(!G.roomId) return; gmToast(t); gmStopAll(); gmRefresh(); }
 addEventListener('pagehide',()=>{ try{ if(G.conn) G.conn.ws.close(1000); }catch(e){} });
 
-/* ---------- phases ---------- */
+/* ---------- 9. match flow: phases, versus screen, lobby view, stage machine ---------- */
 function gmPhase(){
   const r=G.room; if(!r) return 'none'; if(!r.startAt) return 'lobby';
   const t=gmClock()-Number(r.startAt);
   if(t<-(GM_VS+GM_GO)) return 'count'; if(t<-GM_GO) return 'versus'; if(t<0) return 'ready'; return 'match';
 }
-const gmMatchMs=r=>gmFlip(r)?GM_DUR*1000:120000;
 function gmRoomChanged(){
   const r=G.room; if(!r) return;
   if(!(r.members||[]).includes(gmMe.uid)){ gmGone('you are no longer in this room'); return; }
@@ -7534,8 +7661,7 @@ async function gmHostStart(){
   G.busy=false; G.lobbySig=''; G.rcache=null; gmStep();
 }
 
-
-/* ---------- play with bots (local, switches to the real game when a person joins) ---------- */
+/* ---------- 8. bots (local, switches to the real game when a person joins) ---------- */
 const GM_BOT_NAMES=['nova','turbo','pixel','blaze','drift','rocket','comet','zap','echo','viper','ember','ghost'];
 function gmBotRoom(room){ const b=G.bot; return Object.assign({},room,{members:(room.members||[]).concat(b.bots.map(x=>x.uid)),startAt:b.startAt,profiles:Object.assign({},room.profiles||{},b.prof)}); }
 function gmBotStop(sw){
@@ -7544,7 +7670,7 @@ function gmBotStop(sw){
 }
 function gmBotStart(){
   const base=G.srvRoom; if(!G.roomId||!base||base.private||(base.members||[]).length>=2||base.startAt) return;
-  const n=base.type==='teams'?3:4, names=GM_BOT_NAMES.slice().sort(()=>Math.random()-.5), bots=[], prof={};
+  const n=gmTeams(base)?3:4, names=GM_BOT_NAMES.slice().sort(()=>Math.random()-.5), bots=[], prof={};
   for(let i=0;i<n;i++){
     const uid='bot~'+i+Math.random().toString(36).slice(2,6);
     prof[uid]={handle:'bot_'+names[i],name:'Bot '+names[i],look:(()=>{ try{ return window.__bikeLook.random(); }catch(e){ return 0; } })()};
@@ -7558,17 +7684,17 @@ function gmBotStart(){
 function gmBotTick(){
   const b=G.bot, r=G.room; if(!b||!r||!G.roomId) return;
   const nowP=performance.now(), dt=Math.min(.3,Math.max(.02,(nowP-(G.botLast||nowP-100))/1000)); G.botLast=nowP;
-  const t=(gmClock()-b.startAt)/1000, flip=gmFlip(r); let ch=false;
+  const t=(gmClock()-b.startAt)/1000, flip=gmScored(r); let ch=false;
   b.bots.forEach(o=>{
     const p=G.players[o.uid]; if(!p) return; p.round=r.round||0; ch=true;
     if(t<=0) return;
     if(!flip){
-      if(!p.fin){ o.v=Math.min(46,o.v+1.9*o.rate*dt*(.6+Math.random()*.8)); o.v*=Math.exp(-.4*dt); o.x+=o.v*dt;
+      if(!p.fin){ o.v=Math.min(46,o.v+(gmId(r)==='lights'&&!lgGreen(t)?0:1.9)*o.rate*dt*(.6+Math.random()*.8)); o.v*=Math.exp(-.4*dt); o.x+=o.v*dt;
         if(o.x>=GM_LEN){ o.x=GM_LEN; p.fin=true; p.finMs=Math.max(1,Math.round(t*1000)); } }
       else o.v*=Math.exp(-1.2*dt);
       p.x=Math.round(o.x*10)/10; p.v=Math.round(o.v*10)/10;
     }else{
-      if(t<GM_DUR){ o.acc+=dt/o.per; while(o.acc>=1){ o.acc-=1; o.score++; o.per=1.5+Math.random()*1.8; } } else p.done=true;
+      if(t<GM_DUR){ o.acc+=dt/(o.per*(({coins:.3,aim:.4,arrows:.5})[gmId(r)]||1)); while(o.acc>=1){ o.acc-=1; o.score++; o.per=1.5+Math.random()*1.8; } } else p.done=true;
       p.score=o.score;
     }
   });
@@ -7582,7 +7708,7 @@ function gmVsShow(){
   const key=(r.round||0)+'/'+r.startAt; if(G.vsKey===key&&!v.classList.contains('hidden')) return;
   G.vsKey=key; v.textContent='';
   v.style.setProperty('--el',Math.max(0,Math.round(gmClock()-Number(r.startAt)+GM_VS+GM_GO))+'ms');
-  const teams=r.type==='teams', L=[], R=[];
+  const teams=gmTeams(r), L=[], R=[];
   (r.members||[]).forEach(uid=>{
     const d=G.players[uid]||{}, me=uid===gmMe.uid, o={uid,me,handle:me?gmMe.handle:(d.handle||'player'),look:me?gmMine():d.look};
     if(teams) (gmTeamOf(uid)===0?L:R).push(o); else (me?L:R).push(o);
@@ -7606,7 +7732,7 @@ function gmVsShow(){
   v.appendChild(mk('right',R,teams?'blue team':(R.length>1?'rivals':'rival'),cnt(R)));
   v.appendChild(gmEl('div','vs-seam'));
   const bd=gmEl('div','vs-badge'); bd.appendChild(gmEl('span','','VS')); v.appendChild(bd);
-  v.appendChild(gmEl('div','vs-mode',teams?'teams · 60 s':gmFlip(r)?'timed · 60 s':'race · '+GM_LEN+' m'));
+  v.appendChild(gmEl('div','vs-mode',GM_GAMES[gmId(r)].label+(teams?' · teams':'')));
   v.appendChild(gmEl('div','vs-flash'));
   v.classList.remove('hidden');
 }
@@ -7621,21 +7747,22 @@ function gmShow(v){
 function gmBuildLobby(keep){
   const L=$('gmLobby'); if(!G.room) return;
   if(keep&&$('gmLobList')) return;
-  L.textContent='';
-  const r=G.room, box=gmEl('div','gm-card');
-  box.appendChild(gmEl('h2','',r.private?'private room':'global '+gmTypeName(r.type)+' server'));
-  box.appendChild(gmEl('div','gm-sub',r.type==='teams'?'2 teams · most combined flips in '+GM_DUR+' seconds wins':gmFlip(r)?'most stunts in '+GM_DUR+' seconds wins':'first to cross the line ('+GM_LEN+' m) wins'));
+  L.textContent=''; G.lobSeen=new Set();
+  const r=G.room, host=!!r.private&&r.hostUid===gmMe.uid, box=gmEl('div','gm-card'+(host?' gm-host':'')); L.classList.toggle('host',host);
+  const head=[gmEl('h2','',r.private?'private room':'global '+gmTypeName(r.type)+' server'), gmEl('div','gm-sub',GM_GAMES[gmId(r)].hint+(gmTeams(r)?' · 2 teams, results are combined':''))];
+  let code=null;
   if(r.private){
-    const c=gmEl('div','gm-code'); c.appendChild(gmEl('span','','room code')); const b=gmEl('b','',r.id||G.roomId); c.appendChild(b);
+    code=gmEl('div','gm-code'); code.appendChild(gmEl('span','',host?'join with the room code':'room code')); code.appendChild(gmEl('b','',r.id||G.roomId));
     const cp=gmEl('button','gm-btn sm','copy'); cp.type='button';
     cp.onclick=async()=>{ let ok=false; try{ await navigator.clipboard.writeText(G.roomId); ok=true; }catch(e){} cp.textContent=ok?'copied':'copy failed'; setTimeout(()=>{ cp.textContent='copy'; },1500); };
-    c.appendChild(cp); box.appendChild(c);
+    code.appendChild(cp);
   }
-  const cnt=gmEl('div','gm-count'); cnt.id='gmLobCount'; box.appendChild(cnt);
-  const big=gmEl('div','gm-big'); big.id='gmLobBig'; box.appendChild(big);
-  const list=gmEl('div','gm-plist'); list.id='gmLobList'; box.appendChild(list);
-  const st=gmEl('div','gm-status'); st.id='gmLobStatus'; box.appendChild(st);
-  const row=gmEl('div','gm-row'); row.id='gmLobBtns'; box.appendChild(row);
+  const cnt=gmEl('div','gm-count'); cnt.id='gmLobCount';
+  const big=gmEl('div','gm-big'); big.id='gmLobBig';
+  const list=gmEl('div','gm-plist'); list.id='gmLobList';
+  const st=gmEl('div','gm-status'); st.id='gmLobStatus';
+  const row=gmEl('div','gm-row'); row.id='gmLobBtns';
+  (host?[code,head[0],head[1],cnt,list,big,st,row]:[head[0],head[1],code,cnt,big,list,st,row]).forEach(e=>{ if(e) box.appendChild(e); });
   L.appendChild(box); G.lobbySig='';
 }
 function gmRenderLobby(){
@@ -7651,12 +7778,12 @@ function gmRenderLobby(){
   const bg=$('gmLobBig'); if(bg&&bg.textContent!==bigTxt){ bg.textContent=bigTxt; bg.classList.remove('pulse'); void bg.offsetWidth; if(bigTxt) bg.classList.add('pulse'); }
   if(sig===G.lobbySig) return; G.lobbySig=sig;
   const list=$('gmLobList'); list.textContent='';
-  (r.type==='teams'?m.slice().sort((x,y)=>gmTeamOf(x)-gmTeamOf(y)):m).forEach(uid=>{
-    const d=G.players[uid], row=gmEl('div','gm-p'+(uid===gmMe.uid?' me':'')); { const tc=gmTag(d&&d.look); if(tc) row.style.borderLeft='6px solid '+tc.bg; }
+  (gmTeams(r)?m.slice().sort((x,y)=>gmTeamOf(x)-gmTeamOf(y)):m).forEach(uid=>{
+    const d=G.players[uid], row=gmEl('div','gm-p'+(uid===gmMe.uid?' me':'')+(G.lobSeen&&!G.lobSeen.has(uid)?' new':'')); if(G.lobSeen) G.lobSeen.add(uid); { const tc=gmTag(d&&d.look); if(tc) row.style.borderLeft='6px solid '+tc.bg; }
     const h=d?d.handle:(uid===gmMe.uid?gmMe.handle:'…'), n=d?d.name:'';
     row.appendChild(gmAvatar(uid,h,n||h,30));
     const w=gmEl('span','gm-who'); w.appendChild(gmEl('b','','@'+String(h).slice(0,16))); w.appendChild(gmEl('span','',(uid===r.hostUid?(r.private?'host':'')+(uid===gmMe.uid?(r.private?' · you':'you'):''):(uid===gmMe.uid?'you':''))||String(n||'').slice(0,20)));
-    row.appendChild(w); if(r.type==='teams'){ const tp=gmEl('span','gm-team',TEAM_NAME[gmTeamOf(uid)]); tp.style.setProperty('--tc',TEAM_COL[gmTeamOf(uid)]); row.appendChild(tp); } list.appendChild(row);
+    row.appendChild(w); if(gmTeams(r)){ const tp=gmEl('span','gm-team',TEAM_NAME[gmTeamOf(uid)]); tp.style.setProperty('--tc',TEAM_COL[gmTeamOf(uid)]); row.appendChild(tp); } list.appendChild(row);
   });
   const btns=$('gmLobBtns'); btns.textContent='';
   if(r.private&&isHost&&!r.startAt){
@@ -7681,13 +7808,15 @@ function gmStep(){
 function gmCheckEnd(){
   const r=G.room, st=Number(r.startAt), t=gmClock()-st, live=gmLive();
   let end=false;
-  if(gmFlip(r)){
+  const left=r.members||[], quit=G.startN>=2&&(gmTeams(r)?new Set(left.map(gmTeamOf)).size<2:left.length<2);
+  if(quit){ end=true; G.forfeit=true; }
+  else if(gmScored(r)){
     end=t>=GM_DUR*1000+2500||(t>=GM_DUR*1000&&live.length===(r.members||[]).length&&live.every(p=>p.done));
   }else{
     const fins=live.filter(p=>p.fin).map(p=>Number(p.finMs)||0), first=fins.length?Math.min(...fins):0;
-    end=(live.length&&live.length===(r.members||[]).length&&live.every(p=>p.fin))||(fins.length&&t-first>12000)||t>120000;
+    end=(live.length&&live.length===(r.members||[]).length&&live.every(p=>p.fin))||(fins.length&&t-first>800)||t>120000;   // first one across ends it
   }
-  if(end&&G.run){ G.stage='results'; G.rcache=null; gmShow('res'); gmRenderRes(); }
+  if(end&&G.run){ G.endN=left.length; G.stage='results'; G.rcache=null; gmShow('res'); gmRenderRes(); }
 }
 function gmLive(){   // everyone in the room this round (my own numbers come from my run so they are never a write behind)
   const r=G.room, out=[]; if(!r) return out;
@@ -7700,30 +7829,52 @@ function gmLive(){   // everyone in the room this round (my own numbers come fro
   return out;
 }
 
-/* ---------- running a match ---------- */
+/* ---------- 10. canvas: input, shared helpers, race / rhythm, timed, coin rush ---------- */
 function gmStartRun(){
   const r=G.room; let col={}; try{ const cs=getComputedStyle(document.documentElement); const g=k=>cs.getPropertyValue(k).trim(); col={fg:g('--s-fg'),bg:g('--s-bg'),line:g('--s-line'),cloud:g('--s-cloud'),muted:g('--s-muted')}; }catch(e){}
   G.col={fg:col.fg||'#111',bg:col.bg||'#f0f0ef',line:col.line||'#d2d2d0',cloud:col.cloud||'#e8e8e6',muted:col.muted||'#555'};
-  G.run=gmFlip(r)?{type:'timed',x:0,z:0,vz:0,air:false,ang:0,spinT:0,dir:1,queued:false,score:0,pops:[],done:false,wob:0,lastT:0,hint:0}
-                        :{type:'race',x:0,v:0,fin:false,finMs:0,last:0,clicks:[]};
+  G.run=gmScored(r)?{type:'timed',x:0,z:0,vz:0,air:false,ang:0,spinT:0,dir:1,queued:false,score:0,pops:[],done:false,wob:0,lastT:0,hint:0,slow:0,got:new Set()}
+                        :{type:'race',x:0,v:0,fin:false,finMs:0,last:0,alt:-1,miss:0};
   const th=document.documentElement.classList.contains('uthemed');
   G.real=th?{sky:G.col.bg,fill:G.col.cloud,line:G.col.fg,cloud:G.col.cloud,grid:'rgba(128,128,128,.10)',dash:G.col.line,pill:G.col.bg,pillLine:G.col.line,fg:G.col.fg,muted:G.col.muted}
            :{sky:'#ffffff',fill:'#eeeeee',line:'#111111',cloud:'#f2f2f2',grid:'rgba(0,0,0,.035)',dash:'rgba(0,0,0,.18)',pill:'rgba(255,255,255,.78)',pillLine:'#cccccc',fg:'#111111',muted:'#777777'};
-  G.stage='play'; G.lastPush=0; G.ghost={};
+  G.stage='play'; G.lastPush=0; G.ghost={}; G.forfeit=false; G.endN=0;
+  G.teamMap=Object.fromEntries((r.members||[]).map((u,i)=>[u,i%2])); G.startN=(r.members||[]).length;
 }
-function gmAct(){
+function gmAct(side,px,py){   // side: 0 = left, 1 = right (rhythm) · px / py: where the screen was tapped (aim)
   const run=G.run, r=G.room; if(!run||G.stage!=='play') return;
-  const t=(gmClock()-Number(r.startAt))/1000; if(t<0) return;
+  if((gmClock()-Number(r.startAt))<0) return;
+  const g=gmId(r);
   if(run.type==='race'){
-    if(run.fin) return; const now=performance.now(); if(now-run.last<65) return; run.last=now; run.v=Math.min(46,run.v+1.9); run.pulse=1;
-  }else{
-    if(run.done) return;
-    if(!run.air){ run.hint=1.2; return; }
-    if(run.spinT>0) run.queued=true; else gmStunt(run);
+    if(run.fin) return; const now=performance.now(); if(now-run.last<65) return; run.last=now;
+    if(g==='rhythm'){
+      if(side!==0&&side!==1) return;
+      if(side===run.alt){ run.v=Math.max(0,run.v-1.5); run.miss=1; return; }   // same side twice = stall
+      run.alt=side; run.v=Math.min(46,run.v+2.3);
+    }else if(g==='boost'){
+      const d=Math.abs(bsPos()-.5), now2=performance.now();
+      if(d<.12){ run.v=Math.min(46,run.v+8); run.msg={s:'perfect!',t:now2}; } else if(d<.28){ run.v=Math.min(46,run.v+3); run.msg={s:'good',t:now2}; } else{ run.v=Math.max(0,run.v-3); run.msg={s:'miss',t:now2}; }
+    }else if(g==='lights'&&!lgGreen((gmClock()-Number(r.startAt))/1000)){ run.v*=.6; }
+    else run.v=Math.min(46,run.v+(g==='lights'?2.4:1.9));
+    run.pulse=1; return;
   }
+  if(run.done) return;
+  if(g==='aim'){
+    if(px==null) return; const t=(gmClock()-Number(r.startAt))/1000;
+    for(const {k,q} of amLive(t)){ const c=amPos(q,G.vw,G.vh); if(Math.hypot(px-c.x,py-c.y)<44){ run.got.add(k); run.score++; run.pops.push({t:0,x:c.x,y:-c.y-70,s:'+1'}); break; } }
+    return;
+  }
+  if(g==='arrows'){
+    const now=performance.now(); if((side!==0&&side!==1)||now<(run.stun||0)) return;
+    if(side===arSide(run.score)) run.score++; else run.stun=now+800;
+    return;
+  }
+  if(g==='coins'){ if(!run.air){ run.air=true; run.vz=CR_JUMP; } return; }
+  if(!run.air){ run.hint=1.2; return; }
+  if(run.spinT>0) run.queued=true; else gmStunt(run);
 }
 function gmStunt(run){ run.spinT=.34; run.dir=-run.dir; }
-$('gmPlay').addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; e.preventDefault(); gmAct(); });
+$('gmPlay').addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; e.preventDefault(); const rc=$('gmCv').getBoundingClientRect(); gmAct(e.clientX<$('gmPlay').clientWidth/2?0:1,(e.clientX-rc.left)/gmS,(e.clientY-rc.top)/gmS); });
 addEventListener('keydown',e=>{
   if(!G.roomId||$('gmOv').classList.contains('hidden')) return;
   const c=e.code;
@@ -7731,8 +7882,8 @@ addEventListener('keydown',e=>{
   if(['Space','KeyD','KeyA','KeyS','KeyW','KeyR','KeyE','KeyT','ArrowRight','ArrowLeft','ArrowUp','ArrowDown','KeyM'].includes(c)){
     e.stopImmediatePropagation(); e.preventDefault();
     if(!e.repeat&&G.stage==='play'){
-      const race=G.room&&G.room.type==='race';
-      if(c==='Space'||c==='ArrowRight'||c==='KeyD'||c==='ArrowUp'||(!race&&(c==='KeyS'||c==='ArrowDown'))) gmAct();
+      if(gmId(G.room)==='rhythm'||gmId(G.room)==='arrows'){ if(c==='KeyA'||c==='ArrowLeft') gmAct(0); else if(c==='KeyD'||c==='ArrowRight') gmAct(1); }
+      else if(c==='Space'||c==='ArrowRight'||c==='KeyD'||c==='ArrowUp'||(gmScored(G.room)&&(c==='KeyS'||c==='ArrowDown'))) gmAct();
     }
   }
 },true);
@@ -7750,7 +7901,7 @@ function gmSizeCv(){
   const w=ov.clientWidth||innerWidth, h=ov.clientHeight||innerHeight;
   cv.width=Math.max(1,Math.floor(w*gmDpr)); cv.height=Math.max(1,Math.floor(h*gmDpr));
   G.portrait=h>w*1.1;
-  if(gmFlip(G.room)){   // flip modes fill the whole screen, a little zoomed in like the real game
+  if(gmScored(G.room)){   // flip modes fill the whole screen, a little zoomed in like the real game
     gmS=h/GH*(G.portrait?.85:1.1); gmOx=0; gmOy=0; G.vw=w/gmS; G.vh=h/gmS;
   }else{ gmS=Math.min(w/GW,h/GH); gmOx=(w-GW*gmS)/2; gmOy=(h-GH*gmS)/2; G.vw=GW; G.vh=GH; }
 }
@@ -7785,6 +7936,17 @@ const gmMine=()=>{ try{ return window.__bikeLook.encode(); }catch(e){ return 0; 
 function gmFont(px,w){ return (w||600)+' '+px+'px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'; }
 function gmText(ctx,t,x,y,px,col,al,w){ ctx.font=gmFont(px,w); ctx.fillStyle=col; ctx.textAlign=al||'left'; ctx.textBaseline='middle'; ctx.fillText(t,x,y); }
 
+function gmPill(ctx,txt,cx,cy,px,o){
+  o=o||{}; ctx.font=gmFont(px,700); const w=ctx.measureText(txt).width+px*1.5, h=px*1.9, R=G.real;
+  ctx.save(); ctx.fillStyle=o.bg||R.pill; ctx.strokeStyle=o.line||R.pillLine; ctx.lineWidth=o.lw||1.2; ctx.beginPath(); ctx.roundRect(cx-w/2,cy-h/2,w,h,h/2); ctx.fill(); ctx.stroke(); ctx.restore();
+  gmText(ctx,txt,cx,cy+1,px,o.fg||R.fg,'center',700); return w;
+}
+function gmTeamTotals(list){   // score games: combined score · race games: places turn into points (1st = most)
+  const T=[0,0], race=gmKind(G.room)==='race'; list.forEach(p=>{ T[p.team]+=race?list.length-p.rank+1:p.score; }); return T;
+}
+function gmTeamTag(ctx,bx,by){ const tc=TEAM_COL[gmTeamOf(gmMe.uid)]; gmPill(ctx,'@'+String(gmMe.handle||'you').slice(0,12),bx,Math.max(150,by-168),12,{bg:tc,line:tc,fg:'#fff'}); }
+function gmPops(ctx,R,run,camX,GY){ run.pops.forEach(p=>{ ctx.save(); ctx.globalAlpha=Math.max(0,1-p.t/.9); gmText(ctx,p.s,p.x-camX,GY-p.y-110-p.t*50,p.bad?15:24,p.bad?R.muted:R.fg,'center',800); ctx.restore(); }); }
+
 function gmFrame(ts){
   G.raf=0; if(G.view!=='play'||!G.room||!G.run) return;
   const dt=Math.min(.05,Math.max(0,(ts-(gmLastTs||ts))/1000)); gmLastTs=ts;
@@ -7792,7 +7954,7 @@ function gmFrame(ts){
   ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle=(G.real&&G.real.sky)||G.col.bg; ctx.fillRect(0,0,cv.width,cv.height);
   ctx.setTransform(gmDpr*gmS,0,0,gmDpr*gmS,gmDpr*gmOx,gmDpr*gmOy);
   ctx.save(); ctx.beginPath(); ctx.rect(0,0,G.vw,G.vh); ctx.clip();
-  if(G.room.type==='race') gmRace(ctx,dt); else gmTimed(ctx,dt);
+  ({race:gmRace,rhythm:gmRace,boost:gmRace,timed:gmTimed,coins:gmCoins,aim:gmAim,lights:gmRace,arrows:gmArrows})[gmId(G.room)](ctx,dt);
   ctx.restore();
   gmPush();
   G.raf=requestAnimationFrame(gmFrame);
@@ -7812,9 +7974,7 @@ function gmCountdown(ctx,t){   // big 3 · 2 · 1 · GO
   const a=t<0?1:Math.max(0,1-t/1.1); ctx.save(); ctx.globalAlpha=a; gmText(ctx,s,G.vw/2,G.vh/2-20,t<0?120:96,(G.real&&G.real.fg)||G.col.fg,'center',800); ctx.restore();
 }
 
-/* ----- race ----- */
-
-/* ----- shared scenery (classic black-and-white look, just with depth) ----- */
+/* ----- race scenery (classic black-and-white look, just with depth) ----- */
 function gmScenery(ctx,R,cam,v,tt,laneY){
   const g=ctx.createLinearGradient(0,0,0,laneY); g.addColorStop(0,R.sky); g.addColorStop(1,R.cloud); ctx.fillStyle=g; ctx.fillRect(0,0,GW,laneY+2);
   ctx.fillStyle=R.sky; ctx.strokeStyle=R.dash; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(800,100,34,0,7); ctx.fill(); ctx.stroke();
@@ -7835,6 +7995,7 @@ function gmFinish(ctx,R,x,laneY){
   for(let i=0;i<10;i++) for(let j=0;j<2;j++){ ctx.fillStyle=(i+j)%2?R.fg:R.sky; ctx.fillRect(x+4+i*9.6,top+j*12,9.6,12); }
   ctx.strokeStyle=R.fg; ctx.lineWidth=1.4; ctx.strokeRect(x+4,top,96,24); gmText(ctx,'FINISH',x+48,top+40,13,R.fg,'center',800);
 }
+const bsPos=()=>{ const x=(performance.now()/1000*1.3)%2; return x<1?x:2-x; };   // boost: the marker sweeps left and right
 function gmRace(ctx,dt){
   const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000;
   if(t>=0&&!run.fin){
@@ -7842,7 +8003,7 @@ function gmRace(ctx,dt){
     if(run.x>=GM_LEN){ run.x=GM_LEN; run.fin=true; run.finMs=Math.max(1,Math.round(t*1000)); gmPush(true); }
   } else if(run.fin){ run.v*=Math.exp(-1.2*dt); }
   run.pulse=Math.max(0,(run.pulse||0)-dt*6);
-  const all=gmLive(), others=all.filter(p=>p.uid!==gmMe.uid);
+  const all=gmLive(), others=all.filter(p=>p.uid!==gmMe.uid), tagOf=p=>gmTeams(r)?{bg:TEAM_COL[gmTeamOf(p.uid)],fg:'#fff'}:gmTag(p.look);
   const me={uid:gmMe.uid,handle:gmMe.handle,name:gmMe.name,look:gmMine(),x:run.x,fin:run.fin,finMs:run.finMs};
   const lanes=[me].concat(others).slice(0,GM_MAX);
   // a real scrolling race: the camera follows you, everyone rides on one long road
@@ -7850,6 +8011,7 @@ function gmRace(ctx,dt){
   gmScenery(ctx,R,run.x*PX,run.v,tt,laneY);
   ctx.fillStyle=R.fill; ctx.fillRect(0,laneY+2,GW,GH-laneY-2); ctx.strokeStyle=R.line; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(0,laneY+2); ctx.lineTo(GW,laneY+2); ctx.stroke();
   gmPill(ctx,'first to '+GM_LEN+' m',GW/2-70,30,15); gmPill(ctx,Math.round(run.v*2.237)+' mph',GW/2+80,30,15);
+  if(gmTeams(r)){ const T=gmTeamTotals(gmRank()); [0,1].forEach(i=>gmPill(ctx,TEAM_NAME[i]+' '+T[i],GW/2+(i?1:-1)*70,100,13,{line:TEAM_COL[i],fg:TEAM_COL[i]})); }
   const pos=lanes.map(p=>{
     const isMe=p.uid===gmMe.uid; let dx;
     if(isMe) dx=run.x;
@@ -7864,7 +8026,7 @@ function gmRace(ctx,dt){
   gmFinish(ctx,R,sxm(GM_LEN),laneY);
   // minimap: everyone's progress
   { const x0=150, x1=810, my=66; ctx.strokeStyle=R.pillLine; ctx.lineWidth=3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x0,my); ctx.lineTo(x1,my); ctx.stroke(); ctx.lineCap='butt'; ctx.fillStyle=R.fg; ctx.fillRect(x1-1,my-8,3,16);
-    pos.slice().sort((a,b)=>a.isMe-b.isMe).forEach(q=>{ const x=x0+(Math.min(GM_LEN,q.dx)/GM_LEN)*(x1-x0); ctx.beginPath(); ctx.arc(x,my,q.isMe?6:4.5,0,7); const tc=gmTag(q.isMe?me.look:q.p.look); ctx.fillStyle=tc?tc.bg:(q.isMe?R.fg:R.pill); ctx.fill(); ctx.strokeStyle=R.fg; ctx.lineWidth=q.isMe?2.2:1.4; ctx.stroke(); }); }
+    pos.slice().sort((a,b)=>a.isMe-b.isMe).forEach(q=>{ const x=x0+(Math.min(GM_LEN,q.dx)/GM_LEN)*(x1-x0); ctx.beginPath(); ctx.arc(x,my,q.isMe?6:4.5,0,7); const tc=tagOf(q.p); ctx.fillStyle=tc?tc.bg:(q.isMe?R.fg:R.pill); ctx.fill(); ctx.strokeStyle=R.fg; ctx.lineWidth=q.isMe?2.2:1.4; ctx.stroke(); }); }
   // bikes: others back to front (furthest back first), me always on top
   const order=pos.slice().sort((u,v)=>(u.isMe-v.isMe)||(u.dx-v.dx));
   for(const q of order){
@@ -7886,21 +8048,30 @@ function gmRace(ctx,dt){
   for(const q of placed){ if(q.lvl>0){ ctx.strokeStyle=G.col.line; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(q.px,q.y+9); ctx.lineTo(q.px,laneY-86); ctx.stroke(); } }   // leader lines first, so they sit behind the tags
   for(const q of placed.slice().reverse()){   // tags: me is drawn last, on top
     const y=q.y;
-    const tc=gmTag(q.isMe?me.look:q.p.look);
+    const tc=tagOf(q.p);
     ctx.fillStyle=tc?tc.bg:(q.isMe?G.col.fg:G.col.bg); ctx.globalAlpha=q.isMe?1:.94; ctx.beginPath(); ctx.roundRect(q.px-q.w/2,y-9,q.w,18,9); ctx.fill(); ctx.globalAlpha=1;
     if(!q.isMe||tc){ ctx.strokeStyle=tc?G.col.fg:G.col.line; ctx.lineWidth=tc?(q.isMe?2.2:1.4):1; ctx.beginPath(); ctx.roundRect(q.px-q.w/2,y-9,q.w,18,9); ctx.stroke(); }
     gmText(ctx,q.txt,q.px,y,13,tc?tc.fg:(q.isMe?G.col.bg:G.col.fg),'center',q.isMe?800:600);
   }
   // standings under the lane (two columns)
   const st=pos.slice().sort((u,v)=>(v.p.fin-u.p.fin)||(u.p.fin?u.p.finMs-v.p.finMs:v.dx-u.dx));
-  st.forEach((q,i)=>{ const col=i<5?0:1, row=i%5, x=40+col*440, y=laneY+52+row*20; { const tc=gmTag(q.isMe?me.look:q.p.look); if(tc){ ctx.beginPath(); ctx.arc(x-10,y,5,0,7); ctx.fillStyle=tc.bg; ctx.fill(); ctx.strokeStyle=G.col.fg; ctx.lineWidth=1.2; ctx.stroke(); } }
+  st.forEach((q,i)=>{ const col=i<5?0:1, row=i%5, x=40+col*440, y=laneY+52+row*20; { const tc=tagOf(q.p); if(tc){ ctx.beginPath(); ctx.arc(x-10,y,5,0,7); ctx.fillStyle=tc.bg; ctx.fill(); ctx.strokeStyle=G.col.fg; ctx.lineWidth=1.2; ctx.stroke(); } }
     gmText(ctx,(i+1)+'. @'+String(q.p.handle||'').slice(0,14),x,y,12,G.col.fg,'left',q.isMe?800:500);
     gmText(ctx,q.p.fin?((q.p.finMs/1000).toFixed(2)+'s'):(Math.floor(q.dx)+' m'),x+380,y,12,G.col.muted,'right',500); });
   { ctx.font=gmFont(11,700); let ia=0, ib=0;
-    pos.filter(q=>!q.isMe&&(q.px<=-30||q.px>=GW+30)).sort((a,b)=>b.dx-a.dx).forEach(q=>{ const ahead=q.px>0, d=Math.round(Math.abs(q.dx-run.x)), h=String(q.p.handle||'').slice(0,12), txt=ahead?'@'+h+' +'+d+' m ▶':'◀ @'+h+' −'+d+' m', w=ctx.measureText(txt).width+18, cx=ahead?GW-8-w/2:8+w/2, cy=laneY-130-(ahead?ia++:ib++)*26, tc=gmTag(q.p.look); gmPill(ctx,txt,cx,cy,11,tc?{bg:tc.bg,fg:tc.fg,line:R.fg}:null); }); }
+    pos.filter(q=>!q.isMe&&(q.px<=-30||q.px>=GW+30)).sort((a,b)=>b.dx-a.dx).forEach(q=>{ const ahead=q.px>0, d=Math.round(Math.abs(q.dx-run.x)), h=String(q.p.handle||'').slice(0,12), txt=ahead?'@'+h+' +'+d+' m ▶':'◀ @'+h+' −'+d+' m', w=ctx.measureText(txt).width+18, cx=ahead?GW-8-w/2:8+w/2, cy=laneY-130-(ahead?ia++:ib++)*26, tc=tagOf(q.p); gmPill(ctx,txt,cx,cy,11,tc?{bg:tc.bg,fg:tc.fg,line:R.fg}:null); }); }
   { const i=st.findIndex(q=>q.isMe)+1, n=st.length, sfx=['th','st','nd','rd'][(i%100>10&&i%100<14)?0:(i%10<4?i%10:0)]; gmPill(ctx,i+sfx+' / '+n,86,30,15); }
   gmCountdown(ctx,t);
-  if(t>=0&&t<2.5&&!run.fin&&run.x<2) gmText(ctx,'click / tap / space to pedal',GW/2,GH-24,14,G.col.muted,'center',600);
+  if(gmId(r)==='rhythm'&&!run.fin){ run.miss=Math.max(0,run.miss-dt*3); ['A ◀','▶ D'].forEach((k,i)=>gmPill(ctx,k,GW/2+(i?1:-1)*90,GH-62,15,(run.alt<0||i!==run.alt)?{bg:R.fg,fg:R.sky,line:R.fg}:{lw:run.miss>0?3:1.2})); }
+  if(gmId(r)==='lights'&&t>=0&&!run.fin){ const go=lgGreen(t); gmPill(ctx,go?'go':'stop',GW/2,GH-62,18,go?{bg:R.fg,fg:R.sky,line:R.fg}:{lw:3}); }
+  if(gmId(r)==='boost'&&!run.fin){
+    const bw=340, bx=GW/2-bw/2, by=GH-70, bp=bsPos();
+    ctx.fillStyle=R.cloud; ctx.strokeStyle=R.pillLine; ctx.lineWidth=1.4; ctx.beginPath(); ctx.roundRect(bx,by,bw,16,8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=R.dash; ctx.fillRect(bx+bw*.22,by+2,bw*.56,12); ctx.fillStyle=R.fg; ctx.fillRect(bx+bw*.38,by+2,bw*.24,12);
+    ctx.fillStyle=R.sky; ctx.strokeStyle=R.fg; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(bx+bw*bp,by+8,9,0,7); ctx.fill(); ctx.stroke();
+    if(run.msg&&performance.now()-run.msg.t<600) gmText(ctx,run.msg.s,GW/2,by-16,16,R.fg,'center',800);
+  }
+  if(t>=0&&t<2.5&&!run.fin&&run.x<2) gmText(ctx,({rhythm:'alternate A / D · or tap left and right',boost:'tap when the marker is in the dark zone',lights:'pedal on go · wait on stop'})[gmId(r)]||'click / tap / space to pedal',GW/2,GH-24,14,G.col.muted,'center',600);
   if(G.portrait) gmText(ctx,'turn your phone sideways for a bigger view',GW/2,GH-52,13,G.col.muted,'center',600);
   if(run.fin){
     const order=all.filter(p=>p.fin).sort((a,b)=>a.finMs-b.finMs), place=Math.max(1,order.findIndex(p=>p.uid===gmMe.uid)+1);
@@ -7909,19 +8080,46 @@ function gmRace(ctx,dt){
 }
 
 /* ----- timed ----- */
+/* ----- flip games: backdrop, ghost riders and the score hud are shared by timed and coin rush ----- */
 const TM_SPD=330, TM_G=1500, TM_GY=410, TM_RW=110, TM_GAP=820, TM_T=.34;
 const tmHash=(s,k)=>{ let h=(s^(k*2654435761))>>>0; h=Math.imul(h^(h>>>15),2246822519)>>>0; h=Math.imul(h^(h>>>13),3266489917)>>>0; return (h^(h>>>16))>>>0; };
 function tmRamp(k){ const s=G.room.seed|0, a=tmHash(s,k), b=tmHash(s,k+7777), c=tmHash(s,k+31337);
   return {x:700+k*TM_GAP+(a%120),w:TM_RW,h:44+(b%36),vy:690+(c%230)}; }
 function tmGround(x){ const k=Math.floor((x-700)/TM_GAP); for(let j=k-1;j<=k+1;j++){ if(j<0) continue; const q=tmRamp(j); if(x>=q.x&&x<=q.x+q.w) return q.h*(x-q.x)/q.w; } return 0; }
-function gmPill(ctx,txt,cx,cy,px,o){
-  o=o||{}; ctx.font=gmFont(px,700); const w=ctx.measureText(txt).width+px*1.5, h=px*1.9, R=G.real;
-  ctx.save(); ctx.fillStyle=o.bg||R.pill; ctx.strokeStyle=o.line||R.pillLine; ctx.lineWidth=o.lw||1.2; ctx.beginPath(); ctx.roundRect(cx-w/2,cy-h/2,w,h,h/2); ctx.fill(); ctx.stroke(); ctx.restore();
-  gmText(ctx,txt,cx,cy+1,px,o.fg||R.fg,'center',700); return w;
+function gmBackdrop(ctx,R,W,H,camX,GY,off,ground){
+  // grid + clouds + far hills (same look as the real game)
+  ctx.strokeStyle=R.grid; ctx.lineWidth=1; for(let x=-((camX*.4)%60);x<W;x+=60){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  ctx.fillStyle=R.cloud; for(let i=0;i<5;i++){ const cx=((i*300-camX*.3)%1500+1500)%1500-200, cy=46+((i*47)%70)+off*.3; ctx.beginPath(); ctx.ellipse(cx,cy,56,22,0,0,7); ctx.ellipse(cx+34,cy-8,31,20,0,0,7); ctx.ellipse(cx-34,cy-6,28,18,0,0,7); ctx.fill(); }
+  ctx.fillStyle=R.fill; ctx.globalAlpha=.55; ctx.beginPath(); ctx.moveTo(0,H+10);
+  for(let x=0;x<=W+20;x+=20) ctx.lineTo(x,GY-60-Math.sin((x+camX*.3)*.006)*34-Math.sin((x+camX*.3)*.017)*14); ctx.lineTo(W+20,H+10); ctx.fill(); ctx.globalAlpha=1;
+  // terrain: flat road with ramps, black outline + dashed line below, like the real game
+  const path=dy=>{ ctx.beginPath(); for(let sx=-16;sx<=W+16;sx+=6){ const y=GY-ground(camX+sx)+dy; if(sx===-16) ctx.moveTo(sx,y); else ctx.lineTo(sx,y); } };
+  path(0); ctx.lineTo(W+16,H+300); ctx.lineTo(-16,H+300); ctx.closePath(); ctx.fillStyle=R.fill; ctx.fill();
+  path(0); ctx.strokeStyle=R.line; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.stroke();
+  ctx.setLineDash([6,10]); path(10); ctx.strokeStyle=R.dash; ctx.lineWidth=1.2; ctx.stroke(); ctx.setLineDash([]);
 }
-function gmTeamTotals(list){ const T=[0,0]; list.forEach(p=>{ T[p.team]+=p.score; }); return T; }
+function gmGhosts(ctx,R,W,bx,GY,run,ground){
+  // other riders: ghost bikes that hop and flip when they score
+  { G.ghost=G.ghost||{}; const gt=performance.now()/1000;
+    gmLive().filter(p=>p.uid!==gmMe.uid).slice(0,6).forEach((p,i)=>{ const o=G.ghost[p.uid]||(G.ghost[p.uid]={s:p.score,j:-9}); if(p.score>o.s){ o.j=gt; o.s=p.score; }
+      const f=(gt-o.j)/.9, on=f>=0&&f<1, off=70+i*58, gy=GY-ground(run.x-off); const gz=gy-(on?Math.sin(f*Math.PI)*120:0), tc=gmTag(p.look); gmBike(ctx,p.look,bx-off,gz+2,92,92,on?-f*Math.PI*2:0,.5); gmPill(ctx,'@'+String(p.handle||'').slice(0,10),bx-off,gz-96,10,tc?{bg:tc.bg,fg:tc.fg,line:W>0?R.fg:null}:null); }); }
+}
+function gmScoreHud(ctx,r,run,t,W,H,R,teams){
+  // hud: pills like the real game's top tags
+  const left=Math.max(0,Math.ceil(GM_DUR-Math.max(0,t)));
+  gmPill(ctx,t<0?'starts soon':(run.done?'time!':left+'s'),W/2,30,17);
+  const all=gmLive();
+  if(teams){
+    const T=gmTeamTotals(all), me=gmTeamOf(gmMe.uid);
+    [0,1].forEach(i=>gmPill(ctx,TEAM_NAME[i]+' '+T[i],W/2+(i?1:-1)*Math.min(64,W*.2),68,14,{line:TEAM_COL[i],fg:TEAM_COL[i],lw:i===me?3:1.4}));
+    gmPill(ctx,'your '+gmUnit(r,2)+': '+run.score,W/2,104,12);
+  }else{
+    gmPill(ctx,run.score+' '+gmUnit(r,run.score),W/2,68,14);
+    if(W>=620) all.slice().sort((a,b)=>b.score-a.score).slice(0,GM_MAX).forEach((p,i)=>{ const m=p.uid===gmMe.uid; gmText(ctx,(i+1)+'. @'+String(p.handle||'').slice(0,10),W-160,26+i*19,12,R.fg,'left',m?800:500); gmText(ctx,String(p.score),W-24,26+i*19,12,R.fg,'right',m?800:500); });
+  }
+}
 function gmTimed(ctx,dt){
-  const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000, W=G.vw, H=G.vh, R=G.real, teams=r.type==='teams';
+  const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000, W=G.vw, H=G.vh, R=G.real, teams=gmTeams(r);
   if(!run.done&&t>=GM_DUR){ run.done=true; run.air=false; gmPush(true); }
   if(t>=0&&!run.done){
     const px=run.x; run.x+=TM_SPD*dt;
@@ -7941,66 +8139,128 @@ function gmTimed(ctx,dt){
   }
   run.hint=Math.max(0,run.hint-dt); run.pops.forEach(p=>p.t+=dt); run.pops=run.pops.filter(p=>p.t<.9);
   const bx=Math.min(250,W*.3), camX=run.x-bx, off=Math.min(150,Math.max(0,run.z-140)*.6), GY=H*.76+off;
-  // grid + clouds + far hills (same look as the real game)
-  ctx.strokeStyle=R.grid; ctx.lineWidth=1; for(let x=-((camX*.4)%60);x<W;x+=60){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-  ctx.fillStyle=R.cloud; for(let i=0;i<5;i++){ const cx=((i*300-camX*.3)%1500+1500)%1500-200, cy=46+((i*47)%70)+off*.3; ctx.beginPath(); ctx.ellipse(cx,cy,56,22,0,0,7); ctx.ellipse(cx+34,cy-8,31,20,0,0,7); ctx.ellipse(cx-34,cy-6,28,18,0,0,7); ctx.fill(); }
-  ctx.fillStyle=R.fill; ctx.globalAlpha=.55; ctx.beginPath(); ctx.moveTo(0,H+10);
-  for(let x=0;x<=W+20;x+=20) ctx.lineTo(x,GY-60-Math.sin((x+camX*.3)*.006)*34-Math.sin((x+camX*.3)*.017)*14); ctx.lineTo(W+20,H+10); ctx.fill(); ctx.globalAlpha=1;
-  // terrain: flat road with ramps, black outline + dashed line below, like the real game
-  const path=dy=>{ ctx.beginPath(); for(let sx=-16;sx<=W+16;sx+=6){ const y=GY-tmGround(camX+sx)+dy; if(sx===-16) ctx.moveTo(sx,y); else ctx.lineTo(sx,y); } };
-  path(0); ctx.lineTo(W+16,H+300); ctx.lineTo(-16,H+300); ctx.closePath(); ctx.fillStyle=R.fill; ctx.fill();
-  path(0); ctx.strokeStyle=R.line; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.stroke();
-  ctx.setLineDash([6,10]); path(10); ctx.strokeStyle=R.dash; ctx.lineWidth=1.2; ctx.stroke(); ctx.setLineDash([]);
-  // other riders: ghost bikes that hop and flip when they score
-  { G.ghost=G.ghost||{}; const gt=performance.now()/1000;
-    gmLive().filter(p=>p.uid!==gmMe.uid).slice(0,6).forEach((p,i)=>{ const o=G.ghost[p.uid]||(G.ghost[p.uid]={s:p.score,j:-9}); if(p.score>o.s){ o.j=gt; o.s=p.score; }
-      const f=(gt-o.j)/.9, on=f>=0&&f<1, off=70+i*58, gy=GY-tmGround(run.x-off); const gz=gy-(on?Math.sin(f*Math.PI)*120:0), tc=gmTag(p.look); gmBike(ctx,p.look,bx-off,gz+2,92,92,on?-f*Math.PI*2:0,.5); gmPill(ctx,'@'+String(p.handle||'').slice(0,10),bx-off,gz-96,10,tc?{bg:tc.bg,fg:tc.fg,line:W>0?R.fg:null}:null); }); }
+  gmBackdrop(ctx,R,W,H,camX,GY,off,tmGround);
+  gmGhosts(ctx,R,W,bx,GY,run,tmGround);
   // my bike (the one equipped in your inventory)
   const by=GY-run.z; let ang=run.ang;
   if(run.spinT>0) ang+=run.dir*(1-run.spinT/TM_T)*Math.PI*2;
   if(run.wob>0) ang+=Math.sin(run.wob*40)*.12*run.wob*2;
   gmBike(ctx,gmMine(),bx,by+2,130,130,ang,1);
   if(!run.air&&t>=0&&!run.done) gmDust(ctx,R,bx,by,28,performance.now()/1000);
-  if(teams){ const tc=TEAM_COL[gmTeamOf(gmMe.uid)], hy=Math.max(150,by-168); gmPill(ctx,'@'+String(gmMe.handle||'you').slice(0,12),bx,hy,12,{bg:tc,line:tc,fg:'#fff'}); }
-  run.pops.forEach(p=>{ ctx.save(); ctx.globalAlpha=Math.max(0,1-p.t/.9); gmText(ctx,p.s,p.x-camX,GY-p.y-110-p.t*50,p.bad?15:24,p.bad?R.muted:R.fg,'center',800); ctx.restore(); });
-  // hud: pills like the real game's top tags
-  const left=Math.max(0,Math.ceil(GM_DUR-Math.max(0,t)));
-  gmPill(ctx,t<0?'starts soon':(run.done?'time!':left+'s'),W/2,30,17);
-  const all=gmLive();
-  if(teams){
-    const T=gmTeamTotals(all), me=gmTeamOf(gmMe.uid);
-    [0,1].forEach(i=>gmPill(ctx,TEAM_NAME[i]+' '+T[i],W/2+(i?1:-1)*Math.min(64,W*.2),68,14,{line:TEAM_COL[i],fg:TEAM_COL[i],lw:i===me?3:1.4}));
-    gmPill(ctx,'your flips: '+run.score,W/2,104,12);
-  }else{
-    gmPill(ctx,run.score+' stunt'+(run.score===1?'':'s'),W/2,68,14);
-    if(W>=620) all.slice().sort((a,b)=>b.score-a.score).slice(0,GM_MAX).forEach((p,i)=>{ const m=p.uid===gmMe.uid; gmText(ctx,(i+1)+'. @'+String(p.handle||'').slice(0,10),W-160,26+i*19,12,R.fg,'left',m?800:500); gmText(ctx,String(p.score),W-24,26+i*19,12,R.fg,'right',m?800:500); });
-  }
+  if(teams) gmTeamTag(ctx,bx,by);
+  gmPops(ctx,R,run,camX,GY);
+  gmScoreHud(ctx,r,run,t,W,H,R,teams);
   gmCountdown(ctx,t);
   if(run.hint>0) gmText(ctx,'wait for a ramp, then tap in the air',W/2,H-34,14,R.muted,'center',600);
   else if(t>=0&&t<4&&run.score===0) gmText(ctx,'ramp → tap in the air to flip',W/2,H-34,14,R.muted,'center',600);
 }
 
-/* ---------- results ---------- */
+/* ----- coin rush: tap to jump, grab the coins, dodge the rocks (everyone gets the same course from the room seed) ----- */
+const CR_JUMP=700, CR_G=1500, CR_GAP=860, CR_N=6;
+function crGroup(g){ const s=G.room.seed|0, a=tmHash(s,g+501), b=tmHash(s,g+902); return {x:700+g*CR_GAP+(a%80),h:50+(b%110),rock:470+(a>>>8)%120}; }
+const crCoinY=(q,i)=>30+Math.sin(i/(CR_N-1)*Math.PI)*q.h;
+function gmCoins(ctx,dt){
+  const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000, W=G.vw, H=G.vh, R=G.real, teams=gmTeams(r), tt=performance.now()/1000;
+  if(!run.done&&t>=GM_DUR){ run.done=true; run.air=false; run.z=0; gmPush(true); }
+  if(t>=0&&!run.done){
+    run.x+=TM_SPD*(run.slow>0?.4:1)*dt; run.slow=Math.max(0,run.slow-dt); run.wob=Math.max(0,run.wob-dt);
+    if(run.air){ run.z+=run.vz*dt; run.vz-=CR_G*dt; if(run.z<=0&&run.vz<0){ run.z=0; run.air=false; } }
+    const k0=Math.max(0,Math.floor((run.x-700)/CR_GAP)-1);
+    for(let g=k0;g<=k0+2;g++){
+      const q=crGroup(g);
+      for(let i=0;i<CR_N;i++){ const id=g*CR_N+i, cx=q.x+i*70, cz=crCoinY(q,i);
+        if(!run.got.has(id)&&Math.abs(run.x-cx)<38&&Math.abs(run.z+36-cz)<46){ run.got.add(id); run.score++; run.pops.push({t:0,x:cx,y:cz-80,s:'+1'}); } }
+      if(!run.got.has('r'+g)&&Math.abs(run.x-(q.x+q.rock))<30&&run.z<30){ run.got.add('r'+g); run.slow=.8; run.wob=.5; run.pops.push({t:0,x:run.x,y:30,s:'rock!',bad:1}); }
+    }
+  }
+  run.hint=Math.max(0,run.hint-dt); run.pops.forEach(p=>p.t+=dt); run.pops=run.pops.filter(p=>p.t<.9);
+  const bx=Math.min(250,W*.3), camX=run.x-bx, GY=H*.76, flat=()=>0;
+  gmBackdrop(ctx,R,W,H,camX,GY,0,flat);
+  for(let g=Math.max(0,Math.floor((camX-1300)/CR_GAP));g<=Math.floor((camX+W-700)/CR_GAP)+1;g++){
+    const q=crGroup(g);
+    for(let i=0;i<CR_N;i++){ if(run.got.has(g*CR_N+i)) continue; const x=q.x+i*70-camX, y=GY-crCoinY(q,i)+Math.sin(tt*4+i+g)*3; if(x<-20||x>W+20) continue;
+      ctx.beginPath(); ctx.arc(x,y,13,0,7); ctx.fillStyle=R.pill; ctx.fill(); ctx.strokeStyle=R.fg; ctx.lineWidth=2.2; ctx.stroke(); gmText(ctx,'¢',x,y+1,14,R.fg,'center',800); }
+    const rx=q.x+q.rock-camX; if(rx>-40&&rx<W+40){ ctx.beginPath(); ctx.moveTo(rx-24,GY+2); ctx.lineTo(rx-10,GY-26); ctx.lineTo(rx+8,GY-34); ctx.lineTo(rx+24,GY+2); ctx.closePath(); ctx.fillStyle=R.fill; ctx.fill(); ctx.strokeStyle=R.line; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.stroke(); }
+  }
+  gmGhosts(ctx,R,W,bx,GY,run,flat);
+  const by=GY-run.z, ang=-Math.max(-.45,Math.min(.45,run.vz/2400))+Math.sin(run.wob*40)*.12*run.wob*2;
+  gmBike(ctx,gmMine(),bx,by+2,130,130,run.air?ang:0,1);
+  if(!run.air&&t>=0&&!run.done) gmDust(ctx,R,bx,by,28,tt);
+  if(teams) gmTeamTag(ctx,bx,by);
+  gmPops(ctx,R,run,camX,GY);
+  gmScoreHud(ctx,r,run,t,W,H,R,teams);
+  gmCountdown(ctx,t);
+  if(t>=0&&t<4&&run.score===0) gmText(ctx,'tap to jump · grab coins · dodge rocks',W/2,H-34,14,R.muted,'center',600);
+}
+
+/* ----- aim: targets pop up (same ones for everybody, from the room seed), tap them before they vanish ----- */
+const AM_EVERY=.75, AM_LIFE=1.35, AM_FIRST=1.5;
+function amTarget(k){ const s=G.room.seed|0, a=tmHash(s,k+1301), b=tmHash(s,k+2707); return {t:AM_FIRST+k*AM_EVERY,u:(a%1000)/1000,v:(b%1000)/1000}; }
+const amPos=(q,W,H)=>({x:70+q.u*(W-140),y:150+q.v*(H-250)});
+function amLive(t){   // targets on screen right now that nobody (me) has hit yet
+  const out=[], got=G.run.got;
+  for(let k=Math.max(0,Math.floor((t-AM_FIRST-AM_LIFE)/AM_EVERY));k<=Math.floor((t-AM_FIRST)/AM_EVERY);k++){ const q=amTarget(k), age=t-q.t; if(age>=0&&age<AM_LIFE&&!got.has(k)) out.push({k,q}); }
+  return out;
+}
+function gmAim(ctx,dt){
+  const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000, W=G.vw, H=G.vh, R=G.real, teams=gmTeams(r);
+  if(!run.done&&t>=GM_DUR){ run.done=true; gmPush(true); }
+  run.hint=Math.max(0,run.hint-dt); run.pops.forEach(p=>p.t+=dt); run.pops=run.pops.filter(p=>p.t<.9);
+  gmBackdrop(ctx,R,W,H,Math.max(0,t)*40,H*.92,0,()=>0);
+  gmBike(ctx,gmMine(),110,H*.92+2,120,120,0,1);
+  if(t>=0&&!run.done) amLive(t).forEach(({q})=>{
+    const c=amPos(q,W,H), f=(t-q.t)/AM_LIFE;
+    ctx.beginPath(); ctx.arc(c.x,c.y,32,0,7); ctx.fillStyle=R.pill; ctx.fill(); ctx.strokeStyle=R.fg; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(c.x,c.y,9,0,7); ctx.fillStyle=R.fg; ctx.fill();
+    ctx.beginPath(); ctx.arc(c.x,c.y,40,-Math.PI/2,-Math.PI/2+(1-f)*Math.PI*2); ctx.strokeStyle=R.muted; ctx.lineWidth=4; ctx.lineCap='round'; ctx.stroke(); ctx.lineCap='butt';
+  });
+  gmPops(ctx,R,run,0,0);
+  gmScoreHud(ctx,r,run,t,W,H,R,teams);
+  gmCountdown(ctx,t);
+  if(t>=0&&t<4&&run.score===0) gmText(ctx,'tap the targets before they vanish',W/2,H-34,14,R.muted,'center',600);
+}
+
+/* ----- lights: go / stop, same timing for everybody (room seed) ----- */
+function lgGreen(t){ const k=Math.floor(t/3); return t-k*3<1.6+(tmHash(G.room.seed|0,k+4001)%80)/100; }
+
+/* ----- arrows: tap the side the arrow points to ----- */
+const arSide=k=>(tmHash(G.room.seed|0,k+5003)>>>3)&1;
+function gmArrows(ctx,dt){
+  const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000, W=G.vw, H=G.vh, R=G.real, teams=gmTeams(r);
+  if(!run.done&&t>=GM_DUR){ run.done=true; gmPush(true); }
+  gmBackdrop(ctx,R,W,H,Math.max(0,t)*40,H*.92,0,()=>0);
+  gmBike(ctx,gmMine(),110,H*.92+2,120,120,0,1);
+  if(t>=0&&!run.done){
+    const stun=performance.now()<(run.stun||0);
+    gmText(ctx,stun?'✕':(arSide(run.score)?'▶':'◀'),W/2,H/2,110,stun?R.muted:R.fg,'center',800);
+  }
+  gmScoreHud(ctx,r,run,t,W,H,R,teams);
+  gmCountdown(ctx,t);
+  if(t>=0&&t<4&&run.score===0) gmText(ctx,'tap the side the arrow points to',W/2,H-34,14,R.muted,'center',600);
+}
+
+/* ---------- 11. results ---------- */
 function gmRank(){
   const r=G.room, live=gmLive();
-  if(gmFlip(r)){ const a=live.slice().sort((x,y)=>y.score-x.score); let rk=0,prev=null; a.forEach((p,i)=>{ if(p.score!==prev){ rk=i+1; prev=p.score; } p.rank=rk; }); return a; }
+  if(gmScored(r)){ const a=live.slice().sort((x,y)=>y.score-x.score); let rk=0,prev=null; a.forEach((p,i)=>{ if(p.score!==prev){ rk=i+1; prev=p.score; } p.rank=rk; }); return a; }
   const fin=live.filter(p=>p.fin).sort((a,b)=>a.finMs-b.finMs), rest=live.filter(p=>!p.fin).sort((a,b)=>b.x-a.x);
   const a=fin.concat(rest); a.forEach((p,i)=>p.rank=i+1); return a;
 }
 function gmRenderRes(){
   const r=G.room, box=$('gmRes'); if(!r) return;
-  const a=gmRank(), teams=r.type==='teams', flip=gmFlip(r), sig=a.map(p=>p.uid+p.rank+(p.fin?1:0)+p.score).join('|')+'|'+(r.private&&r.hostUid===gmMe.uid)+'|'+G.busy+'|'+(G.bot?1:0);
+  if(G.rcache&&(r.members||[]).length<G.endN) return;   // someone left after the finish: keep the result
+  const a=gmRank(), teams=gmTeams(r), flip=gmScored(r), sig=a.map(p=>p.uid+p.rank+(p.fin?1:0)+p.score).join('|')+'|'+(r.private&&r.hostUid===gmMe.uid)+'|'+G.busy+'|'+(G.bot?1:0);
   if(sig===G.rcache) return; G.rcache=sig; box.textContent='';
   const c=gmEl('div','gm-card');
   if(teams){
-    const T=gmTeamTotals(a), mine=gmTeamOf(gmMe.uid), tie=T[0]===T[1], win=T[0]>T[1]?0:1;
+    const T=gmTeamTotals(a), mine=gmTeamOf(gmMe.uid), tie=!G.forfeit&&T[0]===T[1], win=G.forfeit?mine:(T[0]>T[1]?0:1);
     c.appendChild(gmEl('h2','',tie?'it’s a tie':(win===mine?'your team won! 🏆':TEAM_NAME[win]+' team wins')));
     const sc=gmEl('div','gm-tscore');
-    [0,1].forEach(i=>{ const s=gmEl('div','gm-tbox'+(!tie&&win===i?' win':'')); s.style.setProperty('--tc',TEAM_COL[i]); s.appendChild(gmEl('small','',TEAM_NAME[i].toLowerCase()+(i===mine?' · you':''))); s.appendChild(gmEl('b','',String(T[i]))); s.appendChild(gmEl('small','','flips')); sc.appendChild(s); });
+    [0,1].forEach(i=>{ const s=gmEl('div','gm-tbox'+(!tie&&win===i?' win':'')); s.style.setProperty('--tc',TEAM_COL[i]); s.appendChild(gmEl('small','',TEAM_NAME[i].toLowerCase()+(i===mine?' · you':''))); s.appendChild(gmEl('b','',String(T[i]))); s.appendChild(gmEl('small','',flip?gmUnit(r,2):'points')); sc.appendChild(s); });
     c.appendChild(sc);
   }else{
     c.appendChild(gmEl('h2','',a.length&&a[0].rank===1&&a[0].uid===gmMe.uid?'you won! 🏆':'results'));
-    const w=a[0]; if(w&&(flip?w.score>0:w.fin)) c.appendChild(gmEl('div','gm-sub','@'+String(w.handle).slice(0,16)+' wins'+(a[1]&&a[1].rank===1?' (tie)':'')));
+    const w=a[0]; if(G.forfeit) c.appendChild(gmEl('div','gm-sub','the other player quit')); else if(w&&(flip?w.score>0:w.fin)) c.appendChild(gmEl('div','gm-sub','@'+String(w.handle).slice(0,16)+' wins'+(a[1]&&a[1].rank===1?' (tie)':'')));
   }
   const list=gmEl('div','gm-plist');
   a.forEach(p=>{
@@ -8008,7 +8268,7 @@ function gmRenderRes(){
     row.appendChild(gmEl('span','gm-rank',String(p.rank)));
     row.appendChild(gmAvatar(p.uid,p.handle,p.name||p.handle,30));
     const wh=gmEl('span','gm-who'); wh.appendChild(gmEl('b','','@'+String(p.handle).slice(0,16))); wh.appendChild(gmEl('span','',teams?TEAM_NAME[p.team].toLowerCase()+' team':String(p.name||'').slice(0,20))); row.appendChild(wh);
-    row.appendChild(gmEl('span','gm-val',teams?p.score+' flip'+(p.score===1?'':'s'):flip?p.score+' stunt'+(p.score===1?'':'s'):(p.fin?(p.finMs/1000).toFixed(2)+'s':'did not finish')));
+    row.appendChild(gmEl('span','gm-val',flip?p.score+' '+gmUnit(r,p.score):(p.fin?(p.finMs/1000).toFixed(2)+'s':Math.floor(p.x)+' m')));
     list.appendChild(row);
   });
   c.appendChild(list);
@@ -8022,7 +8282,7 @@ function gmRenderRes(){
   box.appendChild(c);
 }
 
-/* ---------- playing now (people you follow) ---------- */
+/* ---------- 12. friends: playing now, friends panel, buttons ---------- */
 async function gmFollows(force){   // friends = people you follow who follow you back
   if(!user||!db||!fb){ G.friends=[]; G.follows=[]; G.followers=[]; return []; }
   if(!force&&G.follows&&Date.now()-G.followsAt<120000) return G.friends||[];
@@ -8126,6 +8386,20 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) gmStatPo
 
 /* ---------- buttons ---------- */
 $('gmJoin').onclick=gmFind;
+$('gmSrvBtn').onclick=()=>{ G.showSrv=!G.showSrv; gmLiveUI(); if(G.showSrv) gmStatPoll(); };
+/* auto join: keeps looking (every 3 s) for an open public server of the picked game and joins the moment one shows up */
+function gmAutoStop(){ G.auto=false; clearInterval(G.autoT); G.autoT=null; }
+async function gmAutoTick(){
+  if(!G.auto||G.roomId||G.busy||!gmIsGlobal()) return;
+  const w=gmWire(G.type,G.teams), lob=(G.conn&&G.conn.stats&&G.conn.stats.lobbies)||[];
+  if(lob.some(l=>l&&gmNormType(l.type)===w&&l.st==='waiting'&&(l.n|0)<GM_MAX)){ G.pendingOpen=false; await gmDo({t:'quick',type:w}); G.pendingOpen=false; }
+  if(G.auto&&!G.roomId){ gmMsg('auto join · looking for an open '+gmTypeName(w)+' server…'); gmStatPoll(); }
+}
+$('gmAuto').onclick=()=>{
+  if(G.auto){ gmAutoStop(); gmMsg(''); }
+  else{ G.auto=true; G.autoT=setInterval(gmAutoTick,3000); if(!G.conn) gmConnect().catch(()=>{}); gmAutoTick(); }
+  gmRefresh();
+};
 $('gmOpen').onclick=()=>gmOpenServer(false);
 $('gmHost').onclick=()=>gmOpenServer(true);
 $('gmStat').onclick=()=>{ if(G.net==='peer') return; if(!G.connP&&!(G.conn&&G.conn.ready)) gmConnect().then(()=>gmStatPoll()).catch(()=>{}); };
@@ -8134,7 +8408,7 @@ $('gmCodeGo').onclick=()=>{ gmJoinRoom($('gmCode').value); };
 $('gmCode').addEventListener('input',e=>{ e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6); });
 $('gmCode').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('gmCodeGo').click(); } });
 try{ const s=localStorage.getItem('gm_scope'); if(s==='online'||s==='global'||s==='peer') gmScope('online'); }catch(e){}
-gmRefresh();
+gmBuildModes(); gmRefresh();
 
 /* ---- boot (only loads firebase if a config was provided) ---- */
 renderAccount();
@@ -8147,6 +8421,7 @@ if(CONFIGURED){
     auth=B.getAuth(app); db=C.getFirestore(app); authReady=true;
     B.getRedirectResult(auth).catch(()=>{});
     B.onAuthStateChanged(auth,async u=>{
+      window.__authKnown=true;
       user=u; synced=false; profile=null; clearTimeout(retryTimer); renderAccount(); gmOnAuth(u);
       if(!u){ profRefresh(); return; }
       let p=await loadProfile(u); if(!user||user.uid!==u.uid) return;
