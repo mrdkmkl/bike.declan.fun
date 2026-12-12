@@ -1543,6 +1543,28 @@ button:disabled{ cursor:not-allowed; }
 .gm-end.out .ge-lb,.gm-end.out .ge-you{animation:geOutR .35s ease-in forwards;} @keyframes geOutR{from{opacity:1;transform:none}to{opacity:0;transform:translateX(60px)}}
 .gm-end.out .ge-spot,.gm-end.out .ge-conf{opacity:0;transition:opacity .2s;}
 @media (max-width:720px){ .gm-end.crew{--w:min(94vw,40vh,520px);} }
+/* ===== global menu: ONE centred column (equal space above and below, nothing pushed by auto margins) ===== */
+#startScreen.gm-on{display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;padding:64px 16px 64px !important;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;}
+#startScreen.gm-on::before,#startScreen.gm-on::after{content:'';display:block;flex:1 1 0;min-height:0;}
+#startScreen.gm-on::before{order:-100;} #startScreen.gm-on::after{order:100;}   /* the local/online switch has order:10, so the bottom spacer must come after it */   /* two equal spacers = true vertical centring that still scrolls on small screens */
+#startScreen.gm-on>.title{margin:0 0 18px !important;padding:0 !important;text-align:center;align-self:center;flex:none;}
+#startScreen.gm-on>#gmPick,#startScreen.gm-on>#gmMenu{margin:0 auto !important;padding:0 !important;align-self:center !important;width:min(350px,100%) !important;box-sizing:border-box;flex:none;}
+#startScreen.gm-on>#friendDock{margin:16px auto 0 !important;padding:0 !important;align-self:center !important;width:min(560px,100%) !important;flex:none;}
+#startScreen.gm-on>#gmSwitch{margin:18px auto 0 !important;align-self:center !important;flex:none;}
+#startScreen.gm-on #gmMenu>*{align-self:center;max-width:100%;box-sizing:border-box;}
+#startScreen.gm-on #gmMenu>#gmTop,#startScreen.gm-on #gmMenu>.gm-squares,#startScreen.gm-on #gmMenu>.gm-sec{width:100%;}
+#startScreen.gm-on #gmMenu .gm-row{justify-content:center;}
+#startScreen.gm-on #gmMenu #gmTeamRow{order:0 !important;}   /* the teams switch belongs right under the game squares, not at the very bottom */
+#startScreen.gm-on #gmMenu{gap:10px;}
+/* ===== win / lose screen: smoother (every moving piece on its own layer, no blend modes, no infinite pulses, calmer stagger) ===== */
+.gm-end{contain:layout paint;will-change:transform;}
+.ge-bg,.ge-plat,.ge-lb,.ge-you,.ge-b,.ge-spin,.ge-spot,.ge-conf i,.ge-l{will-change:transform;backface-visibility:hidden;}
+.ge-spot{mix-blend-mode:normal;background:conic-gradient(from 180deg at 50% -6%,transparent 150deg,rgba(255,255,255,.3) 168deg,rgba(255,255,255,.3) 192deg,transparent 210deg);animation:geSpot .6s ease-out 1.1s forwards;}
+.ge-you{animation-delay:1.45s;} .ge-lb{animation-delay:1.6s;}
+.ge-b::before{content:'';position:absolute;left:10%;right:10%;bottom:1%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.32),rgba(0,0,0,0) 70%);}
+.ge-spin img{backface-visibility:visible;}
+.ge-conf i{animation-iteration-count:infinite;}
+@media (prefers-reduced-motion:reduce){ .gm-end,.ge-spot,.ge-conf i,.ge-spin{animation:none !important;} .ge-conf{display:none;} }
 .sp-bar{height:6px;border-radius:3px;background:var(--s-line,#d2d2d0);overflow:hidden;margin-top:5px;width:100%;} .sp-bar i{display:block;height:100%;background:var(--s-fg,#111);transition:width .15s;}
 .gm-srv.racing,.gm-srv.starting{cursor:pointer;} .gm-srv.racing .st,.gm-srv.starting .st{background:var(--s-fg,#111);color:var(--s-bg,#fff);}
 </style>
@@ -7264,7 +7286,7 @@ const gmId=r=>gmParse(r&&r.type).game, gmTeams=r=>!!r&&gmParse(r.type).teams, gm
 const gmTypeName=w=>{ const q=gmParse(w); return GM_GAMES[q.game].name+(q.teams?' teams':''); };
 const gmUnit=(r,n)=>(gmTeams(r)&&gmId(r)==='timed'?'flip':GM_GAMES[gmId(r)].unit)+(n===1?'':'s');
 const TEAM_NAME=['Red','Blue'], TEAM_COL=['#e5484d','#2f6fed'];
-const gmTeamOf=uid=>{ if(G.run&&G.teamMap&&uid in G.teamMap) return G.teamMap[uid]; const m=(G.room&&G.room.members)||[]; const i=m.indexOf(uid); return i<0?0:i%2; };
+const gmTeamOf=uid=>{ { const T=G.room&&G.room.teams; if(T&&typeof T==='object'&&uid in T) return T[uid]?1:0; } if(G.run&&G.teamMap&&uid in G.teamMap) return G.teamMap[uid]; const m=(G.room&&G.room.members)||[]; const i=m.indexOf(uid); return i<0?0:i%2; };
 function gmAvatar(uid,h,n,size){
   const c=G.prof.get(uid), el=avatar({handle:h,name:n,photo:c&&c.photo},size);
   if(uid&&uid!==gmMe.uid&&(G.friends||[]).includes(uid)){ const w=document.createElement('span'); w.className='fr-wrap'; w.appendChild(el); const s=document.createElement('i'); s.className='fr-star'; s.textContent='★'; w.appendChild(s); return w; }
@@ -7580,7 +7602,7 @@ function gmConnect(){
       if(typeof ev.data==='string'&&ev.data.length>20000) return;
       let m; try{ m=JSON.parse(ev.data); }catch(e){ return; }
       if(!m||typeof m!=='object') return;
-      if(m.t==='hi'){ clearTimeout(to); C.ready=true; G.retryMs=1000; G.sid=typeof m.sid==='string'?m.sid.slice(0,40):''; C.stats={players:m.players,cap:m.cap,rooms:m.rooms,roomMax:m.roomMax,lobbies:m.lobbies,names:m.names}; G.conn=C; G.off=Number(m.now)-Date.now(); res(C); return; }
+      if(m.t==='hi'){ clearTimeout(to); C.ready=true; C.v=Number(m.v)||0; G.retryMs=1000; G.sid=typeof m.sid==='string'?m.sid.slice(0,40):''; C.stats={players:m.players,cap:m.cap,rooms:m.rooms,roomMax:m.roomMax,lobbies:m.lobbies,names:m.names}; G.conn=C; G.off=Number(m.now)-Date.now(); res(C); return; }
       gmClientMsg(m);
     };
     ws.onclose=ev=>{
@@ -7630,8 +7652,10 @@ function gmClientMsg(m){
     case 'ok': case 'rej': if(G.pending){ G.pending(m); } if(m.t==='rej'&&m.online!=null&&C&&C.stats){ C.stats.players=m.online; gmStatUI(); } break;
     case 'room': if(G.roomId){ gmApplyRoom(m.room); gmRoomChanged(); gmPlayersChanged(); } break;
     case 'p': if(G.roomId&&G.room&&m.r===(G.room.round||0)){
-        for(const [uid,a] of Object.entries(m.d||{})){ const p=G.players[uid]; if(p&&Array.isArray(a)) { const n=(v,lo,hi)=>Math.max(lo,Math.min(hi,Number(v)||0)); Object.assign(p,{round:m.r,x:n(a[0],0,GM_LEN),v:n(a[1],0,60),score:n(a[2],0,9999)|0,fin:!!a[3],finMs:n(a[4],0,1e7),done:!!a[5]}); } }
+        for(const [uid,a] of Object.entries(m.d||{})){ const p=G.players[uid]; if(p&&Array.isArray(a)) { const n=(v,lo,hi)=>Math.max(lo,Math.min(hi,Number(v)||0)); Object.assign(p,{round:m.r,x:n(a[0],0,GM_LEN),v:n(a[1],0,60),score:n(a[2],0,9999)|0,fin:!!a[3],finMs:n(a[4],0,1e7),done:!!a[5]});
+          if(uid!==gmMe.uid){ const o=G.remote[uid]||(G.remote[uid]={x:p.x,tx:p.x,v:0,at:0,seen:true}); const b=o.buf||(o.buf=[]), ts=Number(m.ts)||gmClock(); if(!b.length||ts>b[b.length-1].t){ b.push({t:ts,x:p.x,v:p.v}); if(b.length>40) b.shift(); } } } }
         gmPlayersChanged(); } break;
+    case 'result': if(G.roomId&&G.room&&m.res&&typeof m.res==='object'&&m.res.r===(G.room.round||0)&&Array.isArray(m.res.rows)){ G.result=m.res; gmStep(); } break;
     case 'closed': if(G.roomId) gmGone(m.why||'the room was closed'); break;
     case 'pong': if(C){ const t1=Date.now(), rtt=t1-Number(m.c); if(rtt>=0&&(!C.best||rtt<C.best.rtt)){ C.best={rtt,off:Number(m.h)-(Number(m.c)+t1)/2}; G.off=Math.max(-3600000,Math.min(3600000,C.best.off)); } } break;
     case 'status': if(C){ C.stats={players:m.players,cap:m.cap,rooms:m.rooms,roomMax:m.roomMax,lobbies:m.lobbies,names:m.names}; gmStatUI(); if(Array.isArray(m.who)&&G.whoCb){ const cb=G.whoCb; G.whoCb=null; cb(m.who); } else if(Array.isArray(m.who)) gmNowShow(m.who); } break;
@@ -7725,7 +7749,7 @@ function gmRoomChanged(){
   if(!isMem&&!isSpec){ gmGone('you are no longer in this room'); return; }
   if(isSpec){ if(!G.spec){ G.spec=true; G.run=null; G.stage='none'; G.rcache=null; } G.round=r.round||0; gmStep(); return; }   // watching: you join the next round by yourself
   G.spec=false;
-  if((r.round||0)!==G.round){ G.round=r.round||0; G.stage='none'; G.run=null; G.remote={}; G.rcache=null; gmWriteMine(true); }
+  if((r.round||0)!==G.round){ G.round=r.round||0; G.stage='none'; G.run=null; G.remote={}; G.rcache=null; G.result=null; G.final=null; G.finalRes=null; G.endSince=0; gmWriteMine(true); }
   gmStep();
 }
 function gmPlayersChanged(){
@@ -7761,7 +7785,7 @@ const GM_BOT_NAMES=['nova','turbo','pixel','blaze','drift','rocket','comet','zap
 function gmBotRoom(room){ const b=G.bot; return Object.assign({},room,{members:(room.members||[]).concat(b.bots.map(x=>x.uid)),startAt:b.startAt,profiles:Object.assign({},room.profiles||{},b.prof)}); }
 function gmBotStop(sw){
   G.bot=null; clearInterval(G.botT); G.botT=null;
-  if(sw){ gmToast('a player joined · switching to the real game'); G.stage='none'; G.run=null; G.remote={}; G.rcache=null; G.round=-1; G.lobbySig=''; gmVsHide(); }
+  if(sw){ gmToast('a player joined · switching to the real game'); G.stage='none'; G.run=null; G.remote={}; G.rcache=null; G.result=null; G.final=null; G.finalRes=null; G.round=-1; G.lobbySig=''; gmVsHide(); }
 }
 function gmBotStart(){
   const base=G.srvRoom; if(!G.roomId||!base||base.private||(base.members||[]).length>=2||base.startAt) return;
@@ -7903,10 +7927,17 @@ function gmRenderLobby(){
 }
 
 /* ---------- the stage machine (runs every 200 ms and on every room / player change) ---------- */
+function gmSrvResult(){ const r=G.room; return (r&&G.result&&G.result.r===(r.round||0))?G.result:null; }
+function gmEnterResults(res){   // the server's word is final: same standings, same winner, same scores on every screen
+  const a=res.rows.map(q=>({uid:gmStr(q.u,64),team:q.tm?1:0,handle:gmStr(q.h,24)||'player',name:gmStr(q.n,40),look:Number.isFinite(+q.l)?+q.l:0,x:Number(q.x)||0,v:0,score:(Number(q.s)||0)|0,fin:!!q.f,finMs:Number(q.fm)||0,rank:Math.max(1,(Number(q.rk)||1)|0)}));
+  G.final=a; G.forfeit=!!res.forfeit; G.finalRes={T:Array.isArray(res.T)?[Number(res.T[0])||0,Number(res.T[1])||0]:[0,0],win:res.win==null?-1:(res.win|0)};
+  G.endN=(G.room.members||[]).length; G.stage='results'; G.rcache=null;
+}
 function gmStep(){
   if(!G.roomId||!G.room) return;
   const r=G.room, ph=gmPhase();
   if(G.spec){ gmVsHide(); gmShow('spec'); gmRenderSpec(); return; }
+  if(G.stage!=='results'){ const res=gmSrvResult(); if(res&&(r.members||[]).includes(gmMe.uid)) gmEnterResults(res); }
   if(G.stage==='results'){ gmVsHide(); gmShow('res'); gmRenderRes(); return; }
   if(ph==='lobby'||ph==='vote'||ph==='count'){ G.stage='none'; G.run=null; gmVsHide(); gmShow('lobby'); gmRenderLobby(); return; }
   // ready / match
@@ -7915,18 +7946,26 @@ function gmStep(){
   if(ph==='versus') gmVsShow(); else gmVsHide();
   gmCheckEnd();
 }
-function gmCheckEnd(){
-  const r=G.room, st=Number(r.startAt), t=gmClock()-st, live=gmLive();
+function gmCheckEnd(){   // only used when the server cannot announce the result itself (peerjs, bots, or an old server)
+  const r=G.room; if(!r||!G.run||G.stage==='results') return;
+  const st=Number(r.startAt), t=gmClock()-st, live=gmLive();
   let end=false;
   const left=r.members||[], quit=G.startN>=2&&(gmTeams(r)?new Set(left.map(gmTeamOf)).size<2:left.length<2);
-  if(quit){ end=true; G.forfeit=true; }
+  if(quit){ end=true; }
   else if(gmScored(r)){
     end=t>=GM_DUR*1000+2500||(t>=GM_DUR*1000&&live.length===(r.members||[]).length&&live.every(p=>p.done));
   }else{
     const fins=live.filter(p=>p.fin).map(p=>Number(p.finMs)||0), first=fins.length?Math.min(...fins):0;
-    end=(live.length&&live.length===(r.members||[]).length&&live.every(p=>p.fin))||(fins.length&&t-first>800)||t>120000;   // first one across ends it
+    end=(live.length&&live.length===(r.members||[]).length&&live.every(p=>p.fin))||(fins.length&&t-first>1200)||t>120000;
   }
-  if(end&&G.run){ G.endN=left.length; G.stage='results'; G.rcache=null; gmShow('res'); gmRenderRes(); }
+  if(!end){ G.endSince=0; return; }
+  if(!G.bot&&G.net==='global'&&G.conn&&G.conn.v>=3){   // a v3 server announces the result: wait for it, only guess if it stays silent for 6 s
+    if(!G.endSince) G.endSince=performance.now();
+    if(performance.now()-G.endSince<6000) return;
+  }
+  G.forfeit=!!quit; G.final=gmRank();   // snapshot once: it can not change under the results screen any more
+  { const T=gmTeams(r)?gmTeamTotals(G.final):[0,0], mine=gmTeamOf(gmMe.uid); G.finalRes={T,win:!gmTeams(r)?-1:(G.forfeit?mine:(T[0]>T[1]?0:T[1]>T[0]?1:-1))}; }
+  G.endN=left.length; G.stage='results'; G.rcache=null; gmShow('res'); gmRenderRes();
 }
 function gmLive(){   // everyone in the room this round (my own numbers come from my run so they are never a write behind)
   const r=G.room, out=[]; if(!r) return out;
@@ -8106,6 +8145,16 @@ function gmFinish(ctx,R,x,laneY){
   ctx.strokeStyle=R.fg; ctx.lineWidth=1.4; ctx.strokeRect(x+4,top,96,24); gmText(ctx,'FINISH',x+48,top+40,13,R.fg,'center',800);
 }
 const bsPos=()=>{ const x=(performance.now()/1000*1.3)%2; return x<1?x:2-x; };   // boost: the marker sweeps left and right
+const GM_INTERP=180;   // ms: other riders are drawn this far in the past, so they can be placed exactly between two real server samples
+function gmRemoteX(o,fallback){
+  const b=o&&o.buf; if(!b||!b.length) return fallback;
+  const rt=gmClock()-GM_INTERP, n=b.length, last=b[n-1];
+  if(rt>=last.t) return Math.min(GM_LEN,last.x+last.v*Math.min(.12,(rt-last.t)/1000));   // newest sample is older than that: nudge ahead at most a tiny bit
+  if(rt<=b[0].t) return b[0].x;
+  let i=n-1; while(i>0&&b[i-1].t>rt) i--;   // b[i-1].t <= rt < b[i].t
+  const a=b[i-1], c=b[i], f=(rt-a.t)/Math.max(1,c.t-a.t);
+  return a.x+(c.x-a.x)*f;
+}
 function gmRace(ctx,dt){
   const run=G.run, r=G.room, t=(gmClock()-Number(r.startAt))/1000;
   if(t>=0&&!run.fin){
@@ -8125,7 +8174,7 @@ function gmRace(ctx,dt){
   const pos=lanes.map(p=>{
     const isMe=p.uid===gmMe.uid; let dx;
     if(isMe) dx=run.x;
-    else{ const o=G.remote[p.uid]; if(o){ const age=Math.min(1.2,(performance.now()-o.at)/1000); const target=Math.min(GM_LEN,o.tx+o.v*age*.8); o.x+=(target-o.x)*Math.min(1,dt*9); dx=p.fin?GM_LEN:o.x; } else dx=p.x; }
+    else{ dx=p.fin?GM_LEN:gmRemoteX(G.remote[p.uid],p.x); }
     return {p,isMe,dx,px:sxm(dx)};
   });
   ctx.fillStyle=R.dash; for(let m=Math.floor((run.x-CX/PX)/5)*5;m<=run.x+(GW-CX)/PX+5;m+=5){ if(m<0||m>GM_LEN) continue; ctx.fillRect(sxm(m)-14,laneY+26,28,3); }
@@ -8184,8 +8233,7 @@ function gmRace(ctx,dt){
   if(t>=0&&t<2.5&&!run.fin&&run.x<2) gmText(ctx,({rhythm:'alternate A / D · or tap left and right',boost:'tap when the marker is in the dark zone',lights:'pedal on go · wait on stop'})[gmId(r)]||'click / tap / space to pedal',GW/2,GH-24,14,G.col.muted,'center',600);
   if(G.portrait) gmText(ctx,'turn your phone sideways for a bigger view',GW/2,GH-52,13,G.col.muted,'center',600);
   if(run.fin){
-    const order=all.filter(p=>p.fin).sort((a,b)=>a.finMs-b.finMs), place=Math.max(1,order.findIndex(p=>p.uid===gmMe.uid)+1);
-    gmText(ctx,place===1?'you win!':'you finished #'+place,GW/2,GH-24,22,G.col.fg,'center',800);
+    gmText(ctx,'finished · '+(run.finMs/1000).toFixed(2)+'s · waiting for the final result…',GW/2,GH-24,20,G.col.fg,'center',800);
   }
 }
 
@@ -8351,6 +8399,7 @@ function gmArrows(ctx,dt){
 
 /* ---------- 11. results ---------- */
 function gmRank(){
+  if(G.stage==='results'&&G.final) return G.final;
   const r=G.room, live=gmLive();
   if(gmScored(r)){ const a=live.slice().sort((x,y)=>y.score-x.score); let rk=0,prev=null; a.forEach((p,i)=>{ if(p.score!==prev){ rk=i+1; prev=p.score; } p.rank=rk; }); return a; }
   const fin=live.filter(p=>p.fin).sort((a,b)=>a.finMs-b.finMs), rest=live.filter(p=>!p.fin).sort((a,b)=>b.x-a.x);
@@ -8358,19 +8407,19 @@ function gmRank(){
 }
 function gmRenderRes(){
   const r=G.room, box=$('gmRes'); if(!r) return;
-  if(G.rcache&&(r.members||[]).length<G.endN) return;   // someone left after the finish: keep the result
   const a=gmRank(), teams=gmTeams(r), flip=gmScored(r), sig=a.map(p=>p.uid+p.rank+(p.fin?1:0)+p.score).join('|')+'|'+(r.private&&r.hostUid===gmMe.uid)+'|'+G.busy+'|'+(G.bot?1:0);
   if(sig===G.rcache) return; G.rcache=sig; box.textContent='';
   const c=gmEl('div','gm-card');
   if(teams){
-    const T=gmTeamTotals(a), mine=gmTeamOf(gmMe.uid), tie=!G.forfeit&&T[0]===T[1], win=G.forfeit?mine:(T[0]>T[1]?0:1);
+    const FR=G.finalRes||{T:gmTeamTotals(a),win:-1}, T=FR.T, mine=gmTeamOf(gmMe.uid), win=FR.win, tie=win<0;
     c.appendChild(gmEl('h2','',tie?'it’s a tie':(win===mine?'your team won! 🏆':TEAM_NAME[win]+' team wins')));
     const sc=gmEl('div','gm-tscore');
     [0,1].forEach(i=>{ const s=gmEl('div','gm-tbox'+(!tie&&win===i?' win':'')); s.style.setProperty('--tc',TEAM_COL[i]); s.appendChild(gmEl('small','',TEAM_NAME[i].toLowerCase()+(i===mine?' · you':''))); s.appendChild(gmEl('b','',String(T[i]))); s.appendChild(gmEl('small','',flip?gmUnit(r,2):'points')); sc.appendChild(s); });
     c.appendChild(sc);
   }else{
-    c.appendChild(gmEl('h2','',a.length&&a[0].rank===1&&a[0].uid===gmMe.uid?'you won! 🏆':'results'));
-    const w=a[0]; if(G.forfeit) c.appendChild(gmEl('div','gm-sub','the other player quit')); else if(w&&(flip?w.score>0:w.fin)) c.appendChild(gmEl('div','gm-sub','@'+String(w.handle).slice(0,16)+' wins'+(a[1]&&a[1].rank===1?' (tie)':'')));
+    const tied=a.filter(p=>p.rank===1).length>1, meRow=a.find(p=>p.uid===gmMe.uid);
+    c.appendChild(gmEl('h2','',tied&&meRow&&meRow.rank===1?'it’s a tie':(meRow&&meRow.rank===1?'you won! 🏆':'results')));
+    const w=a[0]; if(G.forfeit) c.appendChild(gmEl('div','gm-sub','the other player quit')); else if(w&&(flip?w.score>0:w.fin)) c.appendChild(gmEl('div','gm-sub',tied?a.filter(p=>p.rank===1).map(p=>'@'+String(p.handle).slice(0,12)).join(' & ')+' tied':'@'+String(w.handle).slice(0,16)+' wins'));
   }
   const list=gmEl('div','gm-plist');
   a.forEach(p=>{
@@ -8392,9 +8441,10 @@ function gmRenderRes(){
   const bk=gmEl('button','gm-btn','back to menu'); bk.type='button'; bk.onclick=()=>gmLeave(); row.appendChild(bk); c.appendChild(row);
   // ---- win / lose scene: colored background slides in, then a platform rises with the winner's bike on it ----
   const me=gmMe.uid; let winner=a.find(p=>p.uid===me&&p.rank===1)||a[0], kind, title;
-  if(teams){ const T=gmTeamTotals(a), mine=gmTeamOf(me), tie=!G.forfeit&&T[0]===T[1], w=G.forfeit?mine:(T[0]>T[1]?0:1);
+  winner=winner||a[0]||{uid:'',handle:'player',look:0,team:0,score:0,rank:1};
+  if(teams){ const FR=G.finalRes||{win:-1}, mine=gmTeamOf(me), w=FR.win, tie=w<0;
     kind=tie?'draw':(w===mine?'win':'lose'); title=tie?'tie':(w===mine?'you win':'you lose'); if(!tie){ winner=a.find(p=>p.uid===me&&w===mine)||a.find(p=>p.team===w)||winner; } }
-  else{ const iWon=winner&&winner.uid===me; kind=flip&&winner&&winner.score===0?'draw':(iWon?'win':'lose'); title=kind==='draw'?'draw':(iWon?'you win':'you lose'); }
+  else{ const tied=a.filter(p=>p.rank===1).length>1, iWon=!tied&&winner&&winner.uid===me; kind=(flip&&winner&&winner.score===0)||tied?'draw':(iWon?'win':'lose'); title=kind==='draw'?'draw':(iWon?'you win':'you lose'); }
   const key=(r.round||0)+'/'+r.startAt+'/'+(winner&&winner.uid)+kind;
   const wrapOut=cc=>cc.querySelectorAll('button').forEach(bt=>{ const o=bt.onclick; bt.onclick=ev=>{ const sc2=box.querySelector('.gm-end'); if(!sc2||sc2.classList.contains('out')){ if(o) o.call(bt,ev); return; } sc2.classList.add('out'); setTimeout(()=>{ if(o) o.call(bt,ev); },480); }; });
   if(box.dataset.k===key&&box.querySelector('.ge-lb')&&!box.querySelector('.gm-end.out')){ wrapOut(c); box.querySelector('.ge-lb').replaceChildren(c); return; }
@@ -8407,15 +8457,15 @@ function gmRenderRes(){
   const bg=gmEl('div','ge-bg'); bg.appendChild(gmEl('div','vs-fx')); sc.appendChild(bg);
   sc.appendChild(gmEl('div','ge-spot'));
   const tt=gmEl('div','ge-title'); [...title].forEach((ch,i)=>{ const l=gmEl('span','ge-l',ch===' '?'\u00a0':ch); l.style.animationDelay=(350+i*70)+'ms'; tt.appendChild(l); }); sc.appendChild(tt);
-  if(kind==='win'){ const cf=gmEl('div','ge-conf'); for(let i=0;i<40;i++){ const q=gmEl('i'); q.style.cssText='left:'+(Math.random()*100)+'%;background:'+['#fff','#ffd24d','#111','#ff6b9a','#5ac8fa'][i%5]+';animation-delay:'+(1200+Math.random()*2600)+'ms;animation-duration:'+(2.4+Math.random()*2)+'s;transform:rotate('+(Math.random()*360)+'deg)'; cf.appendChild(q); } sc.appendChild(cf); }
+  if(kind==='win'){ const cf=gmEl('div','ge-conf'); for(let i=0;i<28;i++){ const q=gmEl('i'); q.style.cssText='left:'+(Math.random()*100)+'%;background:'+['#fff','#ffd24d','#111','#ff6b9a','#5ac8fa'][i%5]+';animation-delay:'+(1200+Math.random()*2600)+'ms;animation-duration:'+(2.4+Math.random()*2)+'s;transform:rotate('+(Math.random()*360)+'deg)'; cf.appendChild(q); } sc.appendChild(cf); }
   const plat=gmEl('div','ge-plat'); plat.appendChild(gmEl('div','ge-body')); plat.appendChild(gmEl('div','ge-top'));
-  const lab=teams&&kind!=='draw'?(TEAM_NAME[winner.team]+' team · winners'):'@'+String(winner.handle||'player').slice(0,16)+' · winner';
+  const lab=teams&&kind!=='draw'?(TEAM_NAME[winner.team]+' team · winners'):'@'+String(winner.handle||'player').slice(0,16)+(kind==='draw'?' · draw':' · winner');
   plat.appendChild(gmEl('div','ge-handle',lab));
   const row3=gmEl('div','ge-bike');
   crew.forEach((p,i)=>{
     const bx=gmEl('div','ge-b'), spin=gmEl('div','ge-spin'); bx.style.animationDelay=(1150+i*140)+'ms'; spin.style.animationDelay=(-i*.9)+'s'; bx.appendChild(spin);
     let url=''; try{ url=geBike(p.uid===me?gmMine():p.look,520,360).toDataURL(); }catch(e){}
-    if(url) for(let j=0;j<8;j++){ const im=document.createElement('img'); im.src=url; im.alt=''; im.draggable=false; im.style.transform='translateZ('+((j-4)*7)+'px)'; im.style.filter=j===7?'drop-shadow(0 6px 6px rgba(0,0,0,.3))':'brightness('+(.5+j*.06)+')'; spin.appendChild(im); }
+    if(url) for(let j=0;j<6;j++){ const im=document.createElement('img'); im.src=url; im.alt=''; im.decoding='async'; im.draggable=false; im.style.transform='translateZ('+((j-3)*9)+'px)'; if(j<5) im.style.filter='brightness('+(.5+j*.09)+')'; spin.appendChild(im); }
     if(n>1){ const tg=gmEl('div','ge-tag','@'+String(p.handle||'player').slice(0,10)+(p.uid===me?' · you':'')); bx.appendChild(tg); }
     row3.appendChild(bx);
   });
